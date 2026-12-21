@@ -1,0 +1,5252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="oled">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>OpenLingua — Spain Spanish (es-ES) Audio Trainer</title>
+  <style>
+    /* ============================================================
+       OPENLINGUA v1 — THEMES & DESIGN TOKENS
+       Default: OLED True Black
+       ============================================================ */
+    :root,
+    [data-theme="oled"] {
+      --bg: #000000;
+      --surface: #0b0b0d;
+      --surface-2: #141418;
+      --surface-hover: #1b1b21;
+      --border: #222228;
+      --border-strong: #32323c;
+      --ink: #f5f5f7;
+      --ink-muted: #a1a1aa;
+      --ink-dim: #71717a;
+      --accent: #f5a623;
+      --accent-soft: rgba(245, 166, 35, 0.14);
+      --accent-ink: #0a0906;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fb7185;
+      --warn-soft: rgba(251, 113, 133, 0.14);
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.14);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.72);
+      color-scheme: dark;
+    }
+
+    [data-theme="charcoal"] {
+      --bg: #111317;
+      --surface: #181b21;
+      --surface-2: #21252d;
+      --surface-hover: #292e38;
+      --border: #2a303b;
+      --border-strong: #3c4454;
+      --ink: #eef0f4;
+      --ink-muted: #a6b0c0;
+      --ink-dim: #778194;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --accent-ink: #12100a;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --warn: #f87171;
+      --warn-soft: rgba(248, 113, 113, 0.14);
+      --info: #7dd3fc;
+      --info-soft: rgba(125, 211, 252, 0.14);
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.48);
+      color-scheme: dark;
+    }
+
+    [data-theme="forest"] {
+      --bg: #0b120e;
+      --surface: #121c16;
+      --surface-2: #19271f;
+      --surface-hover: #213328;
+      --border: #24382c;
+      --border-strong: #34503f;
+      --ink: #eaf2ec;
+      --ink-muted: #9eb5a6;
+      --ink-dim: #6f8878;
+      --accent: #7fd1ae;
+      --accent-soft: rgba(127, 209, 174, 0.15);
+      --accent-ink: #08140e;
+      --ok: #6ee7b7;
+      --ok-soft: rgba(110, 231, 183, 0.15);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --info: #7dd3fc;
+      --info-soft: rgba(125, 211, 252, 0.14);
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.52);
+      color-scheme: dark;
+    }
+
+    [data-theme="warm"] {
+      --bg: #f6f1e8;
+      --surface: #fffcf7;
+      --surface-2: #f1eadf;
+      --surface-hover: #e9dfd0;
+      --border: #dfd5c5;
+      --border-strong: #c8bba6;
+      --ink: #1e1b17;
+      --ink-muted: #5f564a;
+      --ink-dim: #877c6d;
+      --accent: #b85328;
+      --accent-soft: rgba(184, 83, 40, 0.11);
+      --accent-ink: #fffcf7;
+      --ok: #1f7a53;
+      --ok-soft: rgba(31, 122, 83, 0.12);
+      --warn: #b4233d;
+      --warn-soft: rgba(180, 35, 61, 0.11);
+      --info: #1f5f99;
+      --info-soft: rgba(31, 95, 153, 0.11);
+      --shadow: 0 18px 44px rgba(56, 40, 24, 0.12);
+      color-scheme: light;
+    }
+
+    [data-theme="day"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-hover: #E2E8F0;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --ink-dim: #64748B;
+      --accent: #0369A1;
+      --accent-soft: rgba(3, 105, 161, 0.11);
+      --accent-ink: #FFFFFF;
+      --ok: #047857;
+      --ok-soft: rgba(4, 120, 87, 0.11);
+      --warn: #BE123C;
+      --warn-soft: rgba(190, 18, 60, 0.1);
+      --info: #1D4ED8;
+      --info-soft: rgba(29, 78, 216, 0.1);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
+
+    /* ============================================================
+       BASE & RESET
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    button, select, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ============================================================
+       APP SHELL & HEADER
+       ============================================================ */
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-lang {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .track-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .track-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      max-width: 170px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .track-trigger:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .track-trigger-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .track-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 40;
+      width: min(320px, calc(100vw - 32px));
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .track-menu[hidden] {
+      display: none;
+    }
+
+    .track-option {
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .track-option:hover {
+      background: var(--surface-hover);
+    }
+
+    .track-option.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .track-option-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .track-option-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .track-option-desc {
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .track-credit {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+
+    .track-active-desc {
+      margin: -6px 0 14px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    .track-active-desc .track-credit {
+      margin-top: 4px;
+      font-size: 0.75rem;
+    }
+
+    .track-active-desc strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .pill-track {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    /* FR→ES Recognition Bridge (optional, post-answer only) */
+    .fr-bridge-tip {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .fr-bridge-badge {
+      flex-shrink: 0;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--info);
+      background: var(--info-soft);
+      border: 1px solid color-mix(in srgb, var(--info) 28%, transparent);
+    }
+
+    .fr-sheet-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .fr-sheet-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .fr-sheet-section summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fr-sheet-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .fr-sheet-section summary::after {
+      content: "+";
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .fr-sheet-section[open] summary::after {
+      content: "−";
+    }
+
+    .fr-sheet-body {
+      padding: 0 12px 11px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fr-sheet-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .fr-sheet-row strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .fr-sheet-note {
+      font-size: 0.75rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
+    }
+
+    .nb-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .nav-tab[aria-current="page"] {
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    main {
+      flex: 1;
+      padding-top: 22px;
+    }
+
+    .view {
+      animation: fadeUp 200ms ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       BUTTONS & PILLS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: transform 100ms ease, background-color 140ms ease, border-color 140ms ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--accent) 88%, #fff);
+      border-color: color-mix(in srgb, var(--accent) 88%, #fff);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      color: var(--warn);
+      border-color: color-mix(in srgb, var(--warn) 35%, transparent);
+      background: var(--warn-soft);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--warn) 22%, transparent);
+      border-color: var(--warn);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-muted);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+      color: var(--accent);
+    }
+
+    .pill-ok {
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 32%, transparent);
+      color: var(--ok);
+    }
+
+    .pill-warn {
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 32%, transparent);
+      color: var(--warn);
+    }
+
+    .pill-info {
+      background: var(--info-soft);
+      border-color: color-mix(in srgb, var(--info) 32%, transparent);
+      color: var(--info);
+    }
+
+    /* ============================================================
+       PATH VIEW
+       ============================================================ */
+    .path-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .path-hero h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .path-hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .path-quick-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -6px 0 18px;
+    }
+
+    .resume-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .resume-chip:hover {
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .resume-chip:active {
+      transform: translateY(0);
+    }
+
+    .resume-chip-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.62rem;
+      flex-shrink: 0;
+    }
+
+    .resume-chip-label {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .resume-chip-title {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .resume-chip-meta {
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-dim);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .weak-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      border-radius: 14px;
+      background: var(--warn-soft);
+      border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent);
+    }
+
+    .weak-banner strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .weak-banner span {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+    }
+
+    .voice-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--info-soft);
+      border: 1px solid color-mix(in srgb, var(--info) 30%, transparent);
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .unit-block {
+      margin-bottom: 26px;
+    }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+
+    .unit-header-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .unit-collapse-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 160ms ease;
+    }
+
+    .unit-collapse-btn:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .unit-collapse-btn svg {
+      transition: transform 160ms ease;
+    }
+
+    .unit-block.collapsed .unit-collapse-btn svg {
+      transform: rotate(-90deg);
+    }
+
+    .unit-block.collapsed .lesson-grid {
+      display: none;
+    }
+
+    .unit-block.collapsed {
+      margin-bottom: 14px;
+    }
+
+    .unit-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+    }
+
+    .unit-progress-pill.done {
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+    }
+
+    .session-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .length-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      gap: 2px;
+    }
+
+    .length-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .length-toggle button:hover {
+      color: var(--ink);
+    }
+
+    .length-toggle button.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .unit-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .unit-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .unit-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .unit-sub {
+      font-size: 0.83rem;
+      color: var(--ink-dim);
+      text-align: right;
+      flex: 0 1 38%;
+      min-width: 0;
+    }
+
+    .unit-level-range {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) {
+      .unit-sub {
+        flex: 1 1 100%;
+        text-align: left;
+        padding-left: 36px;
+      }
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn svg[hidden] {
+      display: none;
+    }
+
+    .lesson-meta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .level-starter {
+      color: var(--info);
+      background: var(--info-soft);
+      border-color: color-mix(in srgb, var(--info) 28%, transparent);
+    }
+
+    .level-beginner {
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 28%, transparent);
+    }
+
+    .level-intermediate {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .level-advanced {
+      color: var(--warn);
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lesson-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+
+    .lesson-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .lesson-card.completed {
+      border-color: color-mix(in srgb, var(--ok) 35%, var(--border));
+    }
+
+    .lesson-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lesson-index {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-dim);
+    }
+
+    .lesson-title {
+      font-size: 0.96rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+    }
+
+    .lesson-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .lesson-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      width: 100%;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--ink-dim);
+    }
+
+    .principles-strip {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      text-align: center;
+    }
+
+    /* ============================================================
+       SESSION RUNNER
+       ============================================================ */
+    .session-empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 38px 24px;
+      text-align: center;
+    }
+
+    .session-empty h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .session-empty p {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .word-mix-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      text-align: left;
+    }
+
+    .word-mix-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .word-mix-head h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .word-mix-sub {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .word-mix-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .word-mix-lengths {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .word-mix-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-right: 4px;
+    }
+
+    .session-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .session-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .session-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 260ms ease;
+    }
+
+    .turn-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .turn-type-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .turn-prompt {
+      margin: 0 0 18px;
+      font-size: 1.16rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .turn-sub {
+      margin: -10px 0 18px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Audio Stage */
+    .audio-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      font-weight: 650;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      transition: transform 100ms ease, filter 120ms ease;
+    }
+
+    .play-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .play-btn:active {
+      transform: scale(0.98);
+    }
+
+    .slow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      transition: background-color 140ms ease, transform 100ms ease;
+    }
+
+    .slow-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .slow-btn:active {
+      transform: scale(0.98);
+    }
+
+    .wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .wave i {
+      display: block;
+      width: 3px;
+      height: 6px;
+      border-radius: 99px;
+      background: currentColor;
+      opacity: 0.85;
+    }
+
+    .is-speaking .wave i:nth-child(1) { animation: pulseBar 680ms ease-in-out infinite 0ms; }
+    .is-speaking .wave i:nth-child(2) { animation: pulseBar 680ms ease-in-out infinite 140ms; }
+    .is-speaking .wave i:nth-child(3) { animation: pulseBar 680ms ease-in-out infinite 280ms; }
+    .is-speaking .wave i:nth-child(4) { animation: pulseBar 680ms ease-in-out infinite 90ms; }
+
+    @keyframes pulseBar {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
+    /* Transcript reveal box */
+    .transcript-box {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .transcript-es {
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .transcript-en {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .transcript-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+
+    .transcript-hidden {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.86rem;
+      color: var(--ink-dim);
+      padding: 6px 0;
+    }
+
+    /* Ear Discrimination choices */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      font-weight: 550;
+      transition: border-color 130ms ease, background-color 130ms ease, transform 100ms ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .choice-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ink);
+    }
+
+    .choice-btn.wrong {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--ink);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    /* Production dual-mode switcher */
+    .mode-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .mode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    /* Speak It panel */
+    .speak-panel {
+      padding: 20px 16px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .mic-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 3px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: transform 140ms ease, box-shadow 180ms ease;
+    }
+
+    .mic-btn:hover:not(:disabled) {
+      transform: scale(1.04);
+    }
+
+    .mic-btn.listening {
+      background: var(--warn);
+      color: #fff;
+      border-color: color-mix(in srgb, var(--warn) 38%, transparent);
+      animation: micPulse 1.25s ease-in-out infinite;
+    }
+
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(251, 113, 133, 0); }
+    }
+
+    .stt-status {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .stt-transcript {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.96rem;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .word-hit {
+      color: var(--ok);
+      font-weight: 650;
+    }
+
+    .word-miss {
+      color: var(--warn);
+      text-decoration: underline wavy var(--warn);
+      text-underline-offset: 3px;
+    }
+
+    .stt-fallback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--info-soft);
+      border: 1px solid color-mix(in srgb, var(--info) 30%, transparent);
+      font-size: 0.82rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    /* Build It word bank */
+    .build-panel {
+      margin-bottom: 16px;
+    }
+
+    .build-slot {
+      min-height: 58px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1.5px dashed var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .build-slot-empty {
+      font-size: 0.84rem;
+      color: var(--ink-dim);
+      padding-left: 4px;
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .word-tile {
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: transform 90ms ease, background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+    }
+
+    .word-tile:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .word-tile:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .word-tile.used {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .word-tile.placed {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    /* Feedback banner */
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .feedback-box.ok {
+      background: var(--ok-soft);
+      border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+    }
+
+    .feedback-box.warn {
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+    }
+
+    .feedback-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Dialogue Scene Finale */
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .dialogue-line {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .dialogue-line.user-line {
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+      background: var(--accent-soft);
+    }
+
+    .dialogue-line.active-line {
+      border-color: var(--accent);
+    }
+
+    .dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .speaker-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .dialogue-line.user-line .speaker-name {
+      color: var(--accent);
+    }
+
+    .dialogue-text {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .dialogue-en {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .dialogue-hidden {
+      font-size: 0.82rem;
+      color: var(--ink-dim);
+      font-style: italic;
+    }
+
+    .turn-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .turn-footer-left,
+    .turn-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .shaky-btn.active {
+      background: var(--warn-soft);
+      border-color: color-mix(in srgb, var(--warn) 48%, transparent);
+      color: var(--warn);
+    }
+
+    .kbd-hints {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .kbd-hints kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .summary-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-card p {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .summary-stat {
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .summary-stat strong {
+      display: block;
+      font-size: 1.2rem;
+    }
+
+    .summary-stat span {
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+    }
+
+    /* ============================================================
+       NOTEBOOK / WEAK QUEUE VIEW
+       ============================================================ */
+    .nb-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nb-header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .subtabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .subtab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .subtab.active {
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      transition: background-color 130ms ease, border-color 130ms ease, color 130ms ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+      color: var(--accent);
+    }
+
+    .chip-count {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nb-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .nb-item-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nb-item-es {
+      font-size: 1rem;
+      font-weight: 650;
+      margin-bottom: 2px;
+    }
+
+    .nb-item-en {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .nb-item-note {
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+
+    .nb-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .nb-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      padding: 34px 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    /* ============================================================
+       MODAL (THEMES & DATA)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      animation: fadeIn 140ms ease;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .modal-section {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .modal-footer-meta {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.02em;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .theme-option.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .theme-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      flex-shrink: 0;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    .field-row:last-child {
+      margin-bottom: 0;
+    }
+
+    select.input-select {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      max-width: 220px;
+    }
+
+    .data-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .backup-note {
+      margin: 8px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--ink-dim);
+    }
+
+    .reset-confirm {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--warn-soft);
+      border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent);
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      animation: fadeUp 160ms ease;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 680px) {
+      .topbar {
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .track-trigger {
+        max-width: 145px;
+      }
+
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .nav-tab {
+        flex: 1;
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 0.82rem;
+      }
+
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row,
+      .summary-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 10px 10px;
+      }
+
+      .stat-value {
+        font-size: 1.1rem;
+      }
+
+      .turn-card {
+        padding: 18px 15px;
+      }
+
+      .nb-item {
+        flex-direction: column;
+      }
+
+      .nb-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .weak-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 10v4"></path>
+            <path d="M8 6v12"></path>
+            <path d="M12 3v18"></path>
+            <path d="M16 7v10"></path>
+            <path d="M20 10v4"></path>
+          </svg>
+        </div>
+        <span class="brand-name">OpenLingua</span>
+        <span class="brand-lang" id="langBadge">es-ES</span>
+        <div class="track-picker" id="trackPicker">
+          <button type="button" class="track-trigger" id="trackMenuBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="trackMenu" title="Switch learning track">
+            <span class="track-trigger-label" id="trackTriggerLabel">OpenLingua Core</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="track-menu" id="trackMenu" role="listbox" aria-label="Learning tracks" hidden></div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab" data-view="path" aria-current="page">Path</button>
+        <button class="nav-tab" data-view="session">Session</button>
+        <button class="nav-tab" data-view="notebook">
+          Notebook
+          <span class="nav-badge" id="weakNavBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch to Day Mode" title="Switch to Day Mode">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" aria-label="Themes and Data" title="Themes & Data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="mainContent" aria-live="polite"></main>
+  </div>
+
+  <!-- Themes & Data Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsModalTitle">Themes &amp; Data</h2>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-label">Theme</span>
+        <div class="theme-grid" id="themeGrid"></div>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-label">Audio &amp; Practice</span>
+        <div class="field-row">
+          <label for="voiceSelect">Voice (es-ES)</label>
+          <select id="voiceSelect" class="input-select"></select>
+        </div>
+        <div class="field-row">
+          <label for="defaultModeSelect">Production default</label>
+          <select id="defaultModeSelect" class="input-select">
+            <option value="speak">Speak It (Mic)</option>
+            <option value="build">Build It (Tiles)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="autoPlayToggle">Auto-play turn audio</label>
+          <input type="checkbox" id="autoPlayToggle" />
+        </div>
+        <div class="field-row">
+          <label for="frTipsToggle">FR→ES recognition tips</label>
+          <input type="checkbox" id="frTipsToggle" />
+        </div>
+        <div class="field-row">
+          <label>Quick reference</label>
+          <button type="button" class="btn btn-sm" id="openFrSheetFromSettingsBtn">FR→ES Cheat-Sheet</button>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <span class="modal-label">Local Backup (localStorage)</span>
+        <div class="data-actions">
+          <button class="btn btn-sm" id="exportBtn" title="Download backup JSON with today's date">Export JSON</button>
+          <button class="btn btn-sm" id="importBtn" title="Replace current state with backup JSON">Import (Replace)</button>
+          <button class="btn btn-sm" id="mergeImportBtn" title="Keep max completion counts and union Weak Queue items">Merge JSON</button>
+          <button class="btn btn-sm btn-danger" id="resetStartBtn">Reset Data</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        </div>
+        <p class="backup-note">Merge keeps the higher completion count per <code>track:lesson</code> and unions Weak Queue items.</p>
+        <div id="resetConfirmArea" hidden></div>
+      </div>
+
+      <div class="modal-footer-meta">
+        <span id="appVersionLabel"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="frSheetModal" hidden role="dialog" aria-modal="true" aria-labelledby="frSheetModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="frSheetModalTitle">FR→ES Pattern Cheat-Sheet</h2>
+        <button class="icon-btn" id="closeFrSheetBtn" aria-label="Close cheat-sheet">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="fr-sheet-note" style="margin:-6px 0 12px;">Lightweight recognition shortcuts for listening &amp; reading—no conjugation tables required.</p>
+
+      <details class="fr-sheet-section" open>
+        <summary>5 Core Suffix / Prefix Shifts</summary>
+        <div class="fr-sheet-body">
+          <div class="fr-sheet-row"><strong>-ción / -sión ↔ -tion / -sion</strong><span>estación (station), decisión (décision)</span></div>
+          <div class="fr-sheet-row"><strong>-dad / -tad ↔ -té</strong><span>ciudad (cité), verdad (vérité)</span></div>
+          <div class="fr-sheet-row"><strong>-mente ↔ -ment</strong><span>normalmente, realmente</span></div>
+          <div class="fr-sheet-row"><strong>-oso / -osa ↔ -eux / -euse</strong><span>delicioso (délicieux), curioso (curieux)</span></div>
+          <div class="fr-sheet-row"><strong>es- + cons. ↔ é- + cons.</strong><span>estación (station), esperar (espérer), escuela (école)</span></div>
+        </div>
+      </details>
+
+      <details class="fr-sheet-section">
+        <summary>Quick Verb-Ending Cues</summary>
+        <div class="fr-sheet-body">
+          <div class="fr-sheet-row"><strong>-o</strong><span>“je” (quiero, tengo, voy)</span></div>
+          <div class="fr-sheet-row"><strong>-s</strong><span>“tu” (tienes, quieres, puedes)</span></div>
+          <div class="fr-sheet-row"><strong>-n</strong><span>“ils / elles” (tienen, salen, abren)</span></div>
+          <div class="fr-sheet-row"><strong>hay (invariant)</strong><span>“il y a” (singular or plural)</span></div>
+          <div class="fr-sheet-row"><strong>ir a + infinitive</strong><span>near future like “aller + inf.” (voy a pagar)</span></div>
+        </div>
+      </details>
+
+      <details class="fr-sheet-section">
+        <summary>Numbers Quick-Ref (1–100)</summary>
+        <div class="fr-sheet-body">
+          <div class="fr-sheet-row"><strong>11–15</strong><span>once, doce, trece, catorce, quince</span></div>
+          <div class="fr-sheet-row"><strong>16–19</strong><span>dieciséis, diecisiete, dieciocho, diecinueve</span></div>
+          <div class="fr-sheet-row"><strong>20–29</strong><span>veinte, veintiuno, veintidós… veintinueve</span></div>
+          <div class="fr-sheet-row"><strong>30–90</strong><span>treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa</span></div>
+          <div class="fr-sheet-row"><strong>100</strong><span>cien (exact 100) · ciento (101–199)</span></div>
+        </div>
+      </details>
+
+      <details class="fr-sheet-section">
+        <summary>False-Friend Warnings (es-ES)</summary>
+        <div class="fr-sheet-body">
+          <div class="fr-sheet-row"><strong>carpeta</strong><span>folder (not carpet / <em>moquette</em>)</span></div>
+          <div class="fr-sheet-row"><strong>embarazada</strong><span>pregnant (not embarrassed / <em>gênée</em>)</span></div>
+          <div class="fr-sheet-row"><strong>salir</strong><span>to go out / leave (not <em>salir</em> = to dirty)</span></div>
+          <div class="fr-sheet-row"><strong>coger (es-ES)</strong><span>to take / catch (everyday in Spain; slang in LatAm)</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- Locale-keyed curriculum data (zero-build; works over file:// and WebView) -->
+  <script src="data/es-ES/core.js"></script>
+  <script src="data/es-ES/ci.js"></script>
+  <script src="data/es-ES/blocks.js"></script>
+  <script src="data/es-ES/bank.js"></script>
+  <script src="data/es-ES/words.js"></script>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ============================================================
+         0. TRACK REGISTRY (Pluggable Learning Models)
+            Deferred placeholder: future BYOK Gemini Conversation Lab
+            integration (live LLM roleplay chat) can be registered here
+            as a separate mode/track later — do not build chat UI yet.
+         ============================================================ */
+      const DEFAULT_TRACK_ID = "core";
+
+      const TRACKS = [
+        {
+          id: "core",
+          name: "OpenLingua Core",
+          shortName: "Core",
+          shortDesc: "A gentle, real-world travel ramp (words\u00A0→\u00A0chunks\u00A0→\u00A0phrases\u00A0→\u00A0micro-dialogue) designed for 2–3 week trips, mixing ear recognition, tile-building, and speaking checks.",
+          inspiration: "Inspired by OpenLearn & travel survival courses",
+          defaultTranscriptHidden: true,
+          preferredModes: ["anchor", "ear", "speak", "build", "dialogue"]
+        },
+        {
+          id: "ci",
+          name: "Comprehensible Input",
+          shortName: "CI",
+          shortDesc: "Ear-first listening through slow, context-rich lines and short mini-stories with transcripts hidden until after you answer—no pressure to speak or build tiles early.",
+          inspiration: "Inspired by Dreaming Spanish",
+          defaultTranscriptHidden: true,
+          preferredModes: ["anchor", "ear"]
+        },
+        {
+          id: "blocks",
+          name: "Building Blocks",
+          shortName: "Blocks",
+          shortDesc: "High-leverage verbs and sentence frames paired with spaced swapping of everyday nouns, training you to assemble responses out loud from memory.",
+          inspiration: "Inspired by Pimsleur & Michel Thomas",
+          defaultTranscriptHidden: true,
+          preferredModes: ["anchor", "speak", "build"]
+        },
+        {
+          id: "bank",
+          name: "Survival Word & Menu Bank",
+          shortName: "Menu Bank",
+          shortDesc: "Rapid-fire noun and modifier sets (bakery, dairy, produce, prices, transit) built to help you decode signs, counters, and menus without getting tripped up by es-ES terms.",
+          inspiration: "Inspired by Wlingua & travel phrasebooks",
+          defaultTranscriptHidden: false,
+          preferredModes: ["anchor", "ear", "build"]
+        }
+      ];
+
+      function getTrack(trackId) {
+        return TRACKS.find((t) => t.id === trackId) || TRACKS[0];
+      }
+
+      /* ============================================================
+         1. LOCALE-KEYED CURRICULUM LOADER (window.OPENLINGUA_DATA)
+            - Loaded via <script src="data/<locale>/<track>.js">
+            - No fetch() required (file:// and WebView friendly)
+            - Non-crashing fallback & warning if any track fails to load
+         ============================================================ */
+      const APP_VERSION = "1.3.2";
+      const ACTIVE_LANG = "es-ES";
+      const OPENLINGUA_DATA = (typeof window !== "undefined" && window.OPENLINGUA_DATA) || {};
+      const MISSING_TRACKS = [];
+
+      function getLoadedUnits(trackId, lang) {
+        const code = lang || ACTIVE_LANG;
+        const bucket = OPENLINGUA_DATA[code] || OPENLINGUA_DATA["es-ES"] || {};
+        const units = bucket[trackId];
+        return Array.isArray(units) ? units : null;
+      }
+
+      TRACKS.forEach((track) => {
+        if (!getLoadedUnits(track.id, ACTIVE_LANG)) {
+          MISSING_TRACKS.push(track.id);
+          console.warn(
+            `[OpenLingua] Track data missing or failed to load: data/${ACTIVE_LANG}/${track.id}.js`
+          );
+        }
+      });
+
+      const WORD_SOURCE_ID = "words";
+      const WORD_CATEGORIES = [
+        { id: "colors", label: "Colors" },
+        { id: "food", label: "Food" },
+        { id: "drinks", label: "Drinks" },
+        { id: "produce", label: "Produce" },
+        { id: "numbers", label: "Numbers" },
+        { id: "basics", label: "Basics" }
+      ];
+
+      function getLoadedWords(lang) {
+        const code = lang || ACTIVE_LANG;
+        const bucket = OPENLINGUA_DATA[code] || OPENLINGUA_DATA["es-ES"] || {};
+        return Array.isArray(bucket.words) ? bucket.words : [];
+      }
+
+      if (!getLoadedWords(ACTIVE_LANG).length) {
+        console.warn(`[OpenLingua] Word Mix pool missing or empty: data/${ACTIVE_LANG}/words.js`);
+      }
+
+      const wordMixConfig = {
+        categories: WORD_CATEGORIES.map((c) => c.id),
+        count: 10,
+        kind: "all"
+      };
+
+      function getWordKind(w) {
+        return w && w.kind === "combo" ? "combo" : "word";
+      }
+
+      function normalizeLedgerSource(sourceId) {
+        return sourceId === WORD_SOURCE_ID ? WORD_SOURCE_ID : normalizeTrackId(sourceId);
+      }
+
+      function getSourceMeta(sourceId) {
+        if (sourceId === WORD_SOURCE_ID) {
+          return { id: WORD_SOURCE_ID, name: "Word Mix", shortName: "Words" };
+        }
+        return getTrack(sourceId);
+      }
+
+      const THEMES = [
+        { id: "oled", label: "OLED True Black", bg: "#000000", accent: "#f5a623" },
+        { id: "charcoal", label: "Charcoal Slate", bg: "#111317", accent: "#eab308" },
+        { id: "forest", label: "Forest Night", bg: "#0b120e", accent: "#7fd1ae" },
+        { id: "warm", label: "Warm Light", bg: "#f6f1e8", accent: "#b85328" },
+        { id: "day", label: "Day Mode", bg: "#F8FAFC", accent: "#0369A1" }
+      ];
+
+      /* ============================================================
+         2. STORAGE & STATE (localStorage)
+         ============================================================ */
+      const STORAGE_KEY = "openlingua_v1_state";
+
+      function getLessonKey(trackId, lessonId) {
+        if (!lessonId) return "";
+        if (lessonId.includes(":")) return lessonId;
+        return `${trackId || DEFAULT_TRACK_ID}:${lessonId}`;
+      }
+
+      function normalizeTrackId(trackId) {
+        return TRACKS.some((t) => t.id === trackId) ? trackId : DEFAULT_TRACK_ID;
+      }
+
+      function migrateLessonsMap(rawLessons) {
+        const out = {};
+        if (!rawLessons || typeof rawLessons !== "object") return out;
+        for (const [key, val] of Object.entries(rawLessons)) {
+          if (!val || typeof val !== "object") continue;
+          // Legacy un-namespaced keys (e.g., "u1l1") belong to core
+          const nsKey = key.includes(":") ? key : getLessonKey(DEFAULT_TRACK_ID, key);
+          if (!out[nsKey]) {
+            out[nsKey] = {
+              completions: Number(val.completions) || 0,
+              lastPracticed: val.lastPracticed || null,
+              microDialogueDone: Boolean(val.microDialogueDone)
+            };
+          } else {
+            out[nsKey] = {
+              completions: Math.max(out[nsKey].completions, Number(val.completions) || 0),
+              lastPracticed: (out[nsKey].lastPracticed || "").localeCompare(val.lastPracticed || "") >= 0
+                ? out[nsKey].lastPracticed
+                : val.lastPracticed,
+              microDialogueDone: Boolean(out[nsKey].microDialogueDone || val.microDialogueDone)
+            };
+          }
+        }
+        return out;
+      }
+
+      function migrateLedgerMap(rawLedger) {
+        const out = {};
+        if (!rawLedger || typeof rawLedger !== "object") return out;
+        for (const [id, entry] of Object.entries(rawLedger)) {
+          if (!entry || typeof entry !== "object") continue;
+          out[id] = {
+            ...entry,
+            id: entry.id || id,
+            sourceTrack: normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id))
+          };
+        }
+        return out;
+      }
+
+      function inferTrackFromId(rawId) {
+        const s = String(rawId || "");
+        if (s.startsWith("w-")) return WORD_SOURCE_ID;
+        if (s.startsWith("ci-")) return "ci";
+        if (s.startsWith("bl-")) return "blocks";
+        if (s.startsWith("bk-")) return "bank";
+        return DEFAULT_TRACK_ID;
+      }
+
+      const LEVEL_ORDER = ["Starter", "Beginner", "Intermediate", "Advanced"];
+      const PRIMARY_DARK_THEME = "oled";
+
+      function isDarkTheme(themeId) {
+        return themeId !== "day" && themeId !== "warm";
+      }
+
+      function normalizeDarkTheme(themeId) {
+        return THEMES.some((t) => t.id === themeId && isDarkTheme(t.id))
+          ? themeId
+          : PRIMARY_DARK_THEME;
+      }
+
+      function getUnitLevelRange(unit) {
+        const ranks = (unit.lessons || [])
+          .map((l) => LEVEL_ORDER.indexOf(l.level))
+          .filter((r) => r >= 0);
+        if (!ranks.length) return "";
+        const min = LEVEL_ORDER[Math.min(...ranks)];
+        const max = LEVEL_ORDER[Math.max(...ranks)];
+        return min === max ? min : `${min}\u00A0→\u00A0${max}`;
+      }
+
+      function renderLevelPill(level) {
+        if (!level || !LEVEL_ORDER.includes(level)) return "";
+        const slug = level.toLowerCase();
+        return `<span class="level-pill level-${slug}">${escapeHtml(level)}</span>`;
+      }
+
+      function createDefaultState() {
+        return {
+          version: 2,
+          lang: ACTIVE_LANG,
+          activeTrack: DEFAULT_TRACK_ID,
+          settings: {
+            theme: PRIMARY_DARK_THEME,
+            lastDarkTheme: PRIMARY_DARK_THEME,
+            productionMode: "speak",
+            voiceURI: "",
+            autoPlay: true,
+            frTips: false,
+            sessionLength: "standard"
+          },
+          ui: {
+            collapsedUnits: {} // { [trackId]: [unitId, ...] }
+          },
+          lessons: {}, // { ["trackId:lessonId"]: { completions, lastPracticed, microDialogueDone } }
+          ledger: {}   // Shared across tracks: { [itemId]: { ..., sourceTrack } }
+        };
+      }
+
+      function hydrateState(parsed) {
+        const base = createDefaultState();
+        const activeTrack = normalizeTrackId(parsed && parsed.activeTrack);
+        const lessons = migrateLessonsMap(parsed && parsed.lessons);
+        const ledger = migrateLedgerMap(parsed && parsed.ledger);
+        const rawSettings = (parsed && parsed.settings) || {};
+        const mergedSettings = { ...base.settings, ...rawSettings };
+        mergedSettings.lastDarkTheme = normalizeDarkTheme(
+          isDarkTheme(mergedSettings.theme) ? mergedSettings.theme : mergedSettings.lastDarkTheme
+        );
+        mergedSettings.sessionLength = mergedSettings.sessionLength === "quick" ? "quick" : "standard";
+        const rawUi = (parsed && parsed.ui && typeof parsed.ui === "object") ? parsed.ui : {};
+        const rawCollapsed = (rawUi.collapsedUnits && typeof rawUi.collapsedUnits === "object") ? rawUi.collapsedUnits : {};
+        const collapsedUnits = {};
+        for (const [tid, list] of Object.entries(rawCollapsed)) {
+          if (Array.isArray(list)) {
+            collapsedUnits[normalizeTrackId(tid)] = Array.from(new Set(list.filter((x) => typeof x === "string")));
+          }
+        }
+        return {
+          version: 2,
+          lang: ACTIVE_LANG,
+          activeTrack,
+          settings: mergedSettings,
+          ui: { collapsedUnits },
+          lessons,
+          ledger
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const hydrated = hydrateState(parsed);
+          // Persist migrated namespaced keys once when loading legacy v1 state
+          const hadLegacyKey = parsed && parsed.lessons && Object.keys(parsed.lessons).some((k) => !k.includes(":"));
+          if (!parsed.version || parsed.version < 2 || hadLegacyKey || !parsed.activeTrack) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(hydrated)); } catch {}
+          }
+          return hydrated;
+        } catch {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // ignore quota errors
+        }
+      }
+
+      function updateThemeToggleBtn() {
+        const btn = document.getElementById("themeToggleBtn");
+        const sun = document.getElementById("themeIconSun");
+        const moon = document.getElementById("themeIconMoon");
+        if (!btn || !sun || !moon) return;
+        const inDayMode = state.settings.theme === "day";
+        // SVGElement does not reflect the .hidden JS property to the attribute;
+        // toggle both the hidden attribute and display style explicitly.
+        sun.toggleAttribute("hidden", inDayMode);
+        moon.toggleAttribute("hidden", !inDayMode);
+        sun.style.display = inDayMode ? "none" : "";
+        moon.style.display = inDayMode ? "" : "none";
+        const label = inDayMode ? "Switch to Night Mode" : "Switch to Day Mode";
+        btn.setAttribute("title", label);
+        btn.setAttribute("aria-label", label);
+      }
+
+      function applyTheme(themeId) {
+        const valid = THEMES.some((t) => t.id === themeId) ? themeId : PRIMARY_DARK_THEME;
+        document.documentElement.setAttribute("data-theme", valid);
+        state.settings.theme = valid;
+        if (isDarkTheme(valid)) {
+          state.settings.lastDarkTheme = valid;
+        } else if (!state.settings.lastDarkTheme || !isDarkTheme(state.settings.lastDarkTheme)) {
+          state.settings.lastDarkTheme = PRIMARY_DARK_THEME;
+        }
+        updateThemeToggleBtn();
+        saveState();
+      }
+
+      function toggleDayNight() {
+        if (state.settings.theme === "day") {
+          applyTheme(normalizeDarkTheme(state.settings.lastDarkTheme));
+        } else {
+          applyTheme("day");
+        }
+        if (!settingsModal.hidden) renderModal();
+      }
+
+      function getActiveTrack() {
+        return getTrack(state.activeTrack);
+      }
+
+      function getAllUnits(trackId) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        const units = getLoadedUnits(tid, ACTIVE_LANG);
+        if (units) return units;
+        return [];
+      }
+
+      function getLessonRecord(lessonId, trackId) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        const nsKey = getLessonKey(tid, lessonId);
+        return state.lessons[nsKey] || (tid === DEFAULT_TRACK_ID ? state.lessons[lessonId] : null) || null;
+      }
+
+      function getLastPracticedLesson(trackId) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        const units = getAllUnits(tid);
+        let best = null;
+        units.forEach((unit, uIdx) => {
+          unit.lessons.forEach((lesson, lIdx) => {
+            const rec = getLessonRecord(lesson.id, tid);
+            if (!rec || !rec.lastPracticed) return;
+            const ts = Date.parse(rec.lastPracticed);
+            const score = Number.isFinite(ts) ? ts : 0;
+            if (!best || score > best.score || (score === best.score && String(rec.lastPracticed) > String(best.record.lastPracticed))) {
+              best = { unit, lesson, record: rec, uIdx, lIdx, score };
+            }
+          });
+        });
+        return best;
+      }
+
+      function findLesson(lessonId, trackId) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        for (const unit of getAllUnits(tid)) {
+          for (const lesson of unit.lessons) {
+            if (lesson.id === lessonId) return { unit, lesson, trackId: tid };
+          }
+        }
+        return null;
+      }
+
+      function getItemErrorScore(entry) {
+        if (!entry || entry.resolved) return 0;
+        return (
+          (entry.listenMisses || 0) * 2 +
+          (entry.speechMismatches || 0) * 2 +
+          (entry.buildMisses || 0) * 2 +
+          (entry.shakyTags || 0) * 1.5
+        );
+      }
+
+      function getWeakItems() {
+        return Object.values(state.ledger)
+          .filter((entry) => getItemErrorScore(entry) > 0)
+          .sort((a, b) => {
+            const diff = getItemErrorScore(b) - getItemErrorScore(a);
+            if (diff !== 0) return diff;
+            return (b.lastErrorAt || "").localeCompare(a.lastErrorAt || "");
+          });
+      }
+
+      function logError(item, kind, lessonId, sourceTrack) {
+        const id = item.id;
+        const resolvedTrack = normalizeLedgerSource(sourceTrack || item.sourceTrack || state.activeTrack);
+        const existing = state.ledger[id] || {
+          id,
+          lessonId: lessonId || item.lessonId || "",
+          sourceTrack: resolvedTrack,
+          es: item.es,
+          en: item.en,
+          note: item.note || "",
+          distractors: item.distractors || [],
+          extraTiles: item.extraTiles || [],
+          listenMisses: 0,
+          speechMismatches: 0,
+          buildMisses: 0,
+          shakyTags: 0,
+          lastErrorAt: null,
+          resolved: false
+        };
+        if (!existing.sourceTrack) existing.sourceTrack = resolvedTrack;
+        if (kind === "listen") existing.listenMisses += 1;
+        if (kind === "speech") existing.speechMismatches += 1;
+        if (kind === "build") existing.buildMisses += 1;
+        if (kind === "shaky") existing.shakyTags += 1;
+        existing.lastErrorAt = new Date().toISOString();
+        existing.resolved = false;
+        state.ledger[id] = existing;
+        saveState();
+        updateWeakNavBadge();
+      }
+
+      function unlogShaky(itemId) {
+        const entry = state.ledger[itemId];
+        if (!entry) return;
+        entry.shakyTags = Math.max(0, (entry.shakyTags || 0) - 1);
+        if (getItemErrorScore(entry) <= 0) entry.resolved = true;
+        saveState();
+        updateWeakNavBadge();
+      }
+
+      function resolveWeakItem(itemId) {
+        const entry = state.ledger[itemId];
+        if (!entry) return;
+        entry.resolved = true;
+        saveState();
+        updateWeakNavBadge();
+      }
+
+      function recordLessonComplete(lessonId, didDialogue, trackId) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        const nsKey = getLessonKey(tid, lessonId);
+        const cur = state.lessons[nsKey] || {
+          completions: 0,
+          lastPracticed: null,
+          microDialogueDone: false
+        };
+        cur.completions += 1;
+        cur.lastPracticed = new Date().toISOString();
+        if (didDialogue) cur.microDialogueDone = true;
+        state.lessons[nsKey] = cur;
+        saveState();
+      }
+
+      /* ============================================================
+         3. AUDIO ENGINE (Web Speech TTS + Subtle Web Audio cues)
+         ============================================================ */
+      const AudioEngine = {
+        voices: [],
+        speaking: false,
+        audioCtx: null,
+        onStateChange: null,
+
+        normalizeLangTag(lang) {
+          return String(lang || "").toLowerCase().replace("_", "-");
+        },
+
+        loadVoices() {
+          if (!("speechSynthesis" in window)) {
+            this.voices = [];
+            return [];
+          }
+          const all = window.speechSynthesis.getVoices() || [];
+          const esES = all.filter((v) => this.normalizeLangTag(v.lang) === "es-es");
+          const esAny = all.filter((v) => this.normalizeLangTag(v.lang).startsWith("es"));
+          this.voices = esES.length
+            ? esES
+            : esAny.sort((a, b) => {
+                const aEs = this.normalizeLangTag(a.lang) === "es-es" ? 0 : 1;
+                const bEs = this.normalizeLangTag(b.lang) === "es-es" ? 0 : 1;
+                return aEs - bEs;
+              });
+          return this.voices;
+        },
+
+        pickVoice(speakerOffset = 0) {
+          const list = this.voices.length ? this.voices : this.loadVoices();
+          if (!list.length) return null;
+          if (state.settings.voiceURI && speakerOffset === 0) {
+            const match = list.find((v) => v.voiceURI === state.settings.voiceURI);
+            if (match) return match;
+          }
+          const esES = list.filter((v) => this.normalizeLangTag(v.lang) === "es-es");
+          const pool = esES.length ? esES : list;
+          return pool[speakerOffset % pool.length];
+        },
+
+        hasEsEsVoice() {
+          const list = this.voices.length ? this.voices : this.loadVoices();
+          return list.some((v) => this.normalizeLangTag(v.lang) === "es-es");
+        },
+
+        stop() {
+          if ("speechSynthesis" in window) {
+            try { window.speechSynthesis.cancel(); } catch {}
+          }
+          this.speaking = false;
+          if (this.onStateChange) this.onStateChange(false);
+        },
+
+        speak(text, opts = {}) {
+          const { rate = 1.0, pitch = 1.0, speakerOffset = 0, onEnd = null } = opts;
+          if (!("speechSynthesis" in window)) {
+            showToast("Audio synthesis unavailable in this browser");
+            if (onEnd) onEnd();
+            return;
+          }
+          this.stop();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "es-ES";
+          u.rate = rate;
+          u.pitch = pitch;
+          const v = this.pickVoice(speakerOffset);
+          if (v) {
+            u.voice = v;
+            u.lang = v.lang || "es-ES";
+          }
+          this.speaking = true;
+          if (this.onStateChange) this.onStateChange(true);
+          u.onend = () => {
+            this.speaking = false;
+            if (this.onStateChange) this.onStateChange(false);
+            if (onEnd) onEnd();
+          };
+          u.onerror = () => {
+            this.speaking = false;
+            if (this.onStateChange) this.onStateChange(false);
+            if (onEnd) onEnd();
+          };
+          try {
+            window.speechSynthesis.speak(u);
+          } catch {
+            this.speaking = false;
+            if (this.onStateChange) this.onStateChange(false);
+            if (onEnd) onEnd();
+          }
+        },
+
+        playSequence(lines, rate = 1.0, onLine = null, onDone = null) {
+          let idx = 0;
+          const next = () => {
+            if (idx >= lines.length) {
+              if (onLine) onLine(-1);
+              if (onDone) onDone();
+              return;
+            }
+            const line = lines[idx];
+            if (onLine) onLine(idx);
+            const offset = line.speaker === "Tú" ? 0 : 1;
+            const pitch = line.speaker === "Tú" ? 1.0 : 0.94;
+            this.speak(line.es, {
+              rate,
+              pitch,
+              speakerOffset: offset,
+              onEnd: () => {
+                idx += 1;
+                setTimeout(next, 240);
+              }
+            });
+          };
+          next();
+        },
+
+        playCue(type) {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            if (!this.audioCtx) this.audioCtx = new Ctx();
+            const ctx = this.audioCtx;
+            if (ctx.state === "suspended") ctx.resume().catch(() => {});
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            const now = ctx.currentTime;
+            if (type === "ok") {
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(523.25, now);
+              osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.09);
+              gain.gain.setValueAtTime(0.05, now);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+              osc.start(now);
+              osc.stop(now + 0.23);
+            } else if (type === "warn") {
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(240, now);
+              osc.frequency.linearRampToValueAtTime(195, now + 0.14);
+              gain.gain.setValueAtTime(0.05, now);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+              osc.start(now);
+              osc.stop(now + 0.21);
+            }
+          } catch {
+            // silent fallback
+          }
+        }
+      };
+
+      /* ============================================================
+         4. SPEECH RECOGNITION ENGINE (es-ES + safe fallback)
+         ============================================================ */
+      const SpeechEngine = {
+        rec: null,
+
+        getCtor() {
+          return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        },
+
+        isSupported() {
+          return Boolean(this.getCtor());
+        },
+
+        stop() {
+          if (this.rec) {
+            try { this.rec.abort(); } catch {}
+            this.rec = null;
+          }
+        },
+
+        start({ onResult, onInterim, onError, onEnd }) {
+          const Ctor = this.getCtor();
+          if (!Ctor) {
+            onError && onError("unsupported");
+            return false;
+          }
+          this.stop();
+          const rec = new Ctor();
+          this.rec = rec;
+          rec.lang = "es-ES";
+          rec.interimResults = true;
+          rec.maxAlternatives = 1;
+          rec.continuous = false;
+
+          let gotFinal = false;
+          rec.onresult = (ev) => {
+            let interim = "";
+            let finalText = "";
+            for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
+              const txt = ev.results[i][0].transcript;
+              if (ev.results[i].isFinal) {
+                finalText += txt + " ";
+              } else {
+                interim += txt;
+              }
+            }
+            if (interim && onInterim) onInterim(interim.trim());
+            if (finalText.trim()) {
+              gotFinal = true;
+              onResult && onResult(finalText.trim());
+            }
+          };
+          rec.onerror = (ev) => {
+            const code = ev.error || "unknown";
+            onError && onError(code);
+          };
+          rec.onend = () => {
+            this.rec = null;
+            onEnd && onEnd(gotFinal);
+          };
+          try {
+            rec.start();
+            return true;
+          } catch {
+            this.rec = null;
+            onError && onError("start-failed");
+            return false;
+          }
+        }
+      };
+
+      function normalizeEs(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[¿¡.,!?;:()"""'’\-—]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function tokenizeDisplay(str) {
+        return String(str || "")
+          .replace(/[¿¡.,!?;:()"""—]/g, "")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+      }
+
+      function scoreTranscript(spoken, target) {
+        const sTokens = normalizeEs(spoken).split(" ").filter(Boolean);
+        const tTokens = normalizeEs(target).split(" ").filter(Boolean);
+        if (!tTokens.length) return { pass: false, score: 0, words: [] };
+        const sPool = [...sTokens];
+        let hits = 0;
+        const words = tokenizeDisplay(target).map((orig) => {
+          const norm = normalizeEs(orig);
+          const idx = sPool.indexOf(norm);
+          if (idx >= 0) {
+            hits += 1;
+            sPool.splice(idx, 1);
+            return { word: orig, ok: true };
+          }
+          return { word: orig, ok: false };
+        });
+        const ratio = hits / tTokens.length;
+        return { pass: ratio >= 0.75, score: Math.round(ratio * 100), words };
+      }
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function formatDateShort(iso) {
+        if (!iso) return "Not practiced";
+        try {
+          const d = new Date(iso);
+          const now = new Date();
+          const diffDays = Math.floor((now - d) / 86400000);
+          if (diffDays <= 0) return "Today";
+          if (diffDays === 1) return "Yesterday";
+          if (diffDays < 7) return `${diffDays}d ago`;
+          return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        } catch {
+          return "Practiced";
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ============================================================
+         5. SESSION BUILDER (4–6 turns + Scene Finale)
+         ============================================================ */
+      function buildLessonSession(lessonId, trackId, lengthMode = null) {
+        const tid = normalizeTrackId(trackId || state.activeTrack);
+        const track = getTrack(tid);
+        const found = findLesson(lessonId, tid);
+        if (!found) return null;
+        const { unit, lesson } = found;
+        const items = lesson.items;
+        const turns = [];
+        const hiddenByDefault = Boolean(track.defaultTranscriptHidden);
+        const isQuick = (lengthMode || state.settings.sessionLength) === "quick";
+
+        if (isQuick) {
+          if (tid === "ci") {
+            if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: false, sourceTrack: tid }));
+            if (items[1]) turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+            if (items[2]) turns.push(makeAnchorTurn(items[2], lesson.id, { revealed: false, sourceTrack: tid }));
+            if (items[items.length - 1] && items[items.length - 1] !== items[2]) {
+              turns.push(makeEarTurn(items[items.length - 1], lesson.id, { sourceTrack: tid }));
+            }
+          } else if (tid === "blocks") {
+            if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+            if (items[1]) turns.push(makeSpeakTurn(items[1], lesson.id, { sourceTrack: tid, preferredProdMode: "build" }));
+            if (items[2]) turns.push(makeSpeakTurn(items[2], lesson.id, { sourceTrack: tid }));
+          } else if (tid === "bank") {
+            if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+            if (items[1]) turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+            if (items[2]) turns.push(makeSpeakTurn(items[2], lesson.id, { sourceTrack: tid, preferredProdMode: "build" }));
+          } else if (lesson.dialogue) {
+            if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+            if (items[1]) turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+            turns.push(makeDialogueTurn(lesson.dialogue, lesson.id, { sourceTrack: tid }));
+          } else {
+            if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+            if (items[1]) turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+            if (items[2] || items[0]) turns.push(makeSpeakTurn(items[2] || items[0], lesson.id, { sourceTrack: tid }));
+          }
+        } else if (tid === "ci") {
+          // Listen-heavy CI flow: slow/hidden-first anchors + ear discrimination, no speak/build pressure
+          items.forEach((it, idx) => {
+            turns.push(makeAnchorTurn(it, lesson.id, { revealed: false, sourceTrack: tid }));
+            if (idx === 1 || idx === 3 || idx === items.length - 1) {
+              turns.push(makeEarTurn(it, lesson.id, { sourceTrack: tid }));
+            }
+          });
+          // Cap cleanly at 7 turns max
+          if (turns.length > 7) turns.length = 7;
+        } else if (tid === "blocks") {
+          // Speak/build-heavy verb frame + noun swap flow (5–7 turns)
+          if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          if (items[0]) turns.push(makeSpeakTurn(items[0], lesson.id, { sourceTrack: tid }));
+          if (items[1]) turns.push(makeSpeakTurn(items[1], lesson.id, { sourceTrack: tid, preferredProdMode: "build" }));
+          if (items[2]) turns.push(makeSpeakTurn(items[2], lesson.id, { sourceTrack: tid }));
+          if (items[3]) turns.push(makeSpeakTurn(items[3], lesson.id, { sourceTrack: tid, preferredProdMode: "build" }));
+          if (items[4]) turns.push(makeSpeakTurn(items[4], lesson.id, { sourceTrack: tid }));
+        } else if (tid === "bank") {
+          // Rapid-fire recognition + light tile/speak recall (5–7 turns)
+          if (items[0]) turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          if (items[1]) turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+          if (items[2]) turns.push(makeAnchorTurn(items[2], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          if (items[3]) turns.push(makeEarTurn(items[3], lesson.id, { sourceTrack: tid }));
+          if (items[4]) turns.push(makeSpeakTurn(items[4], lesson.id, { sourceTrack: tid, preferredProdMode: "build" }));
+          if (items[5]) turns.push(makeEarTurn(items[5], lesson.id, { sourceTrack: tid }));
+        } else if (lesson.dialogue) {
+          // Core — Scene Finale: 6 turns
+          turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+          turns.push(makeSpeakTurn(items[0], lesson.id, { sourceTrack: tid }));
+          turns.push(makeAnchorTurn(items[2], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          turns.push(makeSpeakTurn(items[1], lesson.id, { sourceTrack: tid }));
+          turns.push(makeDialogueTurn(lesson.dialogue, lesson.id, { sourceTrack: tid }));
+        } else {
+          // Core — Standard lesson: 5 turns
+          turns.push(makeAnchorTurn(items[0], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          turns.push(makeEarTurn(items[1], lesson.id, { sourceTrack: tid }));
+          turns.push(makeAnchorTurn(items[2], lesson.id, { revealed: !hiddenByDefault, sourceTrack: tid }));
+          turns.push(makeSpeakTurn(items[0], lesson.id, { sourceTrack: tid }));
+          turns.push(makeSpeakTurn(items[3] || items[2], lesson.id, { sourceTrack: tid }));
+        }
+
+        return {
+          mode: "lesson",
+          trackId: tid,
+          lessonId: lesson.id,
+          unitTitle: unit.title,
+          title: lesson.title,
+          hasDialogue: Boolean(lesson.dialogue && tid === "core"),
+          turns,
+          index: 0,
+          done: false,
+          stats: { listenMisses: 0, prodMisses: 0, shakyCount: 0, dialogueCompleted: false }
+        };
+      }
+
+      function buildWeakSession(trackFilter = null) {
+        const allWeak = getWeakItems();
+        const weak = (trackFilter && trackFilter !== "all"
+          ? allWeak.filter((entry) => normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id)) === trackFilter)
+          : allWeak
+        ).slice(0, 6);
+        if (!weak.length) return null;
+        const turns = weak.map((entry, idx) => {
+          const src = normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id));
+          const item = {
+            id: entry.id,
+            lessonId: entry.lessonId,
+            sourceTrack: src,
+            es: entry.es,
+            en: entry.en,
+            note: entry.note,
+            distractors: entry.distractors && entry.distractors.length
+              ? entry.distractors
+              : getFallbackDistractors(entry.id, src),
+            extraTiles: entry.extraTiles || []
+          };
+          if ((entry.listenMisses || 0) > (entry.speechMismatches || 0) + (entry.buildMisses || 0)) {
+            return idx % 2 === 0
+              ? makeEarTurn(item, entry.lessonId, { sourceTrack: item.sourceTrack })
+              : makeSpeakTurn(item, entry.lessonId, { sourceTrack: item.sourceTrack });
+          }
+          return idx === 0
+            ? makeAnchorTurn(item, entry.lessonId, { sourceTrack: item.sourceTrack })
+            : makeSpeakTurn(item, entry.lessonId, { sourceTrack: item.sourceTrack });
+        });
+        return {
+          mode: "weak",
+          trackId: null,
+          lessonId: null,
+          unitTitle: "Weak Queue",
+          title: `Review (${turns.length} items)`,
+          hasDialogue: false,
+          turns,
+          index: 0,
+          done: false,
+          stats: { listenMisses: 0, prodMisses: 0, shakyCount: 0, dialogueCompleted: false }
+        };
+      }
+
+      function getFallbackDistractors(excludeId, trackId) {
+        if (trackId === WORD_SOURCE_ID) {
+          const words = getLoadedWords();
+          const pool = words.filter((w) => w.id !== excludeId).map((w) => w.es);
+          if (pool.length >= 2) return shuffle(pool).slice(0, 2);
+        }
+        const pool = [];
+        for (const u of getAllUnits(trackId)) {
+          for (const l of u.lessons) {
+            for (const it of l.items) {
+              if (it.id !== excludeId) pool.push(it.es);
+            }
+          }
+        }
+        return shuffle(pool).slice(0, 2);
+      }
+
+      function buildWordMixSession(categories, count, kind = "all") {
+        const allWords = getLoadedWords();
+        if (!allWords.length) return null;
+        const chosenCats = Array.isArray(categories) && categories.length
+          ? new Set(categories)
+          : new Set(WORD_CATEGORIES.map((c) => c.id));
+        const filtered = allWords.filter((w) => {
+          if (!chosenCats.has(w.category)) return false;
+          if (kind === "word") return getWordKind(w) === "word";
+          if (kind === "combo") return getWordKind(w) === "combo";
+          return true;
+        });
+        if (!filtered.length) return null;
+        const picked = shuffle(filtered).slice(0, Math.min(count || 10, filtered.length));
+
+        const turns = picked.map((w, idx) => {
+          const sameCat = allWords.filter((x) => x.category === w.category && x.id !== w.id).map((x) => x.es);
+          const otherCat = allWords.filter((x) => x.category !== w.category && x.id !== w.id).map((x) => x.es);
+          const distractors = shuffle([...sameCat, ...otherCat]).slice(0, 2);
+          const extraTiles = shuffle(otherCat).slice(0, 2);
+          const item = {
+            id: w.id,
+            lessonId: "",
+            sourceTrack: WORD_SOURCE_ID,
+            es: w.es,
+            en: w.en,
+            note: w.esNote || "",
+            frTip: w.frTip || "",
+            category: w.category,
+            distractors,
+            extraTiles
+          };
+          if (idx % 3 === 0) {
+            return makeEarTurn(item, "", { sourceTrack: WORD_SOURCE_ID });
+          }
+          if (idx % 3 === 1) {
+            return makeAnchorTurn(item, "", { revealed: false, sourceTrack: WORD_SOURCE_ID });
+          }
+          return makeSpeakTurn(item, "", { sourceTrack: WORD_SOURCE_ID });
+        });
+
+        const catLabel = chosenCats.size === WORD_CATEGORIES.length
+          ? "Mixed categories"
+          : WORD_CATEGORIES.filter((c) => chosenCats.has(c.id)).map((c) => c.label).join(", ");
+
+        return {
+          mode: WORD_SOURCE_ID,
+          trackId: null,
+          lessonId: null,
+          unitTitle: "Word Mix",
+          title: `${catLabel} (${turns.length})`,
+          hasDialogue: false,
+          turns,
+          index: 0,
+          done: false,
+          stats: { listenMisses: 0, prodMisses: 0, shakyCount: 0, dialogueCompleted: false }
+        };
+      }
+
+      function makeAnchorTurn(item, lessonId, opts = {}) {
+        const track = getSourceMeta(opts.sourceTrack || state.activeTrack);
+        const isWords = track.id === WORD_SOURCE_ID;
+        const revealed = typeof opts.revealed === "boolean"
+          ? opts.revealed
+          : (isWords ? false : !track.defaultTranscriptHidden);
+        return {
+          type: "anchor",
+          label: isWords ? "Hear & Recall" : "Hear & Anchor",
+          item: { ...item, lessonId, sourceTrack: track.id },
+          revealed,
+          shaky: false
+        };
+      }
+
+      function makeEarTurn(item, lessonId, opts = {}) {
+        const track = getSourceMeta(opts.sourceTrack || state.activeTrack);
+        const isWords = track.id === WORD_SOURCE_ID;
+        const choices = shuffle([item.es, ...(item.distractors || []).slice(0, 2)]);
+        return {
+          type: "ear",
+          label: isWords ? "Listen & Pick" : "Ear Discrimination",
+          item: { ...item, lessonId, sourceTrack: track.id },
+          choices,
+          selected: null,
+          answered: false,
+          correct: false,
+          shaky: false
+        };
+      }
+
+      function makeSpeakTurn(item, lessonId, opts = {}) {
+        const track = getSourceMeta(opts.sourceTrack || state.activeTrack);
+        const targetWords = tokenizeDisplay(item.es);
+        const bankRaw = [...targetWords, ...(item.extraTiles || []).slice(0, 2)];
+        const tiles = shuffle(bankRaw.map((text, idx) => ({ id: `${idx}-${text}`, text, used: false })));
+        const prodMode = opts.preferredProdMode || state.settings.productionMode || "speak";
+        return {
+          type: "speak",
+          label: track.id === WORD_SOURCE_ID ? "Speak It / Recall" : "Shadow & Speak",
+          item: { ...item, lessonId, sourceTrack: track.id },
+          prodMode,
+          revealed: false,
+          shaky: false,
+          // Speak It state
+          listening: false,
+          interimText: "",
+          spokenText: "",
+          sttError: "",
+          // Build It state
+          tiles,
+          placedTileIds: [],
+          // Shared evaluation
+          checked: false,
+          passed: false,
+          scoreResult: null
+        };
+      }
+
+      function makeDialogueTurn(dialogue, lessonId, opts = {}) {
+        const track = getTrack(opts.sourceTrack || state.activeTrack);
+        const userLine = dialogue.lines.find((l) => l.userTurn) || dialogue.lines[dialogue.lines.length - 1];
+        const targetWords = tokenizeDisplay(userLine.es);
+        const bankRaw = [...targetWords, ...(userLine.extraTiles || []).slice(0, 2)];
+        const tiles = shuffle(bankRaw.map((text, idx) => ({ id: `${idx}-${text}`, text, used: false })));
+        return {
+          type: "dialogue",
+          label: "Scene Finale",
+          lessonId,
+          dialogue,
+          userLine,
+          item: {
+            id: `${lessonId}-dlg`,
+            lessonId,
+            sourceTrack: track.id,
+            es: userLine.es,
+            en: userLine.en,
+            note: "Micro-dialogue response"
+          },
+          revealed: false,
+          activeLine: -1,
+          prodMode: state.settings.productionMode || "speak",
+          listening: false,
+          interimText: "",
+          spokenText: "",
+          sttError: "",
+          tiles,
+          placedTileIds: [],
+          checked: false,
+          passed: false,
+          scoreResult: null,
+          shaky: false
+        };
+      }
+
+      /* ============================================================
+         6. UI STATE & RENDERING
+         ============================================================ */
+      let currentView = "path"; // "path" | "session" | "notebook"
+      let activeSession = null;
+      let notebookTab = "weak"; // "weak" | "phrases"
+      let notebookUnitFilter = "all";
+      let notebookTrackFilter = "all";
+      let pendingImportMode = "replace";
+      let resetConfirmOpen = false;
+
+      const mainEl = document.getElementById("mainContent");
+      const weakNavBadge = document.getElementById("weakNavBadge");
+      const toastRegion = document.getElementById("toastRegion");
+      const trackPicker = document.getElementById("trackPicker");
+      const trackMenuBtn = document.getElementById("trackMenuBtn");
+      const trackTriggerLabel = document.getElementById("trackTriggerLabel");
+      const trackMenu = document.getElementById("trackMenu");
+
+      function renderTrackSelector() {
+        const active = getActiveTrack();
+        if (trackTriggerLabel) trackTriggerLabel.textContent = active.shortName || active.name;
+        if (trackMenuBtn) trackMenuBtn.setAttribute("title", `${active.name}: ${active.shortDesc}`);
+        if (!trackMenu) return;
+        trackMenu.innerHTML = TRACKS.map((t) => {
+          const isActive = t.id === active.id;
+          return `
+            <button type="button" class="track-option ${isActive ? "active" : ""}" role="option" aria-selected="${isActive}" data-track-pick="${t.id}">
+              <div class="track-option-head">
+                <span class="track-option-name">${escapeHtml(t.name)}</span>
+                ${isActive ? `<span class="pill pill-accent">Active</span>` : ""}
+              </div>
+              <div class="track-option-desc">${escapeHtml(t.shortDesc)}</div>
+              ${t.inspiration ? `<span class="track-credit">${escapeHtml(t.inspiration)}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      function closeTrackMenu() {
+        if (!trackMenu || !trackMenuBtn) return;
+        trackMenu.hidden = true;
+        trackMenuBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function toggleTrackMenu() {
+        if (!trackMenu || !trackMenuBtn) return;
+        const willOpen = trackMenu.hidden;
+        if (willOpen) renderTrackSelector();
+        trackMenu.hidden = !willOpen;
+        trackMenuBtn.setAttribute("aria-expanded", String(willOpen));
+      }
+
+      function switchTrack(trackId) {
+        const next = normalizeTrackId(trackId);
+        closeTrackMenu();
+        if (next === state.activeTrack) return;
+        AudioEngine.stop();
+        SpeechEngine.stop();
+        state.activeTrack = next;
+        notebookUnitFilter = "all";
+        notebookTrackFilter = "all";
+        saveState();
+        renderTrackSelector();
+        if (currentView === "session" && activeSession && activeSession.mode === "lesson") {
+          activeSession = null;
+          setView("path");
+        } else {
+          render();
+        }
+        showToast(`Switched to ${getTrack(next).name}`);
+      }
+
+      function countLessonTurns(lesson, trackId, lengthMode = null) {
+        const isQuick = (lengthMode || state.settings.sessionLength) === "quick";
+        if (isQuick) {
+          if (trackId === "ci") return Math.min(4, Math.max(1, lesson.items.length));
+          if (trackId === "blocks" || trackId === "bank") return Math.min(3, Math.max(1, lesson.items.length));
+          return 3;
+        }
+        if (trackId === "ci") {
+          const n = lesson.items.length;
+          return Math.min(7, n + Math.min(3, Math.ceil(n / 2)));
+        }
+        if (trackId === "blocks") return Math.min(6, lesson.items.length + 1);
+        if (trackId === "bank") return Math.min(6, lesson.items.length);
+        return lesson.dialogue ? 6 : 5;
+      }
+
+      function isUnitCollapsed(trackId, unitId) {
+        const list = state.ui && state.ui.collapsedUnits && state.ui.collapsedUnits[trackId];
+        return Array.isArray(list) && list.includes(unitId);
+      }
+
+      function toggleUnitCollapsed(trackId, unitId) {
+        if (!state.ui || typeof state.ui !== "object") state.ui = { collapsedUnits: {} };
+        if (!state.ui.collapsedUnits || typeof state.ui.collapsedUnits !== "object") state.ui.collapsedUnits = {};
+        const cur = Array.isArray(state.ui.collapsedUnits[trackId]) ? state.ui.collapsedUnits[trackId] : [];
+        if (cur.includes(unitId)) {
+          state.ui.collapsedUnits[trackId] = cur.filter((id) => id !== unitId);
+        } else {
+          state.ui.collapsedUnits[trackId] = [...cur, unitId];
+        }
+        saveState();
+      }
+
+      function showToast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        toastRegion.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 2300);
+      }
+
+      function updateWeakNavBadge() {
+        const count = getWeakItems().length;
+        weakNavBadge.hidden = count === 0;
+        weakNavBadge.textContent = String(count);
+      }
+
+      function setView(view) {
+        AudioEngine.stop();
+        SpeechEngine.stop();
+        currentView = view;
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          if (btn.dataset.view === view) btn.setAttribute("aria-current", "page");
+          else btn.removeAttribute("aria-current");
+        });
+        render();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function startLesson(lessonId) {
+        const s = buildLessonSession(lessonId);
+        if (!s) return;
+        activeSession = s;
+        setView("session");
+        maybeAutoPlayCurrentTurn();
+      }
+
+      function startWeakSession(trackFilter = null) {
+        const s = buildWeakSession(trackFilter);
+        if (!s) {
+          showToast(trackFilter && trackFilter !== "all" ? `No weak items in ${getSourceMeta(trackFilter).shortName || trackFilter}` : "No weak items right now");
+          return;
+        }
+        activeSession = s;
+        setView("session");
+        maybeAutoPlayCurrentTurn();
+      }
+
+      function startWordMixSession() {
+        const s = buildWordMixSession(wordMixConfig.categories, wordMixConfig.count, wordMixConfig.kind);
+        if (!s) {
+          showToast(getLoadedWords().length ? "No matching words — widen categories or filter" : "Word Mix pool not loaded");
+          return;
+        }
+        activeSession = s;
+        setView("session");
+        maybeAutoPlayCurrentTurn();
+      }
+
+      function maybeAutoPlayCurrentTurn() {
+        if (!state.settings.autoPlay || !activeSession || activeSession.done) return;
+        const turn = activeSession.turns[activeSession.index];
+        if (!turn) return;
+        setTimeout(() => {
+          if (currentView !== "session" || !activeSession || activeSession.turns[activeSession.index] !== turn) return;
+          if (turn.type === "dialogue") {
+            AudioEngine.playSequence(turn.dialogue.lines, 1.0, (idx) => {
+              turn.activeLine = idx;
+              updateDialogueHighlight();
+            });
+          } else {
+            AudioEngine.speak(turn.item.es, { rate: 1.0 });
+          }
+        }, 160);
+      }
+
+      function updateDialogueHighlight() {
+        const turn = activeSession?.turns[activeSession.index];
+        if (!turn || turn.type !== "dialogue") return;
+        document.querySelectorAll("[data-dlg-idx]").forEach((el) => {
+          const i = Number(el.dataset.dlgIdx);
+          el.classList.toggle("active-line", i === turn.activeLine);
+        });
+      }
+
+      function render() {
+        renderTrackSelector();
+        updateWeakNavBadge();
+        if (currentView === "path") renderPathView();
+        else if (currentView === "session") renderSessionView();
+        else renderNotebookView();
+      }
+
+      /* ---------- VIEW 1: PATH ---------- */
+      function renderPathView() {
+        const activeTrack = getActiveTrack();
+        const units = getAllUnits(activeTrack.id);
+        const totalLessons = units.reduce((sum, u) => sum + u.lessons.length, 0);
+        const completedLessons = units.reduce((sum, u) => {
+          return sum + u.lessons.filter((l) => (getLessonRecord(l.id, activeTrack.id)?.completions || 0) > 0).length;
+        }, 0);
+        const totalRuns = units.reduce((sum, u) => {
+          return sum + u.lessons.reduce((s, l) => s + (getLessonRecord(l.id, activeTrack.id)?.completions || 0), 0);
+        }, 0);
+        const dialogueDone = units.reduce((sum, u) => {
+          return sum + u.lessons.filter((l) => l.dialogue && getLessonRecord(l.id, activeTrack.id)?.microDialogueDone).length;
+        }, 0);
+        const totalDialogues = units.reduce((sum, u) => sum + u.lessons.filter((l) => l.dialogue).length, 0);
+        const weakCount = getWeakItems().length;
+        const hasEsVoice = AudioEngine.hasEsEsVoice();
+        const lastPracticed = getLastPracticedLesson(activeTrack.id);
+
+        let html = `
+          <section class="view">
+            <div class="path-hero">
+              <div>
+                <h1>Spain Spanish, ears first.</h1>
+                <p>Short 4–6 turn audio sessions. Zero ads, zero hearts, no typing drills.</p>
+              </div>
+              <span class="pill pill-accent">es-ES · ${units.length} Units · ${totalLessons} Lessons</span>
+            </div>
+
+            ${lastPracticed ? `
+              <div class="path-quick-bar">
+                <button type="button" class="resume-chip" data-start-lesson="${lastPracticed.lesson.id}">
+                  <span class="resume-chip-icon" aria-hidden="true">&#9654;</span>
+                  <span class="resume-chip-label">Resume last lesson:</span>
+                  <span class="resume-chip-title">${lastPracticed.uIdx + 1}.${lastPracticed.lIdx + 1} ${escapeHtml(lastPracticed.lesson.title)}</span>
+                  <span class="resume-chip-meta">${escapeHtml(formatDateShort(lastPracticed.record.lastPracticed))}</span>
+                </button>
+              </div>
+            ` : ""}
+
+            <div class="track-active-desc">
+              <strong>${escapeHtml(activeTrack.name)}:</strong> ${escapeHtml(activeTrack.shortDesc)}
+              ${activeTrack.inspiration ? `<span class="track-credit">${escapeHtml(activeTrack.inspiration)}</span>` : ""}
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-label">Lessons</div>
+                <div class="stat-value">${completedLessons}/${totalLessons}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Sessions</div>
+                <div class="stat-value">${totalRuns}</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">${totalDialogues > 0 ? "Dialogues" : "Track"}</div>
+                <div class="stat-value">${totalDialogues > 0 ? `${dialogueDone}/${totalDialogues}` : escapeHtml(activeTrack.shortName || activeTrack.id)}</div>
+              </div>
+            </div>
+        `;
+
+        if (weakCount > 0) {
+          html += `
+            <div class="weak-banner">
+              <div>
+                <strong>${weakCount} ${weakCount === 1 ? "item" : "items"} in your Weak Queue</strong>
+                <span>Built from your listening misses, speech mismatches, and shaky tags.</span>
+              </div>
+              <button class="btn btn-sm btn-primary" data-action="start-weak">Review Weak Words</button>
+            </div>
+          `;
+        }
+
+        if (!hasEsVoice && AudioEngine.voices.length === 0) {
+          html += `
+            <div class="voice-notice">
+              <span>No local <code>es-ES</code> TTS voice detected yet — browser default voice will be used. Check Themes &amp; Data to pick a voice.</span>
+              <button class="btn btn-sm" data-action="open-settings">Voices</button>
+            </div>
+          `;
+        }
+
+        if (MISSING_TRACKS.includes(activeTrack.id)) {
+          html += `
+            <div class="voice-notice">
+              <span>Track data failed to load: <code>data/${escapeHtml(ACTIVE_LANG)}/${escapeHtml(activeTrack.id)}.js</code>. Make sure the <code>data/${escapeHtml(ACTIVE_LANG)}/</code> folder sits next to <code>index.html</code> and reload.</span>
+            </div>
+          `;
+        } else if (MISSING_TRACKS.length > 0) {
+          html += `
+            <div class="voice-notice">
+              <span>Some track files failed to load: ${MISSING_TRACKS.map((id) => `<code>data/${escapeHtml(ACTIVE_LANG)}/${escapeHtml(id)}.js</code>`).join(", ")}.</span>
+            </div>
+          `;
+        }
+
+        units.forEach((unit, uIdx) => {
+          const levelRange = getUnitLevelRange(unit);
+          const unitDoneCount = unit.lessons.filter((l) => (getLessonRecord(l.id, activeTrack.id)?.completions || 0) > 0).length;
+          const unitTotalCount = unit.lessons.length;
+          const unitAllDone = unitTotalCount > 0 && unitDoneCount === unitTotalCount;
+          const collapsed = isUnitCollapsed(activeTrack.id, unit.id);
+          html += `
+            <div class="unit-block ${collapsed ? "collapsed" : ""}" data-unit-id="${escapeHtml(unit.id)}">
+              <div class="unit-header">
+                <div class="unit-header-main">
+                  <button
+                    type="button"
+                    class="unit-collapse-btn"
+                    data-toggle-unit="${escapeHtml(unit.id)}"
+                    aria-expanded="${collapsed ? "false" : "true"}"
+                    aria-label="${collapsed ? "Expand" : "Collapse"} Unit ${uIdx + 1}: ${escapeHtml(unit.title)}"
+                    title="${collapsed ? "Expand unit" : "Collapse unit"}"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </button>
+                  <div class="unit-title-wrap">
+                    <span class="unit-num">Unit ${uIdx + 1}</span>
+                    <h2 class="unit-title">${escapeHtml(unit.title)}</h2>
+                    <div class="unit-badges-row">
+                      ${levelRange ? `<span class="unit-level-range">${escapeHtml(levelRange)}</span>` : ""}
+                      <span class="unit-progress-pill ${unitAllDone ? "done" : ""}">${unitAllDone ? `${unitDoneCount}/${unitTotalCount} done` : `${unitDoneCount}/${unitTotalCount}`}</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="unit-sub">${escapeHtml(unit.subtitle)}</span>
+              </div>
+              <div class="lesson-grid">
+          `;
+          unit.lessons.forEach((lesson, lIdx) => {
+            const rec = getLessonRecord(lesson.id, activeTrack.id);
+            const count = rec?.completions || 0;
+            const last = formatDateShort(rec?.lastPracticed);
+            const dlgBadge = lesson.dialogue
+              ? (rec?.microDialogueDone
+                ? `<span class="pill pill-ok">Scene done</span>`
+                : `<span class="pill pill-accent">Scene finale</span>`)
+              : (count > 0 ? `<span class="pill pill-ok">${count}×</span>` : "");
+            const turnCount = countLessonTurns(lesson, activeTrack.id);
+
+            html += `
+              <button class="lesson-card ${count > 0 ? "completed" : ""}" data-start-lesson="${lesson.id}">
+                <div class="lesson-card-top">
+                  <span class="lesson-index">${uIdx + 1}.${lIdx + 1}</span>
+                  ${dlgBadge}
+                </div>
+                <div class="lesson-title">${escapeHtml(lesson.title)}</div>
+                <div class="lesson-desc">${escapeHtml(lesson.desc)}</div>
+                <div class="lesson-meta">
+                  <span class="lesson-meta-left">
+                    <span>${turnCount} turns</span>
+                    ${renderLevelPill(lesson.level)}
+                  </span>
+                  <span>${count > 0 ? last : "Start"}</span>
+                </div>
+              </button>
+            `;
+          });
+          html += `</div></div>`;
+        });
+
+        html += `
+            <div class="principles-strip">
+              All progress stays local in your browser. Export a JSON backup anytime from Themes &amp; Data.
+            </div>
+          </section>
+        `;
+
+        mainEl.innerHTML = html;
+      }
+
+      /* ---------- VIEW 2: SESSION RUNNER ---------- */
+      function renderSessionView() {
+        if (!activeSession) {
+          const weakCount = getWeakItems().length;
+          const allWords = getLoadedWords();
+          const selectedSet = new Set(wordMixConfig.categories);
+          const catMatchedWords = allWords.filter((w) => selectedSet.has(w.category));
+          const singleCount = catMatchedWords.filter((w) => getWordKind(w) === "word").length;
+          const comboCount = catMatchedWords.filter((w) => getWordKind(w) === "combo").length;
+          const matchingCount = wordMixConfig.kind === "word"
+            ? singleCount
+            : (wordMixConfig.kind === "combo" ? comboCount : catMatchedWords.length);
+          mainEl.innerHTML = `
+            <section class="view">
+              <div class="session-empty">
+                <h2>Pick a lesson to begin</h2>
+                <p>Each session runs 4–6 focused turns: hear it first, test your ear, then produce it out loud or with word tiles.</p>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                  <button class="btn btn-primary" data-action="go-path">Browse Path</button>
+                  ${weakCount > 0 ? `<button class="btn" data-action="start-weak">Review Weak Words (${weakCount})</button>` : ""}
+                </div>
+              </div>
+
+              <div class="word-mix-card">
+                <div class="word-mix-head">
+                  <h3>Word Mix</h3>
+                  <span class="pill pill-accent">${allWords.length ? `${matchingCount} words ready` : "Pool unavailable"}</span>
+                </div>
+                <p class="word-mix-sub">Random es-ES vocabulary sprint with audio, 0.75× slow mode, and hidden-first text. Missed or shaky words go to your Weak Queue without changing lesson completions.</p>
+                ${allWords.length ? `
+                  <div class="filter-chips" style="margin-bottom:8px;" role="group" aria-label="Word Mix categories">
+                    ${WORD_CATEGORIES.map((c) => {
+                      const catCount = allWords.filter((w) => w.category === c.id).length;
+                      const active = selectedSet.has(c.id);
+                      return `<button type="button" class="chip ${active ? "active" : ""}" data-wm-cat="${c.id}">${escapeHtml(c.label)} <span class="chip-count">${catCount}</span></button>`;
+                    }).join("")}
+                    <button type="button" class="chip" data-action="wm-all-cats">All</button>
+                  </div>
+                  <div class="filter-chips" style="margin-bottom:8px;" role="group" aria-label="Word Mix type">
+                    <button type="button" class="chip ${wordMixConfig.kind === "all" ? "active" : ""}" data-wm-kind="all">All <span class="chip-count">${catMatchedWords.length}</span></button>
+                    <button type="button" class="chip ${wordMixConfig.kind === "word" ? "active" : ""}" data-wm-kind="word">Single words <span class="chip-count">${singleCount}</span></button>
+                    <button type="button" class="chip ${wordMixConfig.kind === "combo" ? "active" : ""}" data-wm-kind="combo">2-word combos <span class="chip-count">${comboCount}</span></button>
+                  </div>
+                  <div class="word-mix-row">
+                    <div class="word-mix-lengths" role="group" aria-label="Word Mix session length">
+                      <span class="word-mix-label">Length</span>
+                      ${[5, 10, 15].map((n) => `
+                        <button type="button" class="chip ${wordMixConfig.count === n ? "active" : ""}" data-wm-count="${n}">${n}</button>
+                      `).join("")}
+                    </div>
+                    <button type="button" class="btn btn-primary" data-action="start-word-mix" ${matchingCount === 0 ? "disabled" : ""}>Start Word Mix</button>
+                  </div>
+                ` : `
+                  <p class="backup-note" style="margin:0;">Could not find <code>data/es-ES/words.js</code>. Existing curriculum tracks continue to work normally.</p>
+                `}
+              </div>
+            </section>
+          `;
+          return;
+        }
+
+        if (activeSession.done) {
+          const { title, unitTitle, stats, hasDialogue, mode } = activeSession;
+          const heading = mode === "weak"
+            ? "Weak review complete"
+            : (mode === WORD_SOURCE_ID ? "Word Mix complete" : "Session complete");
+          mainEl.innerHTML = `
+            <section class="view summary-card">
+              <div class="summary-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"></path>
+                </svg>
+              </div>
+              <h2>${heading}</h2>
+              <p>${escapeHtml(unitTitle)} · ${escapeHtml(title)}${hasDialogue && stats.dialogueCompleted ? " · Micro-dialogue finished" : ""}</p>
+              <div class="summary-stats">
+                <div class="summary-stat">
+                  <strong>${activeSession.turns.length}</strong>
+                  <span>Turns</span>
+                </div>
+                <div class="summary-stat">
+                  <strong>${stats.listenMisses + stats.prodMisses}</strong>
+                  <span>Logged misses</span>
+                </div>
+                <div class="summary-stat">
+                  <strong>${stats.shakyCount}</strong>
+                  <span>Shaky tags</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                ${mode === WORD_SOURCE_ID
+                  ? `<button class="btn btn-primary" data-action="start-word-mix">Mix Again</button>
+                     <button class="btn" data-action="open-word-mix">Change Mix</button>
+                     <button class="btn" data-action="go-notebook">Open Notebook</button>`
+                  : `<button class="btn btn-primary" data-action="go-path">Back to Path</button>
+                     <button class="btn" data-action="go-notebook">Open Notebook</button>
+                     ${activeSession.lessonId ? `<button class="btn" data-start-lesson="${activeSession.lessonId}">Practice Again</button>` : ""}`
+                }
+              </div>
+            </section>
+          `;
+          return;
+        }
+
+        const total = activeSession.turns.length;
+        const idx = activeSession.index;
+        const turn = activeSession.turns[idx];
+        const pct = Math.round(((idx + 1) / total) * 100);
+
+        let bodyHtml = "";
+        if (turn.type === "anchor") bodyHtml = renderAnchorTurn(turn);
+        else if (turn.type === "ear") bodyHtml = renderEarTurn(turn);
+        else if (turn.type === "speak") bodyHtml = renderSpeakTurn(turn);
+        else if (turn.type === "dialogue") bodyHtml = renderDialogueTurn(turn);
+
+        mainEl.innerHTML = `
+          <section class="view">
+            <div class="session-head">
+              <div class="session-meta">
+                <span class="pill ${turn.type === "dialogue" ? "pill-accent" : ""}">${escapeHtml(turn.label)}</span>
+                <span class="session-title">${escapeHtml(activeSession.title)}</span>
+              </div>
+              <div class="session-head-right">
+                ${activeSession.mode === "lesson" ? `
+                  <div class="length-toggle" role="group" aria-label="Session turn count">
+                    <button type="button" class="${state.settings.sessionLength === "quick" ? "active" : ""}" data-set-length="quick" title="Shorter 2-minute check-in">Quick</button>
+                    <button type="button" class="${state.settings.sessionLength !== "quick" ? "active" : ""}" data-set-length="standard" title="Full lesson turn count">Standard</button>
+                  </div>
+                ` : ""}
+                <span class="pill">${idx + 1} / ${total}</span>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="turn-card">
+              ${bodyHtml}
+            </div>
+            <div class="kbd-hints">
+              <span><kbd>Space</kbd> Replay</span>
+              <span><kbd>S</kbd> 0.75× slow</span>
+              <span><kbd>R</kbd> Reveal</span>
+              <span><kbd>Enter</kbd> Next</span>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAudioButtons(labelPlay = "Listen", showSlow = true) {
+        return `
+          <div class="audio-controls">
+            <button class="play-btn" data-action="play-normal">
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              ${escapeHtml(labelPlay)}
+            </button>
+            ${showSlow ? `<button class="slow-btn" data-action="play-slow">0.75× Slow</button>` : ""}
+          </div>
+        `;
+      }
+
+      function renderAnchorTurn(turn) {
+        return `
+          <h2 class="turn-prompt">Listen first, anchor the sound.</h2>
+          <p class="turn-sub">Transcript stays hidden so your ear does the work first.</p>
+          <div class="audio-stage" id="audioStage">
+            ${renderAudioButtons("Play audio")}
+          </div>
+          <div class="transcript-box">
+            ${turn.revealed
+              ? `
+                <div class="transcript-es">${escapeHtml(turn.item.es)}</div>
+                <div class="transcript-en">${escapeHtml(turn.item.en)}</div>
+                ${turn.item.note ? `<div class="transcript-note">${escapeHtml(turn.item.note)}</div>` : ""}
+                ${renderFrBridgeTip(turn.item)}
+              `
+              : `
+                <div class="transcript-hidden">
+                  <span>Transcript hidden</span>
+                  <button class="btn btn-sm" data-action="toggle-reveal">Reveal transcript</button>
+                </div>
+              `
+            }
+          </div>
+          <div class="turn-footer">
+            <div class="turn-footer-left">
+              <button class="btn btn-sm shaky-btn ${turn.shaky ? "active" : ""}" data-action="toggle-shaky">
+                ${turn.shaky ? "Marked shaky" : "Mark shaky"}
+              </button>
+              ${turn.revealed ? `<button class="btn btn-sm btn-ghost" data-action="toggle-reveal">Hide</button>` : ""}
+            </div>
+            <div class="turn-footer-right">
+              <button class="btn btn-primary" data-action="next-turn">Continue</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const FR_COGNATE_FALLBACK = {
+        perdona: "FR: pardon / pardonner",
+        café: "FR: café",
+        agua: "FR: eau",
+        leche: "FR: lait",
+        pan: "FR: pain",
+        cuenta: "FR: compte / l'addition",
+        calle: "FR: ruelle / rue",
+        solo: "FR: seul",
+        momento: "FR: moment",
+        problema: "FR: problème",
+        tomate: "FR: tomate",
+        favor: "FR: faveur",
+        metro: "FR: métro",
+        billete: "FR: billet",
+        tarjeta: "FR: carte",
+        carta: "FR: carte / menu",
+        terraza: "FR: terrasse",
+        derecha: "FR: droite",
+        lejos: "FR: loin",
+        salida: "FR: sortie",
+        entrada: "FR: entrée",
+        jamón: "FR: jambon",
+        queso: "FR: fromage (cf. caséine)",
+        naranja: "FR: orange",
+        naranjas: "FR: oranges",
+        minutos: "FR: minutes",
+        precio: "FR: prix",
+        factura: "FR: facture",
+        libre: "FR: libre",
+        cambio: "FR: change / monnaie",
+        tren: "FR: train",
+        autobús: "FR: autobus",
+        parque: "FR: parc",
+        centro: "FR: centre",
+        hotel: "FR: hôtel",
+        farmacia: "FR: pharmacie",
+        dirección: "FR: direction / adresse",
+        estación: "FR: station / gare"
+      };
+
+      function getFrBridgeTip(item) {
+        if (!state.settings.frTips || !item) return "";
+        if (item.frTip) return String(item.frTip);
+        if (item.frCognate) return String(item.frCognate);
+        const text = String(item.es || "");
+        const words = text
+          .toLowerCase()
+          .replace(/[¿?¡!.,;:()"'«»/]/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length >= 3);
+
+        const hits = [];
+        for (const w of words) {
+          if (FR_COGNATE_FALLBACK[w]) {
+            hits.push(`${w} → ${FR_COGNATE_FALLBACK[w]}`);
+          } else if (w.endsWith("ción") && w.length >= 6) {
+            hits.push(`"${w}" → -ción often matches FR -tion`);
+          } else if (w.endsWith("sión") && w.length >= 6) {
+            hits.push(`"${w}" → -sión often matches FR -sion`);
+          } else if ((w.endsWith("dad") || w.endsWith("tad")) && w.length >= 6) {
+            hits.push(`"${w}" → -dad/-tad often matches FR -té`);
+          } else if (w.endsWith("mente") && w.length >= 8) {
+            hits.push(`"${w}" → -mente often matches FR -ment`);
+          } else if ((w.endsWith("oso") || w.endsWith("osa")) && w.length >= 6) {
+            hits.push(`"${w}" → -oso/-osa often matches FR -eux/-euse`);
+          } else if (/^es[bcdfgklmnpqrstvxz]/.test(w) && w.length >= 5) {
+            hits.push(`"${w}" → es-+cons. often echoes FR é-+cons.`);
+          }
+          if (hits.length >= 1) break;
+        }
+        return hits[0] || "";
+      }
+
+      function renderFrBridgeTip(item) {
+        const tip = getFrBridgeTip(item);
+        if (!tip) return "";
+        return `
+          <div class="fr-bridge-tip">
+            <span class="fr-bridge-badge">FR→ES</span>
+            <span>${escapeHtml(tip)}</span>
+          </div>
+        `;
+      }
+
+      function formatFeedbackPair(item) {
+        const es = escapeHtml(item.es || "");
+        const en = escapeHtml(item.en || "");
+        return en ? `<b>${es}</b> — ${en}` : `<b>${es}</b>`;
+      }
+
+      function renderEarTurn(turn) {
+        let feedback = "";
+        if (turn.answered) {
+          if (turn.correct) {
+            feedback = `
+              <div class="feedback-box ok">
+                <strong>Spot on.</strong>
+                <span>${formatFeedbackPair(turn.item)}</span>
+                ${renderFrBridgeTip(turn.item)}
+              </div>
+            `;
+          } else {
+            feedback = `
+              <div class="feedback-box warn">
+                <strong>Good ear check — logged to Weak Queue.</strong>
+                <span>Target: ${formatFeedbackPair(turn.item)}</span>
+                ${renderFrBridgeTip(turn.item)}
+              </div>
+            `;
+          }
+        }
+        return `
+          <h2 class="turn-prompt">Which phrase did you hear?</h2>
+          <p class="turn-sub">Replay at normal or 0.75× slow as many times as you like.</p>
+          <div class="audio-stage" id="audioStage">
+            ${renderAudioButtons("Replay audio")}
+          </div>
+          <div class="choice-list">
+            ${turn.choices.map((ch, i) => {
+              let cls = "";
+              if (turn.answered) {
+                if (ch === turn.item.es) cls = "correct";
+                else if (ch === turn.selected) cls = "wrong";
+              }
+              return `
+                <button class="choice-btn ${cls}" data-choice-idx="${i}" ${turn.answered ? "disabled" : ""}>
+                  <span>${escapeHtml(ch)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${feedback}
+          <div class="turn-footer">
+            <div class="turn-footer-left">
+              <button class="btn btn-sm shaky-btn ${turn.shaky ? "active" : ""}" data-action="toggle-shaky">
+                ${turn.shaky ? "Marked shaky" : "Mark shaky"}
+              </button>
+            </div>
+            <div class="turn-footer-right">
+              <button class="btn btn-primary" data-action="next-turn" ${turn.answered ? "" : "disabled"}>Continue</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProductionArea(turn) {
+        const modeSwitch = `
+          <div class="mode-switch" role="tablist" aria-label="Production mode">
+            <button class="mode-tab ${turn.prodMode === "speak" ? "active" : ""}" data-set-mode="speak" role="tab" aria-selected="${turn.prodMode === "speak"}">Speak It</button>
+            <button class="mode-tab ${turn.prodMode === "build" ? "active" : ""}" data-set-mode="build" role="tab" aria-selected="${turn.prodMode === "build"}">Build It</button>
+          </div>
+        `;
+
+        const sttSupported = SpeechEngine.isSupported();
+
+        let area = "";
+        if (turn.prodMode === "speak") {
+          let resultHtml = "";
+          if (turn.scoreResult) {
+            resultHtml = turn.scoreResult.words
+              .map((w) => `<span class="${w.ok ? "word-hit" : "word-miss"}">${escapeHtml(w.word)}</span>`)
+              .join(" ");
+          } else if (turn.listening && turn.interimText) {
+            resultHtml = `<span>${escapeHtml(turn.interimText)}</span>`;
+          } else if (turn.spokenText) {
+            resultHtml = `<span>${escapeHtml(turn.spokenText)}</span>`;
+          } else {
+            resultHtml = `<span style="color:var(--ink-dim);font-size:0.84rem;">Tap the mic and say it in Spanish</span>`;
+          }
+
+          let fallback = "";
+          if (!sttSupported || turn.sttError) {
+            const msg = !sttSupported
+              ? "Speech recognition (es-ES) is unavailable in this browser."
+              : `Mic/STT error (${turn.sttError}). Switch to Build It tiles or self-check aloud.`;
+            fallback = `
+              <div class="stt-fallback">
+                <span>${escapeHtml(msg)}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-sm" data-set-mode="build">Use Build It</button>
+                  <button class="btn btn-sm" data-action="self-pass">I said it aloud</button>
+                </div>
+              </div>
+            `;
+          }
+
+          area = `
+            <div class="speak-panel">
+              <button class="mic-btn ${turn.listening ? "listening" : ""}" data-action="toggle-mic" aria-label="${turn.listening ? "Stop recording" : "Start speaking"}" ${!sttSupported ? "disabled" : ""}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="17" x2="12" y2="22"></line>
+                </svg>
+              </button>
+              <div class="stt-status">${turn.listening ? "Listening (es-ES)… tap to stop" : (turn.scoreResult ? `Match score: ${turn.scoreResult.score}%` : "Shadow the Spanish phrase aloud")}</div>
+              <div class="stt-transcript">${resultHtml}</div>
+              ${fallback}
+            </div>
+          `;
+        } else {
+          const placed = turn.placedTileIds.map((tid) => turn.tiles.find((t) => t.id === tid)).filter(Boolean);
+          area = `
+            <div class="build-panel">
+              <div class="build-slot" aria-label="Selected words">
+                ${placed.length
+                  ? placed.map((t) => `<button class="word-tile placed" data-remove-tile="${escapeHtml(t.id)}">${escapeHtml(t.text)}</button>`).join("")
+                  : `<span class="build-slot-empty">Tap word tiles below to build the phrase</span>`
+                }
+              </div>
+              <div class="tile-bank">
+                ${turn.tiles.map((t) => `
+                  <button class="word-tile ${t.used ? "used" : ""}" data-add-tile="${escapeHtml(t.id)}" ${t.used || turn.checked ? "disabled" : ""}>
+                    ${escapeHtml(t.text)}
+                  </button>
+                `).join("")}
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                ${placed.length && !turn.checked ? `<button class="btn btn-sm btn-ghost" data-action="clear-tiles">Clear</button>` : ""}
+                <button class="btn btn-sm btn-primary" data-action="check-build" ${!placed.length || turn.checked ? "disabled" : ""}>Check Phrase</button>
+              </div>
+            </div>
+          `;
+        }
+
+        let feedback = "";
+        if (turn.checked) {
+          if (turn.passed) {
+            feedback = `
+              <div class="feedback-box ok">
+                <strong>Clean match!</strong>
+                <span>${formatFeedbackPair(turn.item)}</span>
+                ${renderFrBridgeTip(turn.item)}
+              </div>
+            `;
+          } else {
+            feedback = `
+              <div class="feedback-box warn">
+                <strong>Almost — logged to Weak Queue for review.</strong>
+                <span>Target: ${formatFeedbackPair(turn.item)}</span>
+                ${renderFrBridgeTip(turn.item)}
+              </div>
+            `;
+          }
+        }
+
+        return { modeSwitch, area, feedback };
+      }
+
+      function renderSpeakTurn(turn) {
+        const prod = renderProductionArea(turn);
+        return `
+          <div class="turn-type-row">
+            <h2 class="turn-prompt" style="margin:0;">Say it back: “${escapeHtml(turn.item.en)}”</h2>
+            ${prod.modeSwitch}
+          </div>
+          <div class="audio-stage" id="audioStage" style="margin-top:14px;">
+            ${renderAudioButtons("Hear model")}
+          </div>
+          <div class="transcript-box" style="padding:10px 14px;">
+            ${turn.revealed
+              ? `<div class="transcript-es" style="font-size:1.1rem;">${escapeHtml(turn.item.es)}</div>`
+              : `<div class="transcript-hidden"><span>Need a peek?</span><button class="btn btn-sm" data-action="toggle-reveal">Reveal hint</button></div>`
+            }
+          </div>
+          ${prod.area}
+          ${prod.feedback}
+          <div class="turn-footer">
+            <div class="turn-footer-left">
+              <button class="btn btn-sm shaky-btn ${turn.shaky ? "active" : ""}" data-action="toggle-shaky">
+                ${turn.shaky ? "Marked shaky" : "Mark shaky"}
+              </button>
+            </div>
+            <div class="turn-footer-right">
+              ${turn.checked ? "" : `<button class="btn btn-sm btn-ghost" data-action="next-turn">Skip</button>`}
+              <button class="btn btn-primary" data-action="next-turn" ${turn.checked ? "" : "disabled"}>Continue</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDialogueTurn(turn) {
+        const prod = renderProductionArea(turn);
+        const linesHtml = turn.dialogue.lines.map((line, i) => {
+          const isUser = Boolean(line.userTurn);
+          return `
+            <div class="dialogue-line ${isUser ? "user-line" : ""} ${turn.activeLine === i ? "active-line" : ""}" data-dlg-idx="${i}">
+              <div class="dialogue-head">
+                <span class="speaker-name">${escapeHtml(line.speaker)}${isUser ? " · Your line" : ""}</span>
+                <div style="display:flex;gap:5px;">
+                  <button class="btn btn-sm" data-dlg-play="${i}" data-dlg-rate="1">Play</button>
+                  <button class="btn btn-sm" data-dlg-play="${i}" data-dlg-rate="0.75">0.75×</button>
+                </div>
+              </div>
+              ${turn.revealed || turn.checked
+                ? `<div class="dialogue-text">${escapeHtml(line.es)}</div><div class="dialogue-en">${escapeHtml(line.en)}</div>`
+                : `<div class="dialogue-hidden">${isUser ? `Respond: “${escapeHtml(line.en)}”` : "Audio hidden — tap Play or Reveal"}</div>`
+              }
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="turn-type-row">
+            <div>
+              <h2 class="turn-prompt" style="margin:0;">${escapeHtml(turn.dialogue.title)}</h2>
+              <p class="turn-sub" style="margin:4px 0 0;">${escapeHtml(turn.dialogue.context)}</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" data-action="play-scene">Play scene</button>
+              <button class="btn btn-sm" data-action="toggle-reveal">${turn.revealed ? "Hide text" : "Reveal text"}</button>
+            </div>
+          </div>
+          <div class="dialogue-list">
+            ${linesHtml}
+          </div>
+          <div class="turn-type-row" style="margin-bottom:10px;">
+            <span style="font-size:0.86rem;font-weight:600;color:var(--ink-muted);">Complete your line:</span>
+            ${prod.modeSwitch}
+          </div>
+          ${prod.area}
+          ${prod.feedback}
+          <div class="turn-footer">
+            <div class="turn-footer-left">
+              <button class="btn btn-sm shaky-btn ${turn.shaky ? "active" : ""}" data-action="toggle-shaky">
+                ${turn.shaky ? "Marked shaky" : "Mark shaky"}
+              </button>
+            </div>
+            <div class="turn-footer-right">
+              <button class="btn btn-primary" data-action="next-turn" ${turn.checked ? "" : "disabled"}>Finish Scene</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------- VIEW 3: NOTEBOOK / WEAK QUEUE ---------- */
+      function renderNotebookView() {
+        const weakItems = getWeakItems();
+        const units = getAllUnits();
+
+        let contentHtml = "";
+        if (notebookTab === "weak") {
+          if (!weakItems.length) {
+            contentHtml = `
+              <div class="empty-state">
+                <p style="margin:0 0 12px;">Your Weak Queue is empty. Listening misses, speech mismatches, and shaky self-tags show up here automatically.</p>
+                <button class="btn btn-primary btn-sm" data-action="go-path">Go to Path</button>
+              </div>
+            `;
+          } else {
+            const trackCounts = { [WORD_SOURCE_ID]: 0 };
+            TRACKS.forEach((t) => { trackCounts[t.id] = 0; });
+            weakItems.forEach((entry) => {
+              const tid = normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id));
+              trackCounts[tid] = (trackCounts[tid] || 0) + 1;
+            });
+
+            const validFilters = [...TRACKS.map((t) => t.id), WORD_SOURCE_ID];
+            const activeTrackFilter = validFilters.includes(notebookTrackFilter) ? notebookTrackFilter : "all";
+            const visibleWeak = activeTrackFilter === "all"
+              ? weakItems
+              : weakItems.filter((entry) => normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id)) === activeTrackFilter);
+
+            const filterBarHtml = `
+              <div class="filter-chips" role="group" aria-label="Filter weak queue by track">
+                <button type="button" class="chip ${activeTrackFilter === "all" ? "active" : ""}" data-filter-track="all">
+                  All <span class="chip-count">${weakItems.length}</span>
+                </button>
+                ${TRACKS.map((t) => `
+                  <button type="button" class="chip ${activeTrackFilter === t.id ? "active" : ""}" data-filter-track="${t.id}" title="${escapeHtml(t.name)}">
+                    ${escapeHtml(t.id)} <span class="chip-count">${trackCounts[t.id] || 0}</span>
+                  </button>
+                `).join("")}
+                ${(trackCounts[WORD_SOURCE_ID] > 0 || activeTrackFilter === WORD_SOURCE_ID) ? `
+                  <button type="button" class="chip ${activeTrackFilter === WORD_SOURCE_ID ? "active" : ""}" data-filter-track="${WORD_SOURCE_ID}" title="Word Mix">
+                    ${WORD_SOURCE_ID} <span class="chip-count">${trackCounts[WORD_SOURCE_ID] || 0}</span>
+                  </button>
+                ` : ""}
+                <button
+                  type="button"
+                  class="chip ${activeTrackFilter === state.activeTrack ? "active" : ""}"
+                  data-filter-track="${activeTrackFilter === state.activeTrack ? "all" : state.activeTrack}"
+                  title="${activeTrackFilter === state.activeTrack ? `Synced to ${escapeHtml(getTrack(state.activeTrack).name)}. Click to show all tracks.` : `Sync filter to active track (${escapeHtml(getTrack(state.activeTrack).name)})`}"
+                  style="margin-left:auto;"
+                >
+                  ${activeTrackFilter === state.activeTrack
+                    ? `Synced: ${escapeHtml(getTrack(state.activeTrack).shortName || state.activeTrack)} ×`
+                    : `Sync: ${escapeHtml(getTrack(state.activeTrack).shortName || state.activeTrack)}`}
+                </button>
+              </div>
+            `;
+
+            if (!visibleWeak.length) {
+              contentHtml = `
+                ${filterBarHtml}
+                <div class="empty-state">
+                  <p style="margin:0 0 12px;">No weak items from the <strong>${escapeHtml(getSourceMeta(activeTrackFilter).name)}</strong> source right now.</p>
+                  <button type="button" class="btn btn-sm" data-filter-track="all">Show All Tracks</button>
+                </div>
+              `;
+            } else {
+              contentHtml = `
+                ${filterBarHtml}
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+                  <span style="font-size:0.86rem;color:var(--ink-muted);">${visibleWeak.length} active ${visibleWeak.length === 1 ? "item" : "items"}${activeTrackFilter !== "all" ? ` in ${escapeHtml(getSourceMeta(activeTrackFilter).shortName || activeTrackFilter)}` : ""} ordered by priority</span>
+                  <button class="btn btn-primary btn-sm" data-action="start-weak" data-weak-track="${activeTrackFilter}">Start Weak Review</button>
+                </div>
+                <div class="item-list">
+                  ${visibleWeak.map((entry) => {
+                    const srcTrack = getSourceMeta(normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id)));
+                    const badges = [
+                      `<span class="pill pill-track" title="${escapeHtml(srcTrack.name)}">${escapeHtml(srcTrack.shortName || srcTrack.id)}</span>`
+                    ];
+                    if (entry.listenMisses) badges.push(`<span class="pill pill-warn">Listen ×${entry.listenMisses}</span>`);
+                    if (entry.speechMismatches) badges.push(`<span class="pill pill-warn">Speech ×${entry.speechMismatches}</span>`);
+                    if (entry.buildMisses) badges.push(`<span class="pill pill-warn">Build ×${entry.buildMisses}</span>`);
+                    if (entry.shakyTags) badges.push(`<span class="pill pill-accent">Shaky ×${entry.shakyTags}</span>`);
+                    return `
+                      <div class="nb-item">
+                        <div class="nb-item-body">
+                          <div class="nb-item-es">${escapeHtml(entry.es)}</div>
+                          <div class="nb-item-en">${escapeHtml(entry.en)}</div>
+                          ${entry.note ? `<div class="nb-item-note">${escapeHtml(entry.note)}</div>` : ""}
+                          <div class="nb-badges">${badges.join("")}</div>
+                        </div>
+                        <div class="nb-actions">
+                          <button class="btn btn-sm" data-nb-play="${escapeHtml(entry.es)}" data-nb-rate="1">Play</button>
+                          <button class="btn btn-sm" data-nb-play="${escapeHtml(entry.es)}" data-nb-rate="0.75">0.75×</button>
+                          <button class="btn btn-sm btn-ghost" data-resolve-item="${escapeHtml(entry.id)}" title="Mark resolved">Clear</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `;
+            }
+          }
+        } else {
+          const filteredUnits = notebookUnitFilter === "all"
+            ? units
+            : units.filter((u) => u.id === notebookUnitFilter);
+          const phrases = [];
+          filteredUnits.forEach((u) => {
+            u.lessons.forEach((l) => {
+              l.items.forEach((it) => phrases.push({ ...it, unitTitle: u.title, lessonTitle: l.title }));
+            });
+          });
+          contentHtml = `
+            <div class="filter-chips">
+              <button class="chip ${notebookUnitFilter === "all" ? "active" : ""}" data-filter-unit="all">All Units</button>
+              ${units.map((u, i) => `<button class="chip ${notebookUnitFilter === u.id ? "active" : ""}" data-filter-unit="${u.id}">U${i + 1}: ${escapeHtml(u.title)}</button>`).join("")}
+            </div>
+            <div class="item-list">
+              ${phrases.map((p) => `
+                <div class="nb-item">
+                  <div class="nb-item-body">
+                    <div class="nb-item-es">${escapeHtml(p.es)}</div>
+                    <div class="nb-item-en">${escapeHtml(p.en)}</div>
+                    ${p.note ? `<div class="nb-item-note">${escapeHtml(p.note)}</div>` : ""}
+                  </div>
+                  <div class="nb-actions">
+                    <button class="btn btn-sm" data-nb-play="${escapeHtml(p.es)}" data-nb-rate="1">Play</button>
+                    <button class="btn btn-sm" data-nb-play="${escapeHtml(p.es)}" data-nb-rate="0.75">0.75×</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+
+        mainEl.innerHTML = `
+          <section class="view">
+            <div class="nb-header">
+              <h1>Notebook</h1>
+              <div class="nb-header-actions">
+                <button type="button" class="btn btn-sm" data-action="open-word-mix">Word Mix</button>
+                <button type="button" class="btn btn-sm" data-action="open-fr-sheet">FR→ES Guide</button>
+                <div class="subtabs">
+                  <button class="subtab ${notebookTab === "weak" ? "active" : ""}" data-nb-tab="weak">Weak Queue (${weakItems.length})</button>
+                  <button class="subtab ${notebookTab === "phrases" ? "active" : ""}" data-nb-tab="phrases">All Phrases</button>
+                </div>
+              </div>
+            </div>
+            ${contentHtml}
+          </section>
+        `;
+      }
+
+      /* ---------- THEMES & DATA MODAL ---------- */
+      const settingsModal = document.getElementById("settingsModal");
+      const frSheetModal = document.getElementById("frSheetModal");
+      const themeGrid = document.getElementById("themeGrid");
+      const voiceSelect = document.getElementById("voiceSelect");
+      const defaultModeSelect = document.getElementById("defaultModeSelect");
+      const autoPlayToggle = document.getElementById("autoPlayToggle");
+      const frTipsToggle = document.getElementById("frTipsToggle");
+      const resetConfirmArea = document.getElementById("resetConfirmArea");
+      const appVersionLabel = document.getElementById("appVersionLabel");
+      if (appVersionLabel) appVersionLabel.textContent = `OpenLingua v${APP_VERSION}`;
+
+      function openFrSheet() {
+        if (!frSheetModal) return;
+        frSheetModal.hidden = false;
+      }
+
+      function closeFrSheet() {
+        if (!frSheetModal) return;
+        frSheetModal.hidden = true;
+      }
+
+      function renderModal() {
+        themeGrid.innerHTML = THEMES.map((t) => `
+          <button class="theme-option ${state.settings.theme === t.id ? "active" : ""}" data-theme-pick="${t.id}">
+            <span class="theme-swatch" style="background:linear-gradient(135deg, ${t.bg} 55%, ${t.accent} 55%);"></span>
+            <span>${escapeHtml(t.label)}</span>
+          </button>
+        `).join("");
+
+        const voices = AudioEngine.loadVoices();
+        if (!voices.length) {
+          voiceSelect.innerHTML = `<option value="">Browser default</option>`;
+        } else {
+          voiceSelect.innerHTML = `<option value="">Auto (best es-ES)</option>` + voices.map((v) =>
+            `<option value="${escapeHtml(v.voiceURI)}" ${state.settings.voiceURI === v.voiceURI ? "selected" : ""}>${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`
+          ).join("");
+        }
+
+        defaultModeSelect.value = state.settings.productionMode || "speak";
+        autoPlayToggle.checked = Boolean(state.settings.autoPlay);
+        if (frTipsToggle) frTipsToggle.checked = Boolean(state.settings.frTips);
+        if (appVersionLabel) appVersionLabel.textContent = `OpenLingua v${APP_VERSION}`;
+
+        resetConfirmArea.hidden = !resetConfirmOpen;
+        if (resetConfirmOpen) {
+          resetConfirmArea.innerHTML = `
+            <div class="reset-confirm">
+              <span>Clear all completions and Weak Queue?</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm" id="cancelResetBtn">Cancel</button>
+                <button class="btn btn-sm btn-danger" id="confirmResetBtn">Confirm Reset</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function openModal() {
+        resetConfirmOpen = false;
+        renderModal();
+        settingsModal.hidden = false;
+      }
+
+      function closeModal() {
+        settingsModal.hidden = true;
+      }
+
+      function exportJSON() {
+        const payload = JSON.stringify({
+          ...state,
+          version: 2,
+          activeTrack: normalizeTrackId(state.activeTrack)
+        }, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const day = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `openlingua-backup-${day}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup exported");
+      }
+
+      function mergeStates(current, parsedIncoming) {
+        const incoming = hydrateState(parsedIncoming);
+        const lessons = {};
+        let addedLessons = 0;
+
+        for (const [key, val] of Object.entries(current.lessons || {})) {
+          lessons[key] = { ...val };
+        }
+        for (const [key, inc] of Object.entries(incoming.lessons || {})) {
+          if (!lessons[key]) {
+            lessons[key] = { ...inc };
+            addedLessons += 1;
+          } else {
+            const cur = lessons[key];
+            lessons[key] = {
+              completions: Math.max(Number(cur.completions) || 0, Number(inc.completions) || 0),
+              lastPracticed: (cur.lastPracticed || "").localeCompare(inc.lastPracticed || "") >= 0
+                ? cur.lastPracticed
+                : inc.lastPracticed,
+              microDialogueDone: Boolean(cur.microDialogueDone || inc.microDialogueDone)
+            };
+          }
+        }
+
+        const ledger = {};
+        let addedWeak = 0;
+
+        for (const [id, entry] of Object.entries(current.ledger || {})) {
+          ledger[id] = { ...entry };
+        }
+        for (const [id, inc] of Object.entries(incoming.ledger || {})) {
+          if (!ledger[id]) {
+            ledger[id] = { ...inc };
+            if (getItemErrorScore(inc) > 0) addedWeak += 1;
+          } else {
+            const cur = ledger[id];
+            const wasActive = getItemErrorScore(cur) > 0;
+            const merged = {
+              ...cur,
+              ...inc,
+              id: cur.id || inc.id || id,
+              lessonId: cur.lessonId || inc.lessonId || "",
+              sourceTrack: normalizeLedgerSource(cur.sourceTrack || inc.sourceTrack || inferTrackFromId(cur.lessonId || inc.lessonId || id)),
+              es: cur.es || inc.es || "",
+              en: cur.en || inc.en || "",
+              note: cur.note || inc.note || "",
+              distractors: (cur.distractors && cur.distractors.length) ? cur.distractors : (inc.distractors || []),
+              extraTiles: (cur.extraTiles && cur.extraTiles.length) ? cur.extraTiles : (inc.extraTiles || []),
+              listenMisses: Math.max(Number(cur.listenMisses) || 0, Number(inc.listenMisses) || 0),
+              speechMismatches: Math.max(Number(cur.speechMismatches) || 0, Number(inc.speechMismatches) || 0),
+              buildMisses: Math.max(Number(cur.buildMisses) || 0, Number(inc.buildMisses) || 0),
+              shakyTags: Math.max(Number(cur.shakyTags) || 0, Number(inc.shakyTags) || 0),
+              lastErrorAt: (cur.lastErrorAt || "").localeCompare(inc.lastErrorAt || "") >= 0
+                ? cur.lastErrorAt
+                : inc.lastErrorAt,
+              // Union of active Weak Queue items: keep active if unresolved in either state
+              resolved: Boolean(cur.resolved && inc.resolved)
+            };
+            ledger[id] = merged;
+            if (!wasActive && getItemErrorScore(merged) > 0) addedWeak += 1;
+          }
+        }
+
+        return {
+          mergedState: {
+            version: 2,
+            lang: ACTIVE_LANG,
+            activeTrack: current.activeTrack,
+            settings: { ...current.settings },
+            ui: current.ui ? { collapsedUnits: { ...(current.ui.collapsedUnits || {}) } } : { collapsedUnits: {} },
+            lessons,
+            ledger
+          },
+          addedLessons,
+          addedWeak
+        };
+      }
+
+      function importJSON(file, mode = "replace") {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (!parsed || typeof parsed !== "object" || (!parsed.lessons && !parsed.ledger && !parsed.settings && !parsed.activeTrack)) {
+              throw new Error("Invalid backup structure");
+            }
+            if (mode === "merge") {
+              const { mergedState, addedLessons, addedWeak } = mergeStates(state, parsed);
+              state = mergedState;
+              saveState();
+              renderModal();
+              render();
+              showToast(`Backup merged (+${addedLessons} lessons, +${addedWeak} weak items)`);
+            } else {
+              state = hydrateState(parsed);
+              saveState();
+              applyTheme(state.settings.theme);
+              renderModal();
+              render();
+              showToast("Backup imported (replaced)");
+            }
+          } catch {
+            showToast("Could not import JSON file");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* ============================================================
+         7. INTERACTION HANDLERS
+         ============================================================ */
+      function handleNextTurn() {
+        if (!activeSession || activeSession.done) return;
+        AudioEngine.stop();
+        SpeechEngine.stop();
+        const turn = activeSession.turns[activeSession.index];
+        if (turn && turn.type === "dialogue" && turn.checked) {
+          activeSession.stats.dialogueCompleted = true;
+        }
+        if (activeSession.index < activeSession.turns.length - 1) {
+          activeSession.index += 1;
+          renderSessionView();
+          maybeAutoPlayCurrentTurn();
+        } else {
+          activeSession.done = true;
+          if (activeSession.mode === "lesson" && activeSession.lessonId) {
+            recordLessonComplete(activeSession.lessonId, activeSession.stats.dialogueCompleted, activeSession.trackId);
+          }
+          AudioEngine.playCue("ok");
+          renderSessionView();
+        }
+      }
+
+      function handleMicToggle(turn) {
+        if (turn.listening) {
+          SpeechEngine.stop();
+          turn.listening = false;
+          renderSessionView();
+          return;
+        }
+        AudioEngine.stop();
+        turn.sttError = "";
+        turn.interimText = "";
+        turn.spokenText = "";
+        turn.scoreResult = null;
+        turn.checked = false;
+        turn.passed = false;
+
+        const started = SpeechEngine.start({
+          onInterim: (txt) => {
+            turn.interimText = txt;
+            renderSessionView();
+          },
+          onResult: (txt) => {
+            turn.spokenText = txt;
+            turn.listening = false;
+            const res = scoreTranscript(txt, turn.item.es);
+            turn.scoreResult = res;
+            turn.checked = true;
+            turn.passed = res.pass;
+            if (res.pass) {
+              AudioEngine.playCue("ok");
+              if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+            } else {
+              AudioEngine.playCue("warn");
+              activeSession.stats.prodMisses += 1;
+              logError(turn.item, "speech", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+            }
+            renderSessionView();
+          },
+          onError: (code) => {
+            turn.listening = false;
+            turn.sttError = code;
+            renderSessionView();
+          },
+          onEnd: () => {
+            if (turn.listening) {
+              turn.listening = false;
+              renderSessionView();
+            }
+          }
+        });
+        if (started) {
+          turn.listening = true;
+          renderSessionView();
+        }
+      }
+
+      function handleCheckBuild(turn) {
+        const built = turn.placedTileIds
+          .map((tid) => turn.tiles.find((t) => t.id === tid)?.text || "")
+          .join(" ");
+        const ok = normalizeEs(built) === normalizeEs(turn.item.es);
+        turn.checked = true;
+        turn.passed = ok;
+        if (ok) {
+          AudioEngine.playCue("ok");
+          if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+        } else {
+          AudioEngine.playCue("warn");
+          activeSession.stats.prodMisses += 1;
+          logError(turn.item, "build", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+        }
+        renderSessionView();
+      }
+
+      document.addEventListener("click", (e) => {
+        const trackBtn = e.target.closest("#trackMenuBtn");
+        if (trackBtn) {
+          toggleTrackMenu();
+          return;
+        }
+
+        const trackPick = e.target.closest("[data-track-pick]");
+        if (trackPick) {
+          switchTrack(trackPick.dataset.trackPick);
+          return;
+        }
+
+        if (trackPicker && !trackPicker.contains(e.target) && trackMenu && !trackMenu.hidden) {
+          closeTrackMenu();
+        }
+
+        const navBtn = e.target.closest(".nav-tab");
+        if (navBtn) {
+          setView(navBtn.dataset.view);
+          return;
+        }
+
+        const startBtn = e.target.closest("[data-start-lesson]");
+        if (startBtn) {
+          startLesson(startBtn.dataset.startLesson);
+          return;
+        }
+
+        const toggleUnitBtn = e.target.closest("[data-toggle-unit]");
+        if (toggleUnitBtn) {
+          toggleUnitCollapsed(state.activeTrack, toggleUnitBtn.dataset.toggleUnit);
+          renderPathView();
+          return;
+        }
+
+        const lengthBtn = e.target.closest("[data-set-length]");
+        if (lengthBtn) {
+          const nextLength = lengthBtn.dataset.setLength === "quick" ? "quick" : "standard";
+          if (state.settings.sessionLength !== nextLength) {
+            state.settings.sessionLength = nextLength;
+            saveState();
+            if (activeSession && activeSession.mode === "lesson" && activeSession.lessonId) {
+              const rebuilt = buildLessonSession(activeSession.lessonId, activeSession.trackId, nextLength);
+              if (rebuilt) {
+                activeSession = rebuilt;
+                renderSessionView();
+                maybeAutoPlayCurrentTurn();
+                showToast(`${nextLength === "quick" ? "Quick" : "Standard"} session (${rebuilt.turns.length} turns)`);
+              }
+            } else {
+              render();
+            }
+          }
+          return;
+        }
+
+        const wmCatBtn = e.target.closest("[data-wm-cat]");
+        if (wmCatBtn) {
+          const catId = wmCatBtn.dataset.wmCat;
+          const idx = wordMixConfig.categories.indexOf(catId);
+          if (idx >= 0) wordMixConfig.categories.splice(idx, 1);
+          else wordMixConfig.categories.push(catId);
+          renderSessionView();
+          return;
+        }
+
+        const wmKindBtn = e.target.closest("[data-wm-kind]");
+        if (wmKindBtn) {
+          wordMixConfig.kind = wmKindBtn.dataset.wmKind || "all";
+          renderSessionView();
+          return;
+        }
+
+        const wmCountBtn = e.target.closest("[data-wm-count]");
+        if (wmCountBtn) {
+          wordMixConfig.count = Number(wmCountBtn.dataset.wmCount) || 10;
+          renderSessionView();
+          return;
+        }
+
+        const actionBtn = e.target.closest("[data-action]");
+        if (actionBtn) {
+          const act = actionBtn.dataset.action;
+          const turn = activeSession && !activeSession.done ? activeSession.turns[activeSession.index] : null;
+          if (act === "go-path") setView("path");
+          else if (act === "go-notebook") setView("notebook");
+          else if (act === "start-weak") startWeakSession(actionBtn.dataset.weakTrack || null);
+          else if (act === "start-word-mix") startWordMixSession();
+          else if (act === "open-word-mix") {
+            activeSession = null;
+            setView("session");
+          } else if (act === "wm-all-cats") {
+            wordMixConfig.categories = WORD_CATEGORIES.map((c) => c.id);
+            renderSessionView();
+          } else if (act === "open-settings") openModal();
+          else if (act === "open-fr-sheet") openFrSheet();
+          else if (act === "play-normal" && turn) AudioEngine.speak(turn.item.es, { rate: 1.0 });
+          else if (act === "play-slow" && turn) AudioEngine.speak(turn.item.es, { rate: 0.75 });
+          else if (act === "toggle-reveal" && turn) {
+            turn.revealed = !turn.revealed;
+            renderSessionView();
+          } else if (act === "toggle-shaky" && turn) {
+            turn.shaky = !turn.shaky;
+            if (turn.shaky) {
+              activeSession.stats.shakyCount += 1;
+              logError(turn.item, "shaky", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+              showToast("Added to Weak Queue");
+            } else {
+              activeSession.stats.shakyCount = Math.max(0, activeSession.stats.shakyCount - 1);
+              unlogShaky(turn.item.id);
+            }
+            renderSessionView();
+          } else if (act === "next-turn") {
+            handleNextTurn();
+          } else if (act === "toggle-mic" && turn) {
+            handleMicToggle(turn);
+          } else if (act === "self-pass" && turn) {
+            turn.checked = true;
+            turn.passed = true;
+            AudioEngine.playCue("ok");
+            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+            renderSessionView();
+          } else if (act === "clear-tiles" && turn) {
+            turn.placedTileIds = [];
+            turn.tiles.forEach((t) => { t.used = false; });
+            renderSessionView();
+          } else if (act === "check-build" && turn) {
+            handleCheckBuild(turn);
+          } else if (act === "play-scene" && turn && turn.type === "dialogue") {
+            AudioEngine.playSequence(turn.dialogue.lines, 1.0, (idx) => {
+              turn.activeLine = idx;
+              updateDialogueHighlight();
+            });
+          }
+          return;
+        }
+
+        const choiceBtn = e.target.closest("[data-choice-idx]");
+        if (choiceBtn && activeSession && !activeSession.done) {
+          const turn = activeSession.turns[activeSession.index];
+          if (!turn || turn.type !== "ear" || turn.answered) return;
+          const idx = Number(choiceBtn.dataset.choiceIdx);
+          const pick = turn.choices[idx];
+          turn.selected = pick;
+          turn.answered = true;
+          turn.correct = pick === turn.item.es;
+          if (turn.correct) {
+            AudioEngine.playCue("ok");
+            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+          } else {
+            AudioEngine.playCue("warn");
+            activeSession.stats.listenMisses += 1;
+            logError(turn.item, "listen", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+          }
+          renderSessionView();
+          return;
+        }
+
+        const modeTab = e.target.closest("[data-set-mode]");
+        if (modeTab && activeSession && !activeSession.done) {
+          const mode = modeTab.dataset.setMode;
+          const turn = activeSession.turns[activeSession.index];
+          if (turn && (turn.type === "speak" || turn.type === "dialogue")) {
+            SpeechEngine.stop();
+            turn.listening = false;
+            turn.prodMode = mode;
+            state.settings.productionMode = mode;
+            saveState();
+            renderSessionView();
+          }
+          return;
+        }
+
+        const addTile = e.target.closest("[data-add-tile]");
+        if (addTile && activeSession && !activeSession.done) {
+          const turn = activeSession.turns[activeSession.index];
+          const tid = addTile.dataset.addTile;
+          const tile = turn?.tiles?.find((t) => t.id === tid);
+          if (tile && !tile.used && !turn.checked) {
+            tile.used = true;
+            turn.placedTileIds.push(tid);
+            renderSessionView();
+          }
+          return;
+        }
+
+        const removeTile = e.target.closest("[data-remove-tile]");
+        if (removeTile && activeSession && !activeSession.done) {
+          const turn = activeSession.turns[activeSession.index];
+          const tid = removeTile.dataset.removeTile;
+          const tile = turn?.tiles?.find((t) => t.id === tid);
+          if (tile && !turn.checked) {
+            tile.used = false;
+            turn.placedTileIds = turn.placedTileIds.filter((x) => x !== tid);
+            renderSessionView();
+          }
+          return;
+        }
+
+        const dlgPlay = e.target.closest("[data-dlg-play]");
+        if (dlgPlay && activeSession && !activeSession.done) {
+          const turn = activeSession.turns[activeSession.index];
+          const i = Number(dlgPlay.dataset.dlgPlay);
+          const rate = Number(dlgPlay.dataset.dlgRate) || 1;
+          const line = turn?.dialogue?.lines?.[i];
+          if (line) {
+            turn.activeLine = i;
+            updateDialogueHighlight();
+            AudioEngine.speak(line.es, {
+              rate,
+              speakerOffset: line.speaker === "Tú" ? 0 : 1,
+              pitch: line.speaker === "Tú" ? 1.0 : 0.94,
+              onEnd: () => {
+                turn.activeLine = -1;
+                updateDialogueHighlight();
+              }
+            });
+          }
+          return;
+        }
+
+        const nbTab = e.target.closest("[data-nb-tab]");
+        if (nbTab) {
+          notebookTab = nbTab.dataset.nbTab;
+          renderNotebookView();
+          return;
+        }
+
+        const filterChip = e.target.closest("[data-filter-unit]");
+        if (filterChip) {
+          notebookUnitFilter = filterChip.dataset.filterUnit;
+          renderNotebookView();
+          return;
+        }
+
+        const trackFilterChip = e.target.closest("[data-filter-track]");
+        if (trackFilterChip) {
+          notebookTrackFilter = trackFilterChip.dataset.filterTrack;
+          renderNotebookView();
+          return;
+        }
+
+        const nbPlay = e.target.closest("[data-nb-play]");
+        if (nbPlay) {
+          AudioEngine.speak(nbPlay.dataset.nbPlay, { rate: Number(nbPlay.dataset.nbRate) || 1 });
+          return;
+        }
+
+        const resolveBtn = e.target.closest("[data-resolve-item]");
+        if (resolveBtn) {
+          resolveWeakItem(resolveBtn.dataset.resolveItem);
+          showToast("Removed from Weak Queue");
+          renderNotebookView();
+          return;
+        }
+
+        const themePick = e.target.closest("[data-theme-pick]");
+        if (themePick) {
+          applyTheme(themePick.dataset.themePick);
+          renderModal();
+          return;
+        }
+
+        if (e.target.id === "cancelResetBtn") {
+          resetConfirmOpen = false;
+          renderModal();
+        } else if (e.target.id === "confirmResetBtn") {
+          const keepTheme = state.settings.theme;
+          state = createDefaultState();
+          state.settings.theme = keepTheme;
+          saveState();
+          activeSession = null;
+          resetConfirmOpen = false;
+          renderModal();
+          render();
+          showToast("Progress reset");
+        }
+      });
+
+      // Modal static controls
+      document.getElementById("themeToggleBtn").addEventListener("click", toggleDayNight);
+      document.getElementById("openSettingsBtn").addEventListener("click", openModal);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
+      settingsModal.addEventListener("click", (e) => {
+        if (e.target === settingsModal) closeModal();
+      });
+      voiceSelect.addEventListener("change", () => {
+        state.settings.voiceURI = voiceSelect.value;
+        saveState();
+        AudioEngine.speak("Hola, ¿qué tal?", { rate: 1.0 });
+      });
+      defaultModeSelect.addEventListener("change", () => {
+        state.settings.productionMode = defaultModeSelect.value;
+        saveState();
+      });
+      autoPlayToggle.addEventListener("change", () => {
+        state.settings.autoPlay = autoPlayToggle.checked;
+        saveState();
+      });
+      if (frTipsToggle) {
+        frTipsToggle.addEventListener("change", () => {
+          state.settings.frTips = frTipsToggle.checked;
+          saveState();
+          if (currentView === "session" && activeSession && !activeSession.done) {
+            renderSessionView();
+          }
+        });
+      }
+      document.getElementById("openFrSheetFromSettingsBtn").addEventListener("click", () => {
+        closeModal();
+        openFrSheet();
+      });
+      document.getElementById("closeFrSheetBtn").addEventListener("click", closeFrSheet);
+      frSheetModal.addEventListener("click", (e) => {
+        if (e.target === frSheetModal) closeFrSheet();
+      });
+      document.getElementById("exportBtn").addEventListener("click", exportJSON);
+      document.getElementById("importBtn").addEventListener("click", () => {
+        pendingImportMode = "replace";
+        document.getElementById("importFileInput").click();
+      });
+      document.getElementById("mergeImportBtn").addEventListener("click", () => {
+        pendingImportMode = "merge";
+        document.getElementById("importFileInput").click();
+      });
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (file) importJSON(file, pendingImportMode);
+        e.target.value = "";
+      });
+      document.getElementById("resetStartBtn").addEventListener("click", () => {
+        resetConfirmOpen = true;
+        renderModal();
+      });
+
+      // Keyboard shortcuts (zero typing drills — navigation & audio only)
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && frSheetModal && !frSheetModal.hidden) {
+          closeFrSheet();
+          return;
+        }
+        if (e.key === "Escape" && trackMenu && !trackMenu.hidden) {
+          closeTrackMenu();
+          return;
+        }
+        if (e.key === "Escape" && !settingsModal.hidden) {
+          closeModal();
+          return;
+        }
+        if (!settingsModal.hidden || (frSheetModal && !frSheetModal.hidden) || currentView !== "session" || !activeSession || activeSession.done) return;
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "select" || tag === "textarea") return;
+
+        const turn = activeSession.turns[activeSession.index];
+        if (!turn) return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (turn.type === "dialogue") {
+            AudioEngine.playSequence(turn.dialogue.lines, 1.0, (idx) => {
+              turn.activeLine = idx;
+              updateDialogueHighlight();
+            });
+          } else {
+            AudioEngine.speak(turn.item.es, { rate: 1.0 });
+          }
+        } else if (e.key === "s" || e.key === "S") {
+          if (turn.type !== "dialogue") AudioEngine.speak(turn.item.es, { rate: 0.75 });
+        } else if (e.key === "r" || e.key === "R") {
+          if (turn.type !== "ear") {
+            turn.revealed = !turn.revealed;
+            renderSessionView();
+          }
+        } else if (e.key === "Enter") {
+          if (turn.type === "anchor" || (turn.type === "ear" && turn.answered) || ((turn.type === "speak" || turn.type === "dialogue") && turn.checked)) {
+            e.preventDefault();
+            handleNextTurn();
+          }
+        }
+      });
+
+      // Sync speaking animation state on the active audio stage
+      AudioEngine.onStateChange = (isSpeaking) => {
+        const stage = document.getElementById("audioStage");
+        if (stage) stage.classList.toggle("is-speaking", isSpeaking);
+      };
+
+      // Load TTS voices asynchronously
+      AudioEngine.loadVoices();
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => {
+          AudioEngine.loadVoices();
+          if (!settingsModal.hidden) renderModal();
+          if (currentView === "path") renderPathView();
+        };
+      }
+
+      // Boot
+      applyTheme(state.settings.theme);
+      render();
+    })();
+  </script>
+</body>
+</html>

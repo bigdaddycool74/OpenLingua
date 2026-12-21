@@ -1,0 +1,36 @@
+name: OpenLingua
+options:
+  bundleIdPrefix: com.bigdaddycool74
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.3.2"
+    CURRENT_PROJECT_VERSION: "132"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+
+targets:
+  OpenLingua:
+    type: application
+    platform: iOS
+    sources:
+      - path: ios/OpenLingua
+        excludes:
+          - Info.plist
+      - path: index.html
+        buildPhase: resources
+      - path: data
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bigdaddycool74.OpenLingua
+        PRODUCT_NAME: OpenLingua
+        INFOPLIST_FILE: ios/OpenLingua/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
