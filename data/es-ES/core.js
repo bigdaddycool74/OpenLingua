@@ -13,8 +13,8 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         desc: "Single everyday words to anchor your ear.",
         level: "Starter",
         items: [
-          { id: "u1l1-1", es: "hola", en: "hi / hello", note: "Crisp, quick greeting — the 'h' is always silent.", distractors: ["adiós", "perdona"], extraTiles: ["vale", "buenas"] },
-          { id: "u1l1-2", es: "vale", en: "okay / got it", note: "Spain's all-purpose 'okay', 'sure', and 'sounds good'.", distractors: ["claro", "venga"], extraTiles: ["hola", "sí"] },
+          { id: "u1l1-1", es: "hola", en: "hi / hello", note: "Crisp, quick greeting — the 'h' is always silent.", distractors: ["adiós", "perdona"], extraTiles: ["vale", "buenas"], frTip: "FR: salut / bonjour" },
+          { id: "u1l1-2", es: "vale", en: "okay / got it", note: "Spain's all-purpose 'okay', 'sure', and 'sounds good'.", distractors: ["claro", "venga"], extraTiles: ["hola", "sí"], frTip: "FR: d'accord / ok (cf. valable)" },
           { id: "u1l1-3", es: "gracias", en: "thanks", note: "Pronounced with the Peninsular 'th' sound on the 'c' (GRAH-thyahs).", frTip: "FR: grâce (de même racine latine)", distractors: ["buenas", "perdona"], extraTiles: ["vale", "hola"] },
           { id: "u1l1-4", es: "perdona", en: "excuse me / sorry", note: "Informal everyday default on the street.", frTip: "FR: pardon / pardonner", distractors: ["hola", "gracias"], extraTiles: ["vale", "buenas"] }
         ]
@@ -26,9 +26,9 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         level: "Starter",
         items: [
           { id: "u1l2-1", es: "café", en: "coffee", note: "Stress on the final syllable: ca-FÉ.", frTip: "FR: café", distractors: ["leche", "tostada"], extraTiles: ["agua", "té"] },
-          { id: "u1l2-2", es: "cortado", en: "espresso with a dash of warm milk", note: "Spain's classic afternoon or morning coffee.", distractors: ["café", "tomate"], extraTiles: ["leche", "solo"] },
+          { id: "u1l2-2", es: "cortado", en: "espresso with a dash of warm milk", note: "Spain's classic afternoon or morning coffee.", distractors: ["café", "tomate"], extraTiles: ["leche", "solo"], frTip: "FR: café noisette" },
           { id: "u1l2-3", es: "leche", en: "milk", note: "Short, clean two syllables: LE-che.", frTip: "FR: lait", distractors: ["azúcar", "agua"], extraTiles: ["café", "fría"] },
-          { id: "u1l2-4", es: "tostada", en: "toast", note: "Usually served thick with olive oil and crushed tomato.", distractors: ["cortado", "cruasán"], extraTiles: ["café", "tomate"] }
+          { id: "u1l2-4", es: "tostada", en: "toast", note: "Usually served thick with olive oil and crushed tomato.", distractors: ["cortado", "cruasán"], extraTiles: ["café", "tomate"], frTip: "FR: tartine grillée (toast)" }
         ]
       },
       {
@@ -38,9 +38,9 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         level: "Beginner",
         items: [
           { id: "u1l3-1", es: "buenos días", en: "good morning", note: "Used until roughly 2 p.m. in Spain.", frTip: "FR: bonjour (bon + jour)", distractors: ["buenas tardes", "hasta luego"], extraTiles: ["noches", "hola"] },
-          { id: "u1l3-2", es: "¿qué tal?", en: "how's it going?", note: "Warmer and faster than '¿cómo estás?'.", distractors: ["¿y tú?", "¿qué pasa?"], extraTiles: ["todo", "bien"] },
+          { id: "u1l3-2", es: "¿qué tal?", en: "how's it going?", note: "Warmer and faster than '¿cómo estás?'.", distractors: ["¿y tú?", "¿qué pasa?"], extraTiles: ["todo", "bien"], frTip: "FR: ça va ? (comment vas-tu ?)" },
           { id: "u1l3-3", es: "sin problema", en: "no problem", note: "Pairs naturally with 'vale' or 'claro'.", frTip: "FR: sans problème", distractors: ["con leche", "sin prisa"], extraTiles: ["por", "favor"] },
-          { id: "u1l3-4", es: "hasta luego", en: "see you later", note: "Spain's standard goodbye, even if you won't meet later that day.", distractors: ["buenos días", "nos vemos"], extraTiles: ["pronto", "mañana"] }
+          { id: "u1l3-4", es: "hasta luego", en: "see you later", note: "Spain's standard goodbye, even if you won't meet later that day.", distractors: ["buenos días", "nos vemos"], extraTiles: ["pronto", "mañana"], frTip: "FR: à plus tard / à bientôt" }
         ]
       },
       {
@@ -61,10 +61,10 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         desc: "Practical 3–5 word bar phrases.",
         level: "Intermediate",
         items: [
-          { id: "u1l5-1", es: "¿me pones un cortado?", en: "could I get a cortado?", note: "'¿Me pones…?' is far more natural than 'Quiero…' in Spain.", distractors: ["¿tienes un momento?", "¿me das la cuenta?"], extraTiles: ["solo", "por"] },
-          { id: "u1l5-2", es: "una tostada con tomate", en: "a toast with tomato", note: "Classic Spanish morning order.", distractors: ["un café con hielo", "dos cafés solos"], extraTiles: ["leche", "queso"] },
-          { id: "u1l5-3", es: "¿te pago ahora?", en: "should I pay you now?", note: "Handy in busy neighborhood bars.", distractors: ["¿tienes mesa fuera?", "¿qué te pongo?"], extraTiles: ["luego", "aquí"] },
-          { id: "u1l5-4", es: "aquí tienes, gracias", en: "here you go, thanks", note: "Friendly exchange when handing over cash or a cup.", distractors: ["buenos días, dime", "vale, hasta luego"], extraTiles: ["muchas", "ahora"] }
+          { id: "u1l5-1", es: "¿me pones un cortado?", en: "could I get a cortado?", note: "'¿Me pones…?' is far more natural than 'Quiero…' in Spain.", distractors: ["¿tienes un momento?", "¿me das la cuenta?"], extraTiles: ["solo", "por"], frTip: "FR: tu me mets un noisette ?" },
+          { id: "u1l5-2", es: "una tostada con tomate", en: "a toast with tomato", note: "Classic Spanish morning order.", distractors: ["un café con hielo", "dos cafés solos"], extraTiles: ["leche", "queso"], frTip: "FR: une tartine à la tomate" },
+          { id: "u1l5-3", es: "¿te pago ahora?", en: "should I pay you now?", note: "Handy in busy neighborhood bars.", distractors: ["¿tienes mesa fuera?", "¿qué te pongo?"], extraTiles: ["luego", "aquí"], frTip: "FR: je te paie maintenant ?" },
+          { id: "u1l5-4", es: "aquí tienes, gracias", en: "here you go, thanks", note: "Friendly exchange when handing over cash or a cup.", distractors: ["buenos días, dime", "vale, hasta luego"], extraTiles: ["muchas", "ahora"], frTip: "FR: voici / tiens, merci" }
         ]
       },
       {
@@ -75,7 +75,7 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         items: [
           { id: "u1l6-1", es: "perdona, ¿tienes un momento?", en: "excuse me, have a moment?", note: "Natural opener before asking a question.", frTip: "FR: pardon / moment", distractors: ["vale, sin problema", "hola, ¿qué tal?"], extraTiles: ["hora", "ahora"] },
           { id: "u1l6-2", es: "todo muy bien, gracias", en: "all very good, thanks", note: "Easy reply to '¿qué tal?'.", frTip: "FR: tout bien", distractors: ["no pasa nada, tranquilo", "ahora mismo voy"], extraTiles: ["mal", "hoy"] },
-          { id: "u1l6-3", es: "bueno, nos vemos luego", en: "alright, see you later", note: "'Bueno' gently signals the chat is wrapping up.", distractors: ["buenas, ¿qué te pongo?", "vale, hasta mañana"], extraTiles: ["pronto", "mañana"] },
+          { id: "u1l6-3", es: "bueno, nos vemos luego", en: "alright, see you later", note: "'Bueno' gently signals the chat is wrapping up.", distractors: ["buenas, ¿qué te pongo?", "vale, hasta mañana"], extraTiles: ["pronto", "mañana"], frTip: "FR: bon, on se voit plus tard" },
           { id: "u1l6-4", es: "vale, sin problema", en: "okay, no problem", note: "Effortless everyday confirmation.", frTip: "FR: sans problème", distractors: ["perdona, no puedo", "gracias, por favor"], extraTiles: ["claro", "todo"] }
         ]
       },
@@ -115,7 +115,7 @@ window.OPENLINGUA_DATA['es-ES'].core = [
           { id: "u2l1-1", es: "metro", en: "metro / subway", note: "Same word for the train system and station.", frTip: "FR: métro", distractors: ["bus", "taxi"], extraTiles: ["calle", "plaza"] },
           { id: "u2l1-2", es: "billete", en: "ticket", note: "In Spain, 'billete' is used for metro, bus, and train tickets.", frTip: "FR: billet", distractors: ["tarjeta", "salida"], extraTiles: ["abono", "metro"] },
           { id: "u2l1-3", es: "salida", en: "exit", note: "Look for green/blue 'Salida' signs in every station.", frTip: "FR: sortie", distractors: ["entrada", "andén"], extraTiles: ["calle", "fondo"] },
-          { id: "u2l1-4", es: "andén", en: "platform", note: "Stress on the end: an-DÉN.", distractors: ["línea", "salida"], extraTiles: ["tren", "billete"] }
+          { id: "u2l1-4", es: "andén", en: "platform", note: "Stress on the end: an-DÉN.", distractors: ["línea", "salida"], extraTiles: ["tren", "billete"], frTip: "FR: quai" }
         ]
       },
       {
@@ -124,9 +124,9 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         desc: "Core 1–2 word direction words.",
         level: "Starter",
         items: [
-          { id: "u2l2-1", es: "recto", en: "straight", note: "Pairs constantly with 'todo recto'.", distractors: ["cerca", "lejos"], extraTiles: ["derecha", "allí"] },
+          { id: "u2l2-1", es: "recto", en: "straight", note: "Pairs constantly with 'todo recto'.", distractors: ["cerca", "lejos"], extraTiles: ["derecha", "allí"], frTip: "FR: droit (cf. direct)" },
           { id: "u2l2-2", es: "derecha", en: "right", note: "Easy to remember for turns and platforms.", frTip: "FR: droite", distractors: ["izquierda", "fondo"], extraTiles: ["recto", "cerca"] },
-          { id: "u2l2-3", es: "izquierda", en: "left", note: "Soft Spanish 'z' (th) sound: eeth-KYER-dah.", distractors: ["derecha", "salida"], extraTiles: ["recto", "allí"] },
+          { id: "u2l2-3", es: "izquierda", en: "left", note: "Soft Spanish 'z' (th) sound: eeth-KYER-dah.", distractors: ["derecha", "salida"], extraTiles: ["recto", "allí"], frTip: "FR: gauche" },
           { id: "u2l2-4", es: "cerca", en: "nearby / close", note: "Opposite of 'lejos' (far).", frTip: "FR: proche (lejos = loin)", distractors: ["lejos", "arriba"], extraTiles: ["aquí", "fondo"] }
         ]
       },
@@ -136,10 +136,10 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         desc: "Handy 2–3 word direction chunks.",
         level: "Beginner",
         items: [
-          { id: "u2l3-1", es: "la salida", en: "the exit", note: "Useful inside large interchanges like Sol or Atocha.", distractors: ["el andén", "la línea"], extraTiles: ["calle", "entrada"] },
-          { id: "u2l3-2", es: "al fondo", en: "at the back", note: "Heard constantly inside stations and shops.", distractors: ["al lado", "allí mismo"], extraTiles: ["cerca", "recto"] },
-          { id: "u2l3-3", es: "todo recto", en: "straight ahead", note: "The #1 walking direction across Spain.", distractors: ["a la derecha", "en la esquina"], extraTiles: ["izquierda", "sigue"] },
-          { id: "u2l3-4", es: "la línea tres", en: "line three", note: "Lines are numbered directly: línea uno, dos, tres.", distractors: ["el andén dos", "cinco minutos"], extraTiles: ["cuatro", "metro"] }
+          { id: "u2l3-1", es: "la salida", en: "the exit", note: "Useful inside large interchanges like Sol or Atocha.", distractors: ["el andén", "la línea"], extraTiles: ["calle", "entrada"], frTip: "FR: la sortie" },
+          { id: "u2l3-2", es: "al fondo", en: "at the back", note: "Heard constantly inside stations and shops.", distractors: ["al lado", "allí mismo"], extraTiles: ["cerca", "recto"], frTip: "FR: au fond" },
+          { id: "u2l3-3", es: "todo recto", en: "straight ahead", note: "The #1 walking direction across Spain.", distractors: ["a la derecha", "en la esquina"], extraTiles: ["izquierda", "sigue"], frTip: "FR: tout droit" },
+          { id: "u2l3-4", es: "la línea tres", en: "line three", note: "Lines are numbered directly: línea uno, dos, tres.", distractors: ["el andén dos", "cinco minutos"], extraTiles: ["cuatro", "metro"], frTip: "FR: la ligne trois" }
         ]
       },
       {
@@ -148,7 +148,7 @@ window.OPENLINGUA_DATA['es-ES'].core = [
         desc: "Short 2–3 word metro chunks.",
         level: "Beginner",
         items: [
-          { id: "u2l4-1", es: "el andén dos", en: "platform two", note: "Clear pairing for catching the right train.", distractors: ["la línea dos", "la salida dos"], extraTiles: ["uno", "tres"] },
+          { id: "u2l4-1", es: "el andén dos", en: "platform two", note: "Clear pairing for catching the right train.", distractors: ["la línea dos", "la salida dos"], extraTiles: ["uno", "tres"], frTip: "FR: le quai deux" },
           { id: "u2l4-2", es: "un transbordo", en: "a transfer", note: "Exact sign word for changing metro lines.", distractors: ["un billete", "una parada"], extraTiles: ["línea", "salida"] },
           { id: "u2l4-3", es: "el abono", en: "the transit pass", note: "Madrid's rechargeable multi-trip card.", distractors: ["la tarjeta", "el cambio"], extraTiles: ["billete", "metro"] },
           { id: "u2l4-4", es: "cinco minutos", en: "five minutes", note: "Common answer to 'how far is it?'.", frTip: "FR: cinq minutes", distractors: ["diez viajes", "una parada"], extraTiles: ["diez", "cerca"] }

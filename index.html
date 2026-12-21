@@ -2280,6 +2280,28 @@
       color: var(--ink-dim);
     }
 
+    @media (max-width: 720px), (hover: none), (pointer: coarse) {
+      .kbd-hints {
+        display: none;
+      }
+    }
+
+    .sync-spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 6px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, currentColor 28%, transparent);
+      border-top-color: currentColor;
+      vertical-align: -2px;
+      animation: syncSpin 0.7s linear infinite;
+    }
+
+    @keyframes syncSpin {
+      to { transform: rotate(360deg); }
+    }
+
     .kbd-hints kbd {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.7rem;
@@ -3130,10 +3152,11 @@
         <div class="data-actions" style="align-items:center;">
           <button type="button" class="btn btn-sm" id="saveSyncTokenBtn">Save</button>
           <button type="button" class="btn btn-sm" id="clearSyncTokenBtn">Clear</button>
-          <button type="button" class="btn btn-sm" id="syncNowBtn">Sync Now</button>
+          <button type="button" class="btn btn-sm" id="syncNowBtn">Test / Sync Now</button>
           <span class="backup-note" id="syncStatusLabel" style="margin:0;">Not configured (local only)</span>
         </div>
-        <p class="backup-note">When saved, auto-syncs progress and Weak Queue with <code>/api/progress</code> using a Bearer token.</p>
+        <p class="backup-note" id="lastSyncedLabel" style="margin-top:6px;">Last synced: never</p>
+        <p class="backup-note">When saved, auto-syncs progress and Weak Queue with <code>https://lingua.bigdaddycool74.duckdns.org/api/progress</code> using a Bearer token.</p>
       </div>
 
       <div class="modal-section">
@@ -3282,7 +3305,7 @@
             - No fetch() required (file:// and WebView friendly)
             - Non-crashing fallback & warning if any track fails to load
          ============================================================ */
-      const APP_VERSION = "1.3.12";
+      const APP_VERSION = "1.3.13";
       const ACTIVE_LANG = "es-ES";
       const OPENLINGUA_DATA = (typeof window !== "undefined" && window.OPENLINGUA_DATA) || {};
       const MISSING_TRACKS = [];
@@ -3804,6 +3827,7 @@
       const SYNC_ENDPOINT = "https://lingua.bigdaddycool74.duckdns.org/api/progress";
       const PENDING_SYNC_KEY = "openlingua:pendingSync";
       const SYNC_TOKEN_KEY = "linguaSyncToken";
+      const LAST_SYNCED_KEY = "openlingua:lastSyncedAt";
       const SYNC_DEBOUNCE_MS = 1500;
       const SYNC_TIMEOUT_MS = 10000;
 
@@ -3811,6 +3835,48 @@
       let syncInFlight = false;
       let syncRerunRequested = false;
       let syncStatusText = "Not configured (local only)";
+      let slowModeActive = false;
+
+      function getLastSyncedAt() {
+        try {
+          return localStorage.getItem(LAST_SYNCED_KEY) || "";
+        } catch {
+          return "";
+        }
+      }
+
+      function setLastSyncedAt(iso) {
+        try {
+          if (iso) localStorage.setItem(LAST_SYNCED_KEY, iso);
+          else localStorage.removeItem(LAST_SYNCED_KEY);
+        } catch {
+          // ignore storage errors
+        }
+        renderLastSyncedLabel();
+      }
+
+      function renderLastSyncedLabel() {
+        const el = document.getElementById("lastSyncedLabel");
+        if (!el) return;
+        const iso = getLastSyncedAt();
+        if (!iso) {
+          el.textContent = "Last synced: never";
+          return;
+        }
+        const d = new Date(iso);
+        el.textContent = Number.isNaN(d.getTime())
+          ? `Last synced: ${iso}`
+          : `Last synced: ${d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}`;
+      }
+
+      function setSyncButtonBusy(busy) {
+        const btn = document.getElementById("syncNowBtn");
+        if (!btn) return;
+        btn.disabled = Boolean(busy);
+        btn.innerHTML = busy
+          ? `<span class="sync-spinner" aria-hidden="true"></span>Syncing…`
+          : "Test / Sync Now";
+      }
 
       function touchStateUpdatedAt() {
         state.locale = ACTIVE_LANG;
@@ -3951,6 +4017,7 @@
           dotBtn.setAttribute("aria-label", msg);
           dotBtn.setAttribute("title", `${msg} (click to sync)`);
         }
+        renderLastSyncedLabel();
       }
 
       function fetchWithTimeout(url, options, timeoutMs) {
@@ -3990,6 +4057,7 @@
           return false;
         }
         syncInFlight = true;
+        setSyncButtonBusy(true);
         setSyncStatus("Syncing...");
 
         const pendingQueue = getPendingSyncQueue();
@@ -4118,7 +4186,9 @@
             didPost = true;
           }
 
-          const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const nowIso = new Date().toISOString();
+          setLastSyncedAt(nowIso);
+          const stamp = new Date(nowIso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           const okMsg = didPost ? `Synced ${stamp} (pushed)` : `Synced ${stamp}`;
           setSyncStatus(okMsg);
           if (manual) showToast(okMsg);
@@ -4133,6 +4203,7 @@
           return false;
         } finally {
           syncInFlight = false;
+          setSyncButtonBusy(false);
           if (syncRerunRequested) {
             syncRerunRequested = false;
             flushAndSyncProgress({ pushLocal: true });
@@ -5050,7 +5121,7 @@
                 ${lastPracticed ? `
                   <button type="button" class="resume-chip" data-start-lesson="${lastPracticed.lesson.id}">
                     <span class="resume-chip-icon" aria-hidden="true">&#9654;</span>
-                    <span class="resume-chip-label">Resume:</span>
+                    <span class="resume-chip-label">Resume last lesson:</span>
                     <span class="resume-chip-title">${lastPracticed.uIdx + 1}.${lastPracticed.lIdx + 1} ${escapeHtml(lastPracticed.lesson.title)}</span>
                     <span class="resume-chip-meta">${escapeHtml(formatDateShort(lastPracticed.record.lastPracticed))}</span>
                   </button>
@@ -5512,10 +5583,10 @@
               ${bodyHtml}
             </div>
             <div class="kbd-hints">
-              <span><kbd>Space</kbd> 1.0×</span>
-              <span><kbd>S</kbd> 0.75× slow</span>
+              <span><kbd>Space</kbd>/<kbd>R</kbd> Replay</span>
+              <span><kbd>S</kbd> 0.75× ${slowModeActive ? "on" : "slow"}</span>
               <span><kbd>F</kbd> 1.25× fast</span>
-              <span><kbd>R</kbd> Reveal</span>
+              <span><kbd>T</kbd> Transcript</span>
               <span><kbd>Enter</kbd> Next</span>
             </div>
           </section>
@@ -6124,6 +6195,7 @@
             ? `${syncStatusText} (${queuedCount} queued)`
             : syncStatusText;
         }
+        renderLastSyncedLabel();
         if (appVersionLabel) appVersionLabel.textContent = `OpenLingua v${APP_VERSION}`;
 
         resetConfirmArea.hidden = !resetConfirmOpen;
@@ -6917,21 +6989,26 @@
         const turn = activeSession.turns[activeSession.index];
         if (!turn) return;
 
-        if (e.code === "Space") {
+        if (e.code === "Space" || e.key === "r" || e.key === "R") {
           e.preventDefault();
           if (turn.type === "dialogue") {
-            AudioEngine.playSequence(turn.dialogue.lines, 1.0, (idx) => {
+            AudioEngine.playSequence(turn.dialogue.lines, slowModeActive ? 0.75 : 1.0, (idx) => {
               turn.activeLine = idx;
               updateDialogueHighlight();
             });
           } else {
-            AudioEngine.speak(turn.item.es, { rate: 1.0 });
+            AudioEngine.speak(turn.item.es, { rate: slowModeActive ? 0.75 : 1.0 });
           }
         } else if (e.key === "s" || e.key === "S") {
-          if (turn.type !== "dialogue") AudioEngine.speak(turn.item.es, { rate: 0.75 });
+          slowModeActive = !slowModeActive;
+          if (turn.type !== "dialogue") {
+            AudioEngine.speak(turn.item.es, { rate: slowModeActive ? 0.75 : 1.0 });
+          }
+          showToast(slowModeActive ? "Slow mode 0.75× on" : "Normal speed 1.0×");
+          renderSessionView();
         } else if (e.key === "f" || e.key === "F") {
           if (turn.type !== "dialogue") AudioEngine.speak(turn.item.es, { rate: 1.25 });
-        } else if (e.key === "r" || e.key === "R") {
+        } else if (e.key === "t" || e.key === "T") {
           if (turn.type !== "ear") {
             turn.revealed = !turn.revealed;
             renderSessionView();

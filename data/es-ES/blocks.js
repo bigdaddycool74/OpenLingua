@@ -13,11 +13,11 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           desc: "One counter frame, five real-world noun swaps.",
           level: "Beginner",
           items: [
-            { id: "bl-u1l1-1", es: "¿me pones un cortado?", en: "could I get a cortado?", note: "Core Spain bar frame: swap the noun after '¿me pones…?'", distractors: ["¿dónde está el cortado?", "¿cuánto vale el cortado?"], extraTiles: ["una", "caña"] },
-            { id: "bl-u1l1-2", es: "¿me pones una caña?", en: "could I get a small draft beer?", note: "'Una caña' is the small, cold draft beer everywhere in Spain.", distractors: ["¿me pones un vaso de agua?", "¿tienes vino tinto?"], extraTiles: ["un", "cortado"] },
-            { id: "bl-u1l1-3", es: "¿me pones un vaso de agua?", en: "could I get a glass of water?", note: "Swap in 'del grifo' for tap water if you like.", distractors: ["¿me pones una caña?", "¿me traes la cuenta?"], extraTiles: ["una", "tapa"] },
-            { id: "bl-u1l1-4", es: "¿me pones dos barras de pan?", en: "could I get two loaves of bread?", note: "Works at the bakery ('panadería') with zero extra grammar.", distractors: ["¿me pones un zumo?", "¿tienes mesa libre?"], extraTiles: ["un", "litro"] },
-            { id: "bl-u1l1-5", es: "¿me pones medio kilo de tomates?", en: "could I get half a kilo of tomatoes?", note: "Same frame at the market stall — just drop the quantity + item.", distractors: ["¿me pones una bolsa?", "¿a cuánto está el pan?"], extraTiles: ["dos", "cañas"] }
+            { id: "bl-u1l1-1", es: "¿me pones un cortado?", en: "could I get a cortado?", note: "Core Spain bar frame: swap the noun after '¿me pones…?'", distractors: ["¿dónde está el cortado?", "¿cuánto vale el cortado?"], extraTiles: ["una", "caña"], frTip: "FR: tu me mets un noisette ?" },
+            { id: "bl-u1l1-2", es: "¿me pones una caña?", en: "could I get a small draft beer?", note: "'Una caña' is the small, cold draft beer everywhere in Spain.", distractors: ["¿me pones un vaso de agua?", "¿tienes vino tinto?"], extraTiles: ["un", "cortado"], frTip: "FR: tu me mets une petite pression ?" },
+            { id: "bl-u1l1-3", es: "¿me pones un vaso de agua?", en: "could I get a glass of water?", note: "Swap in 'del grifo' for tap water if you like.", distractors: ["¿me pones una caña?", "¿me traes la cuenta?"], extraTiles: ["una", "tapa"], frTip: "FR: tu me mets un verre d'eau ?" },
+            { id: "bl-u1l1-4", es: "¿me pones dos barras de pan?", en: "could I get two loaves of bread?", note: "Works at the bakery ('panadería') with zero extra grammar.", distractors: ["¿me pones un zumo?", "¿tienes mesa libre?"], extraTiles: ["un", "litro"], frTip: "FR: tu me mets deux baguettes ?" },
+            { id: "bl-u1l1-5", es: "¿me pones medio kilo de tomates?", en: "could I get half a kilo of tomatoes?", note: "Same frame at the market stall — just drop the quantity + item.", distractors: ["¿me pones una bolsa?", "¿a cuánto está el pan?"], extraTiles: ["dos", "cañas"], frTip: "FR: un demi-kilo de tomates ?" }
           ]
         },
         {
@@ -26,11 +26,11 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           desc: "Polite imperfect 'quería' for bookings and shops.",
           level: "Intermediate",
           items: [
-            { id: "bl-u1l2-1", es: "quería una mesa para dos", en: "I'd like a table for two", note: "Using 'quería' (past) sounds softer and more natural than 'quiero'.", distractors: ["tengo una mesa para tres", "¿dónde está la mesa?"], extraTiles: ["tres", "reserva"] },
-            { id: "bl-u1l2-2", es: "quería reservar para esta noche", en: "I'd like to book for tonight", note: "Keep 'quería + infinitive' ready for calls and reception desks.", distractors: ["quería cancelar la cita", "llegamos mañana por la mañana"], extraTiles: ["mañana", "dos"] },
-            { id: "bl-u1l2-3", es: "quería probar esta talla", en: "I'd like to try this size", note: "Swap 'esta talla' with 'este color' in any shop.", distractors: ["¿tienen otra tienda?", "no me gusta este precio"], extraTiles: ["color", "pagar"] },
-            { id: "bl-u1l2-4", es: "quería cambiar esto, por favor", en: "I'd like to exchange this, please", note: "'Cambiar' handles both exchanges and currency swaps.", distractors: ["quería mirar un poco", "todo está perfecto"], extraTiles: ["mirar", "todo"] },
-            { id: "bl-u1l2-5", es: "quería algo para el dolor de cabeza", en: "I'd like something for a headache", note: "High-mileage pharmacy ('farmacia') frame.", distractors: ["quería un café solo", "busco la salida"], extraTiles: ["café", "salida"] }
+            { id: "bl-u1l2-1", es: "quería una mesa para dos", en: "I'd like a table for two", note: "Using 'quería' (past) sounds softer and more natural than 'quiero'.", distractors: ["tengo una mesa para tres", "¿dónde está la mesa?"], extraTiles: ["tres", "reserva"], frTip: "FR: je voudrais une table pour deux" },
+            { id: "bl-u1l2-2", es: "quería reservar para esta noche", en: "I'd like to book for tonight", note: "Keep 'quería + infinitive' ready for calls and reception desks.", distractors: ["quería cancelar la cita", "llegamos mañana por la mañana"], extraTiles: ["mañana", "dos"], frTip: "FR: réserver pour ce soir" },
+            { id: "bl-u1l2-3", es: "quería probar esta talla", en: "I'd like to try this size", note: "Swap 'esta talla' with 'este color' in any shop.", distractors: ["¿tienen otra tienda?", "no me gusta este precio"], extraTiles: ["color", "pagar"], frTip: "FR: essayer cette taille" },
+            { id: "bl-u1l2-4", es: "quería cambiar esto, por favor", en: "I'd like to exchange this, please", note: "'Cambiar' handles both exchanges and currency swaps.", distractors: ["quería mirar un poco", "todo está perfecto"], extraTiles: ["mirar", "todo"], frTip: "FR: échanger ceci, SVP" },
+            { id: "bl-u1l2-5", es: "quería algo para el dolor de cabeza", en: "I'd like something for a headache", note: "High-mileage pharmacy ('farmacia') frame.", distractors: ["quería un café solo", "busco la salida"], extraTiles: ["café", "salida"], frTip: "FR: quelque chose pour le mal de tête" }
           ]
         }
       ]
@@ -46,11 +46,11 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           desc: "Ask for routes by swapping the destination.",
           level: "Beginner",
           items: [
-            { id: "bl-u2l1-1", es: "¿cómo llego a la estación?", en: "how do I get to the station?", note: "Remember: 'a + el' = 'al'; 'a + la' = 'a la'.", distractors: ["¿a qué hora abre la estación?", "¿dónde pago la estación?"], extraTiles: ["al", "centro"] },
-            { id: "bl-u2l1-2", es: "¿cómo llego al centro?", en: "how do I get to the center?", note: "Use 'al' before masculine nouns like 'centro' or 'aeropuerto'.", distractors: ["¿cómo llego a la farmacia?", "¿está cerrado el centro?"], extraTiles: ["a", "la"] },
-            { id: "bl-u2l1-3", es: "¿cómo llego a la farmacia?", en: "how do I get to the pharmacy?", note: "Pharmacies have a glowing green cross outside.", distractors: ["¿cómo llego al museo?", "¿necesito receta?"], extraTiles: ["al", "museo"] },
-            { id: "bl-u2l1-4", es: "¿cómo llego al aeropuerto?", en: "how do I get to the airport?", note: "Quick way to ask about bus, metro, or Cercanías.", distractors: ["¿dónde está la salida?", "¿sale puntual el vuelo?"], extraTiles: ["a", "la"] },
-            { id: "bl-u2l1-5", es: "¿cómo llego a esta dirección?", en: "how do I get to this address?", note: "Handy when pointing at a map on your phone.", distractors: ["¿es lejos esta calle?", "¿puedo pagar aquí?"], extraTiles: ["calle", "aquí"] }
+            { id: "bl-u2l1-1", es: "¿cómo llego a la estación?", en: "how do I get to the station?", note: "Remember: 'a + el' = 'al'; 'a + la' = 'a la'.", distractors: ["¿a qué hora abre la estación?", "¿dónde pago la estación?"], extraTiles: ["al", "centro"], frTip: "FR: comment aller à la gare ?" },
+            { id: "bl-u2l1-2", es: "¿cómo llego al centro?", en: "how do I get to the center?", note: "Use 'al' before masculine nouns like 'centro' or 'aeropuerto'.", distractors: ["¿cómo llego a la farmacia?", "¿está cerrado el centro?"], extraTiles: ["a", "la"], frTip: "FR: comment aller au centre ?" },
+            { id: "bl-u2l1-3", es: "¿cómo llego a la farmacia?", en: "how do I get to the pharmacy?", note: "Pharmacies have a glowing green cross outside.", distractors: ["¿cómo llego al museo?", "¿necesito receta?"], extraTiles: ["al", "museo"], frTip: "FR: comment aller à la pharmacie ?" },
+            { id: "bl-u2l1-4", es: "¿cómo llego al aeropuerto?", en: "how do I get to the airport?", note: "Quick way to ask about bus, metro, or Cercanías.", distractors: ["¿dónde está la salida?", "¿sale puntual el vuelo?"], extraTiles: ["a", "la"], frTip: "FR: comment aller à l'aéroport ?" },
+            { id: "bl-u2l1-5", es: "¿cómo llego a esta dirección?", en: "how do I get to this address?", note: "Handy when pointing at a map on your phone.", distractors: ["¿es lejos esta calle?", "¿puedo pagar aquí?"], extraTiles: ["calle", "aquí"], frTip: "FR: comment aller à cette adresse ?" }
           ]
         },
         {
@@ -59,11 +59,11 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           desc: "Check availability instantly with one verb stem.",
           level: "Intermediate",
           items: [
-            { id: "bl-u2l2-1", es: "¿tienes mesa en la terraza?", en: "do you have a table on the terrace?", note: "Locals default to informal 'tienes' in casual bars.", distractors: ["¿tienes la cuenta?", "¿dónde está la terraza?"], extraTiles: ["libre", "dentro"] },
-            { id: "bl-u2l2-2", es: "¿tienes leche sin lactosa?", en: "do you have lactose-free milk?", note: "Swap 'sin lactosa' with 'de avena' (oat) or 'de soja' (soy).", distractors: ["¿tienes pan integral?", "¿hay azúcar?"], extraTiles: ["avena", "fría"] },
-            { id: "bl-u2l2-3", es: "¿tienes una talla más grande?", en: "do you have a bigger size?", note: "Swap 'grande' with 'pequeña' (smaller).", distractors: ["¿tienes otro color?", "¿puedo pagar con tarjeta?"], extraTiles: ["pequeña", "color"] },
-            { id: "bl-u2l2-4", es: "¿tiene un cargador de móvil?", en: "do you have a phone charger?", note: "In Spain it's 'el móvil' (not 'el celular').", distractors: ["¿tiene un bolígrafo?", "¿hay wifi gratis?"], extraTiles: ["wifi", "aquí"] },
-            { id: "bl-u2l2-5", es: "¿tienes cambio de veinte euros?", en: "do you have change for twenty euros?", note: "Useful for small shops, buses, and market stalls.", distractors: ["¿aceptas tarjeta?", "¿cuánto cuesta esto?"], extraTiles: ["diez", "tarjeta"] }
+            { id: "bl-u2l2-1", es: "¿tienes mesa en la terraza?", en: "do you have a table on the terrace?", note: "Locals default to informal 'tienes' in casual bars.", distractors: ["¿tienes la cuenta?", "¿dónde está la terraza?"], extraTiles: ["libre", "dentro"], frTip: "FR: une table en terrasse ?" },
+            { id: "bl-u2l2-2", es: "¿tienes leche sin lactosa?", en: "do you have lactose-free milk?", note: "Swap 'sin lactosa' with 'de avena' (oat) or 'de soja' (soy).", distractors: ["¿tienes pan integral?", "¿hay azúcar?"], extraTiles: ["avena", "fría"], frTip: "FR: lait sans lactose ?" },
+            { id: "bl-u2l2-3", es: "¿tienes una talla más grande?", en: "do you have a bigger size?", note: "Swap 'grande' with 'pequeña' (smaller).", distractors: ["¿tienes otro color?", "¿puedo pagar con tarjeta?"], extraTiles: ["pequeña", "color"], frTip: "FR: une taille plus grande ?" },
+            { id: "bl-u2l2-4", es: "¿tiene un cargador de móvil?", en: "do you have a phone charger?", note: "In Spain it's 'el móvil' (not 'el celular').", distractors: ["¿tiene un bolígrafo?", "¿hay wifi gratis?"], extraTiles: ["wifi", "aquí"], frTip: "FR: un chargeur de portable ?" },
+            { id: "bl-u2l2-5", es: "¿tienes cambio de veinte euros?", en: "do you have change for twenty euros?", note: "Useful for small shops, buses, and market stalls.", distractors: ["¿aceptas tarjeta?", "¿cuánto cuesta esto?"], extraTiles: ["diez", "tarjeta"], frTip: "FR: de la monnaie sur vingt euros ?" }
           ]
         }
       ]
@@ -149,7 +149,7 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
             { id: "bl-u5l1-2", es: "me gusta el café sin azúcar", en: "I like coffee without sugar", note: "Swap 'sin azúcar' with 'con leche' or 'con hielo'.", distractors: ["me gusta caminar al sol", "¿tienes té caliente?"], extraTiles: ["hielo", "leche"], frTip: "FR: café / sucre" },
             { id: "bl-u5l1-3", es: "me gusta venir aquí por la tarde", en: "I like coming here in the afternoon", note: "'Me gusta + infinitive' covers activities effortlessly.", distractors: ["voy a volver esta noche", "tengo que salir pronto"], extraTiles: ["mañana", "noche"], frTip: "FR: venir" },
             { id: "bl-u5l1-4", es: "me duele la garganta desde ayer", en: "my throat has hurt since yesterday", note: "Spanish uses 'la' (not 'mi') with body parts after 'me duele'.", distractors: ["me gusta el zumo frío", "necesito pagar la receta"], extraTiles: ["hoy", "agua"], frTip: "FR: gorge (garganta)" },
-            { id: "bl-u5l1-5", es: "me duele un poco la cabeza", en: "my head hurts a little", note: "Add 'un poco' to soften the statement in a pharmacy.", distractors: ["me siento mucho mejor", "voy a tomar un cortado"], extraTiles: ["espalda", "mucho"] }
+            { id: "bl-u5l1-5", es: "me duele un poco la cabeza", en: "my head hurts a little", note: "Add 'un poco' to soften the statement in a pharmacy.", distractors: ["me siento mucho mejor", "voy a tomar un cortado"], extraTiles: ["espalda", "mucho"], frTip: "FR: j'ai un peu mal à la tête" }
           ]
         },
         {
@@ -160,7 +160,7 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           items: [
             { id: "bl-u5l2-1", es: "¿puedo cambiar la cita al jueves?", en: "can I move the appointment to Thursday?", note: "Swap the day after 'al': 'al lunes', 'al martes', 'al jueves'.", distractors: ["¿puedo entrar sin llamar?", "¿cuánto cuesta el abono?"], extraTiles: ["lunes", "martes"], frTip: "FR: jeudi (jueves)" },
             { id: "bl-u5l2-2", es: "¿puedo pasar a las cinco?", en: "can I drop by at five?", note: "'Pasar' works for stopping by clinics, shops, or offices.", distractors: ["¿puedo llevar dos bolsas?", "¿dónde está el ascensor?"], extraTiles: ["seis", "cuatro"], frTip: "FR: passer / cinq" },
-            { id: "bl-u5l2-3", es: "¿puedo dejar el abrigo aquí?", en: "can I leave my coat here?", note: "Swap 'el abrigo' with 'la mochila' or 'el paraguas'.", distractors: ["¿puedo abrir la ventana?", "¿tienes otra talla?"], extraTiles: ["mochila", "bolsa"] },
+            { id: "bl-u5l2-3", es: "¿puedo dejar el abrigo aquí?", en: "can I leave my coat here?", note: "Swap 'el abrigo' with 'la mochila' or 'el paraguas'.", distractors: ["¿puedo abrir la ventana?", "¿tienes otra talla?"], extraTiles: ["mochila", "bolsa"], frTip: "FR: laisser mon manteau ici ?" },
             { id: "bl-u5l2-4", es: "¿puedo hacer una foto rápido?", en: "can I take a quick photo?", note: "In Spain, you 'hacer una foto' (not 'tomar').", distractors: ["¿puedo pedir un vaso?", "¿hay wifi en la mesa?"], extraTiles: ["mesa", "vaso"], frTip: "FR: photo / rapide" },
             { id: "bl-u5l2-5", es: "¿puedo tener el ticket, por favor?", en: "can I have the receipt, please?", note: "In Spain, the shop receipt is 'el ticket' (or 'la factura' for invoice).", distractors: ["¿puedo probar el queso?", "¿aceptas solo efectivo?"], extraTiles: ["factura", "bolsa"], frTip: "FR: ticket" }
           ]
