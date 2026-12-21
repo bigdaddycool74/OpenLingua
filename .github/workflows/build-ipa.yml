@@ -1,0 +1,208 @@
+name: Build OpenLingua IPA
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 16 (fallback to latest)
+        run: |
+          XCODE_16=$(ls -d /Applications/Xcode_16*.app 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -n "${XCODE_16}" ]; then
+            echo "Selecting ${XCODE_16}"
+            sudo xcode-select -s "${XCODE_16}"
+          else
+            LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -n "${LATEST_XCODE}" ]; then
+              echo "Xcode 16 not found; falling back to ${LATEST_XCODE}"
+              sudo xcode-select -s "${LATEST_XCODE}"
+            else
+              echo "::error::No Xcode installation found in /Applications"
+              exit 1
+            fi
+          fi
+          xcodebuild -version
+
+      - name: Install and verify XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Build unsigned iOS app
+        run: |
+          xcodebuild build \
+            -project OpenLingua.xcodeproj \
+            -scheme OpenLingua \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/OpenLingua.app"
+          if [ ! -d "${APP_PATH}" ]; then
+            echo "::error::Built app not found at ${APP_PATH}"
+            exit 1
+          fi
+
+          rm -rf Payload OpenLingua.ipa
+          mkdir -p Payload
+          cp -R "${APP_PATH}" Payload/OpenLingua.app
+
+          # Verify bundled offline web assets kept their relative paths
+          test -f Payload/OpenLingua.app/index.html
+          test -d Payload/OpenLingua.app/data/es-ES
+
+          zip -r -y -q OpenLingua.ipa Payload
+          ls -lh OpenLingua.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenLingua-ipa
+          path: OpenLingua.ipa
+
+      - name: Normalize FlareStore secret path
+        if: github.event_name != 'pull_request'
+        env:
+          RAW_SECRET_PATH: ${{ secrets.REPO_SECRET_PATH }}
+        run: |
+          CLEAN_SECRET_PATH="$(printf '%s' "${RAW_SECRET_PATH}" | sed \
+            -e 's/^[[:space:]]*//' \
+            -e 's/[[:space:]]*$//' \
+            -e 's|^/*||' \
+            -e 's|^opt/flarestore-repo/*||' \
+            -e 's|^/*||' \
+            -e 's|/*$||')"
+
+          if [ -z "${CLEAN_SECRET_PATH}" ]; then
+            echo "::error::REPO_SECRET_PATH secret is missing or empty after normalization."
+            exit 1
+          fi
+
+          echo "::add-mask::${CLEAN_SECRET_PATH}"
+          echo "CLEAN_SECRET_PATH=${CLEAN_SECRET_PATH}" >> "${GITHUB_ENV}"
+
+      - name: Stage FlareStore repo and metadata
+        if: github.event_name != 'pull_request'
+        run: |
+          PLIST="Payload/OpenLingua.app/Info.plist"
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "${PLIST}" 2>/dev/null || echo "")
+          SHORT_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "${PLIST}" 2>/dev/null || echo "")
+          BUILD_VER=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "${PLIST}" 2>/dev/null || echo "")
+
+          BUNDLE_ID="${BUNDLE_ID:-com.bigdaddycool74.OpenLingua}"
+          SHORT_VER="${SHORT_VER:-1.3.2}"
+          BUILD_VER="${BUILD_VER:-132}"
+
+          rm -rf vps-deploy
+          mkdir -p vps-deploy/ipas
+
+          IPA_NAME="OpenLingua-${SHORT_VER}.ipa"
+          cp OpenLingua.ipa "vps-deploy/ipas/${IPA_NAME}"
+
+          ICON_STAGED="false"
+          ICON_CANDIDATE=$(find . -path "*.xcassets/*" -name "AppIcon.png" -not -path "./build/*" | head -n 1 || true)
+          if [ -n "${ICON_CANDIDATE}" ]; then
+            ICON_W=$(sips -g pixelWidth "${ICON_CANDIDATE}" 2>/dev/null | awk '/pixelWidth/ {print $2}' || true)
+            ICON_H=$(sips -g pixelHeight "${ICON_CANDIDATE}" 2>/dev/null | awk '/pixelHeight/ {print $2}' || true)
+            if [ "${ICON_W}" = "1024" ] && [ "${ICON_H}" = "1024" ]; then
+              cp "${ICON_CANDIDATE}" vps-deploy/icon.png
+              ICON_STAGED="true"
+              echo "Staged 1024x1024 icon from ${ICON_CANDIDATE}"
+            else
+              echo "::warning::AppIcon.png found at ${ICON_CANDIDATE} (${ICON_W}x${ICON_H}); expected 1024x1024."
+            fi
+          else
+            echo "::warning::No AppIcon.png found under *.xcassets."
+          fi
+
+          BASE_URL="https://repo.bigdaddycool74.duckdns.org/${CLEAN_SECRET_PATH}"
+          IPA_SIZE=$(stat -f%z "vps-deploy/ipas/${IPA_NAME}")
+          BUILD_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          export BASE_URL BUNDLE_ID SHORT_VER BUILD_VER IPA_NAME IPA_SIZE BUILD_DATE ICON_STAGED
+          python3 - <<'PY'
+          import json
+          import os
+
+          base_url = os.environ["BASE_URL"]
+          bundle_id = os.environ["BUNDLE_ID"]
+          short_ver = os.environ["SHORT_VER"]
+          build_ver = os.environ["BUILD_VER"]
+          ipa_name = os.environ["IPA_NAME"]
+          ipa_size = int(os.environ["IPA_SIZE"])
+          build_date = os.environ["BUILD_DATE"]
+          icon_staged = os.environ["ICON_STAGED"] == "true"
+
+          app = {
+              "name": "OpenLingua",
+              "bundleIdentifier": bundle_id,
+              "developerName": "bigdaddycool74",
+              "localizedDescription": "Offline Spain Spanish (es-ES) audio trainer wrapped in a lightweight WKWebView shell.",
+              "tintColor": "#f5a623",
+              "versions": [
+                  {
+                      "version": short_ver,
+                      "buildVersion": build_ver,
+                      "date": build_date,
+                      "downloadURL": f"{base_url}/ipas/{ipa_name}",
+                      "size": ipa_size,
+                  }
+              ],
+          }
+
+          repo = {
+              "name": "OpenLingua",
+              "identifier": "com.bigdaddycool74.openlingua.repo",
+              "developerName": "bigdaddycool74",
+              "sourceURL": f"{base_url}/repo.json",
+              "apps": [app],
+          }
+
+          if icon_staged:
+              repo["iconURL"] = f"{base_url}/icon.png"
+              app["iconURL"] = f"{base_url}/icon.png"
+
+          with open("vps-deploy/repo.json", "w", encoding="utf-8") as f:
+              json.dump(repo, f, indent=2)
+              f.write("\n")
+          PY
+
+          ls -lhR vps-deploy
+
+      - name: Deploy FlareStore repo to VPS
+        if: github.event_name != 'pull_request'
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          passphrase: ${{ secrets.VPS_SSH_PASSPHRASE }}
+          source: "vps-deploy/*"
+          target: "/opt/flarestore-repo/${{ env.CLEAN_SECRET_PATH }}"
+          strip_components: 1
+          overwrite: true
