@@ -2638,6 +2638,148 @@
       color: var(--ink-dim);
     }
 
+    /* Header sync status dot */
+    .sync-dot-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sync-dot-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ink-dim);
+      opacity: 0.55;
+      transition: background 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sync-dot.is-ok {
+      background: var(--ok);
+      opacity: 1;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent);
+    }
+
+    .sync-dot.is-syncing {
+      background: var(--accent);
+      opacity: 1;
+      animation: syncPulse 1.1s ease-in-out infinite;
+    }
+
+    .sync-dot.is-warn {
+      background: var(--warn);
+      opacity: 1;
+    }
+
+    .sync-dot.is-error {
+      background: #ef4444;
+      opacity: 1;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22);
+    }
+
+    @keyframes syncPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* 4-Track overview strip */
+    .track-overview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 16px;
+    }
+
+    .track-ov-card {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .track-ov-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .track-ov-card.is-active {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface-1));
+    }
+
+    .track-ov-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-ov-pct {
+      font-size: 0.7rem;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-ov-bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--surface-3, var(--surface-2));
+      overflow: hidden;
+    }
+
+    .track-ov-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .track-ov-meta {
+      font-size: 0.67rem;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 640px) {
+      .track-overview-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .commute-btn.active {
+      background: color-mix(in srgb, var(--accent) 18%, var(--surface-2));
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .reset-confirm {
       margin-top: 10px;
       padding: 10px 12px;
@@ -2904,6 +3046,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="sync-dot-btn" id="headerSyncDotBtn" aria-label="Sync status: Not configured" title="Sync status: Not configured (click to sync)">
+          <span class="sync-dot" id="headerSyncDot" aria-hidden="true"></span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Switch to Day Mode" title="Switch to Day Mode">
           <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -3137,7 +3282,7 @@
             - No fetch() required (file:// and WebView friendly)
             - Non-crashing fallback & warning if any track fails to load
          ============================================================ */
-      const APP_VERSION = "1.3.11";
+      const APP_VERSION = "1.3.12";
       const ACTIVE_LANG = "es-ES";
       const OPENLINGUA_DATA = (typeof window !== "undefined" && window.OPENLINGUA_DATA) || {};
       const MISSING_TRACKS = [];
@@ -3502,6 +3647,67 @@
           });
       }
 
+      const SRS_INTERVALS_DAYS = [1, 3, 7, 14, 30];
+
+      function isWeakItemDue(entry, nowMs) {
+        if (!entry || entry.resolved || getItemErrorScore(entry) <= 0) return false;
+        if (!entry.nextReviewAt) return true;
+        const ts = Date.parse(entry.nextReviewAt);
+        return !Number.isFinite(ts) || ts <= (nowMs || Date.now());
+      }
+
+      function getWeakDueItems() {
+        const now = Date.now();
+        return getWeakItems().filter((entry) => isWeakItemDue(entry, now));
+      }
+
+      function getDailyStats() {
+        const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const now = new Date();
+        const todayStr = dayKey(now);
+        const daysPracticed = new Set();
+        let todayCount = 0;
+
+        for (const rec of Object.values(state.lessons || {})) {
+          if (!rec || !rec.lastPracticed) continue;
+          const ts = Date.parse(rec.lastPracticed);
+          if (!Number.isFinite(ts)) continue;
+          const dStr = dayKey(new Date(ts));
+          daysPracticed.add(dStr);
+          if (dStr === todayStr) todayCount += 1;
+        }
+
+        let streakDays = 0;
+        const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (!daysPracticed.has(dayKey(cursor))) {
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        while (daysPracticed.has(dayKey(cursor))) {
+          streakDays += 1;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        return { todayCount, streakDays };
+      }
+
+      function getOldestCompletedLesson() {
+        let best = null;
+        for (const t of TRACKS) {
+          const units = getAllUnits(t.id);
+          units.forEach((unit, uIdx) => {
+            unit.lessons.forEach((lesson, lIdx) => {
+              const rec = getLessonRecord(lesson.id, t.id);
+              if (!rec || (rec.completions || 0) <= 0 || !rec.lastPracticed) return;
+              const ts = Date.parse(rec.lastPracticed);
+              const score = Number.isFinite(ts) ? ts : 0;
+              if (!best || score < best.score) {
+                best = { track: t, unit, lesson, record: rec, uIdx, lIdx, score };
+              }
+            });
+          });
+        }
+        return best;
+      }
+
       function logError(item, kind, lessonId, sourceTrack) {
         const id = item.id;
         const resolvedTrack = normalizeLedgerSource(sourceTrack || item.sourceTrack || state.activeTrack);
@@ -3519,6 +3725,8 @@
           buildMisses: 0,
           shakyTags: 0,
           lastErrorAt: null,
+          srsStep: 0,
+          nextReviewAt: null,
           resolved: false
         };
         if (!existing.sourceTrack) existing.sourceTrack = resolvedTrack;
@@ -3526,7 +3734,10 @@
         if (kind === "speech") existing.speechMismatches += 1;
         if (kind === "build") existing.buildMisses += 1;
         if (kind === "shaky") existing.shakyTags += 1;
-        existing.lastErrorAt = new Date().toISOString();
+        const nowIso = new Date().toISOString();
+        existing.lastErrorAt = nowIso;
+        existing.srsStep = 0;
+        existing.nextReviewAt = nowIso;
         existing.resolved = false;
         state.ledger[id] = existing;
         touchStateUpdatedAt();
@@ -3546,10 +3757,24 @@
         scheduleProgressSync();
       }
 
-      function resolveWeakItem(itemId) {
+      function resolveWeakItem(itemId, advanceSrs = false) {
         const entry = state.ledger[itemId];
         if (!entry) return;
-        entry.resolved = true;
+        if (advanceSrs) {
+          const curStep = Number(entry.srsStep) || 0;
+          if (curStep >= SRS_INTERVALS_DAYS.length - 1) {
+            entry.srsStep = SRS_INTERVALS_DAYS.length;
+            entry.nextReviewAt = null;
+            entry.resolved = true;
+          } else {
+            const days = SRS_INTERVALS_DAYS[curStep] || 1;
+            entry.srsStep = curStep + 1;
+            entry.nextReviewAt = new Date(Date.now() + days * 86400000).toISOString();
+            entry.resolved = false;
+          }
+        } else {
+          entry.resolved = true;
+        }
         touchStateUpdatedAt();
         saveState();
         updateWeakNavBadge();
@@ -3633,7 +3858,6 @@
           locale: ACTIVE_LANG,
           updatedAt: src.updatedAt || new Date().toISOString(),
           activeTrack: normalizeTrackId(src.activeTrack),
-          settings: { ...(src.settings || {}) },
           ui: src.ui ? { collapsedUnits: { ...(src.ui.collapsedUnits || {}) } } : { collapsedUnits: {} },
           lessons: { ...(src.lessons || {}) },
           ledger: { ...(src.ledger || {}) }
@@ -3712,6 +3936,21 @@
         syncStatusText = text;
         const label = document.getElementById("syncStatusLabel");
         if (label) label.textContent = text;
+        const dot = document.getElementById("headerSyncDot");
+        const dotBtn = document.getElementById("headerSyncDotBtn");
+        if (dot) {
+          dot.classList.remove("is-ok", "is-syncing", "is-warn", "is-error");
+          const lower = String(text || "").toLowerCase();
+          if (lower.startsWith("syncing")) dot.classList.add("is-syncing");
+          else if (lower.startsWith("synced")) dot.classList.add("is-ok");
+          else if (lower.includes("http") || lower.includes("failed") || lower.includes("timeout")) dot.classList.add("is-error");
+          else if (lower.includes("queued") || lower.includes("offline")) dot.classList.add("is-warn");
+        }
+        if (dotBtn) {
+          const msg = `Sync status: ${text}`;
+          dotBtn.setAttribute("aria-label", msg);
+          dotBtn.setAttribute("title", `${msg} (click to sync)`);
+        }
       }
 
       function fetchWithTimeout(url, options, timeoutMs) {
@@ -4317,10 +4556,14 @@
 
       function buildWeakSession(trackFilter = null) {
         const allWeak = getWeakItems();
-        const weak = (trackFilter && trackFilter !== "all"
+        const filtered = (trackFilter && trackFilter !== "all"
           ? allWeak.filter((entry) => normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id)) === trackFilter)
           : allWeak
-        ).slice(0, 6);
+        );
+        const now = Date.now();
+        const dueFirst = filtered.filter((e) => isWeakItemDue(e, now));
+        const rest = filtered.filter((e) => !isWeakItemDue(e, now));
+        const weak = dueFirst.concat(rest).slice(0, 6);
         if (!weak.length) return null;
         const turns = weak.map((entry, idx) => {
           const src = normalizeLedgerSource(entry.sourceTrack || inferTrackFromId(entry.lessonId || entry.id));
@@ -4756,6 +4999,9 @@
         }, 0);
         const totalDialogues = units.reduce((sum, u) => sum + u.lessons.filter((l) => l.dialogue).length, 0);
         const weakCount = getWeakItems().length;
+        const weakDueCount = getWeakDueItems().length;
+        const dailyStats = getDailyStats();
+        const oldestLesson = getOldestCompletedLesson();
         const hasEsVoice = AudioEngine.hasEsEsVoice();
         const lastPracticed = getLastPracticedLesson(activeTrack.id);
 
@@ -4799,14 +5045,22 @@
               <span class="pill pill-accent">es-ES · ${units.length} Units · ${totalLessons} Lessons</span>
             </div>
 
-            ${lastPracticed ? `
-              <div class="path-quick-bar">
-                <button type="button" class="resume-chip" data-start-lesson="${lastPracticed.lesson.id}">
-                  <span class="resume-chip-icon" aria-hidden="true">&#9654;</span>
-                  <span class="resume-chip-label">Resume last lesson:</span>
-                  <span class="resume-chip-title">${lastPracticed.uIdx + 1}.${lastPracticed.lIdx + 1} ${escapeHtml(lastPracticed.lesson.title)}</span>
-                  <span class="resume-chip-meta">${escapeHtml(formatDateShort(lastPracticed.record.lastPracticed))}</span>
-                </button>
+            ${(lastPracticed || weakDueCount > 0 || oldestLesson) ? `
+              <div class="path-quick-bar" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                ${lastPracticed ? `
+                  <button type="button" class="resume-chip" data-start-lesson="${lastPracticed.lesson.id}">
+                    <span class="resume-chip-icon" aria-hidden="true">&#9654;</span>
+                    <span class="resume-chip-label">Resume:</span>
+                    <span class="resume-chip-title">${lastPracticed.uIdx + 1}.${lastPracticed.lIdx + 1} ${escapeHtml(lastPracticed.lesson.title)}</span>
+                    <span class="resume-chip-meta">${escapeHtml(formatDateShort(lastPracticed.record.lastPracticed))}</span>
+                  </button>
+                ` : ""}
+                ${weakDueCount > 0
+                  ? `<button type="button" class="btn btn-sm btn-primary" data-action="start-weak">Due Today (${weakDueCount})</button>`
+                  : (oldestLesson
+                      ? `<button type="button" class="btn btn-sm" data-action="review-oldest" data-oldest-track="${oldestLesson.track.id}" data-oldest-lesson="${oldestLesson.lesson.id}" title="Review least-recently practiced lesson">Smart Review: ${escapeHtml(oldestLesson.track.shortName)} ${oldestLesson.uIdx + 1}.${oldestLesson.lIdx + 1}</button>`
+                      : "")
+                }
               </div>
             ` : ""}
 
@@ -4839,18 +5093,37 @@
                 </div>
                 <div class="stat-body">
                   <div class="stat-value">${totalRuns}</div>
-                  <span class="stat-streak ${totalRuns > 0 ? "active" : ""}" aria-hidden="true">${iconFlame}</span>
+                  <span class="stat-streak ${dailyStats.streakDays > 0 || totalRuns > 0 ? "active" : ""}" title="${dailyStats.streakDays} day streak · ${dailyStats.todayCount} today" aria-label="${dailyStats.streakDays} day streak">${iconFlame}${dailyStats.streakDays > 0 ? `<span style="font-size:0.78rem;font-weight:700;margin-left:2px;">${dailyStats.streakDays}d</span>` : ""}</span>
                 </div>
               </div>
               <div class="stat-card">
                 <div class="stat-head">
                   <span class="stat-icon">${iconChat}</span>
-                  <div class="stat-label">${totalDialogues > 0 ? "Dialogues" : "Track"}</div>
+                  <div class="stat-label">${totalDialogues > 0 ? "Dialogues" : "Today"}</div>
                 </div>
                 <div class="stat-body">
-                  <div class="stat-value">${totalDialogues > 0 ? `${dialogueDone}/${totalDialogues}` : escapeHtml(activeTrack.shortName || activeTrack.id)}</div>
+                  <div class="stat-value">${totalDialogues > 0 ? `${dialogueDone}/${totalDialogues}` : dailyStats.todayCount}</div>
                 </div>
               </div>
+            </div>
+
+            <div class="track-overview-strip" aria-label="Track progress overview">
+              ${TRACKS.map((t) => {
+                const tUnits = getAllUnits(t.id);
+                const tTotal = tUnits.reduce((s, u) => s + u.lessons.length, 0);
+                const tDone = tUnits.reduce((s, u) => s + u.lessons.filter((l) => (getLessonRecord(l.id, t.id)?.completions || 0) > 0).length, 0);
+                const tPct = tTotal > 0 ? Math.round((tDone / tTotal) * 100) : 0;
+                return `
+                  <button type="button" class="track-ov-card ${t.id === activeTrack.id ? "is-active" : ""}" data-switch-track="${t.id}">
+                    <span class="track-ov-top">
+                      <span>${escapeHtml(t.shortName || t.name)}</span>
+                      <span class="track-ov-pct">${tPct}%</span>
+                    </span>
+                    <span class="track-ov-bar"><span class="track-ov-fill" style="width:${tPct}%"></span></span>
+                    <span class="track-ov-meta">${tDone}/${tTotal} lessons</span>
+                  </button>
+                `;
+              }).join("")}
             </div>
         `;
 
@@ -5220,6 +5493,9 @@
                 <span class="session-title">${escapeHtml(activeSession.title)}</span>
               </div>
               <div class="session-head-right">
+                <button type="button" class="btn btn-sm commute-btn ${commuteModeActive ? "active" : ""}" data-action="toggle-commute" title="Hands-free audio loop: normal then slow, auto-advances">
+                  ${commuteModeActive ? "Stop Loop" : "Commute"}
+                </button>
                 ${activeSession.mode === "lesson" ? `
                   <div class="length-toggle" role="group" aria-label="Session turn count">
                     <button type="button" class="${state.settings.sessionLength === "quick" ? "active" : ""}" data-set-length="quick" title="Shorter 2-minute check-in">Quick</button>
@@ -5236,8 +5512,9 @@
               ${bodyHtml}
             </div>
             <div class="kbd-hints">
-              <span><kbd>Space</kbd> Replay</span>
+              <span><kbd>Space</kbd> 1.0×</span>
               <span><kbd>S</kbd> 0.75× slow</span>
+              <span><kbd>F</kbd> 1.25× fast</span>
               <span><kbd>R</kbd> Reveal</span>
               <span><kbd>Enter</kbd> Next</span>
             </div>
@@ -5252,7 +5529,8 @@
               <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               ${escapeHtml(labelPlay)}
             </button>
-            ${showSlow ? `<button class="slow-btn" data-action="play-slow">0.75× Slow</button>` : ""}
+            ${showSlow ? `<button class="slow-btn" data-action="play-slow">0.75×</button>` : ""}
+            ${showSlow ? `<button class="slow-btn" data-action="play-fast">1.25×</button>` : ""}
           </div>
         `;
       }
@@ -5943,6 +6221,8 @@
               buildMisses: Math.max(Number(cur.buildMisses) || 0, Number(inc.buildMisses) || 0),
               shakyTags: Math.max(Number(cur.shakyTags) || 0, Number(inc.shakyTags) || 0),
               lastErrorAt: pickNewerIso(cur.lastErrorAt, inc.lastErrorAt),
+              srsStep: Math.max(Number(cur.srsStep) || 0, Number(inc.srsStep) || 0),
+              nextReviewAt: pickNewerIso(cur.nextReviewAt, inc.nextReviewAt),
               // Union of active Weak Queue items: keep active if unresolved in either state
               resolved: Boolean(cur.resolved && inc.resolved)
             };
@@ -6007,8 +6287,61 @@
       /* ============================================================
          7. INTERACTION HANDLERS
          ============================================================ */
+      let commuteModeActive = false;
+      let commuteTimerId = null;
+
+      function stopCommuteMode(skipRender = false) {
+        commuteModeActive = false;
+        if (commuteTimerId) {
+          clearTimeout(commuteTimerId);
+          commuteTimerId = null;
+        }
+        AudioEngine.stop();
+        if (!skipRender && currentView === "session") renderSessionView();
+      }
+
+      function runCommuteStep() {
+        if (!commuteModeActive || !activeSession || activeSession.done || currentView !== "session") {
+          stopCommuteMode(true);
+          return;
+        }
+        const turn = activeSession.turns[activeSession.index];
+        if (!turn || !turn.item || !turn.item.es) {
+          if (activeSession.index < activeSession.turns.length - 1) {
+            activeSession.index += 1;
+            renderSessionView();
+            commuteTimerId = setTimeout(runCommuteStep, 900);
+          } else {
+            stopCommuteMode(false);
+            showToast("Commute loop finished");
+          }
+          return;
+        }
+        if (turn.type !== "ear") {
+          turn.revealed = true;
+          renderSessionView();
+        }
+        AudioEngine.speak(turn.item.es, { rate: 1.0 });
+        commuteTimerId = setTimeout(() => {
+          if (!commuteModeActive) return;
+          AudioEngine.speak(turn.item.es, { rate: 0.75 });
+          commuteTimerId = setTimeout(() => {
+            if (!commuteModeActive) return;
+            if (activeSession.index < activeSession.turns.length - 1) {
+              activeSession.index += 1;
+              renderSessionView();
+              commuteTimerId = setTimeout(runCommuteStep, 600);
+            } else {
+              stopCommuteMode(false);
+              showToast("Commute loop finished");
+            }
+          }, 2600);
+        }, 2300);
+      }
+
       function handleNextTurn() {
         if (!activeSession || activeSession.done) return;
+        stopCommuteMode(true);
         AudioEngine.stop();
         SpeechEngine.stop();
         const turn = activeSession.turns[activeSession.index];
@@ -6217,15 +6550,37 @@
           return;
         }
 
-        const actionBtn = e.target.closest("[data-action]");
+          const switchTrackBtn = e.target.closest("[data-switch-track]");
+          if (switchTrackBtn) {
+            const tid = normalizeTrackId(switchTrackBtn.dataset.switchTrack);
+            if (tid !== state.activeTrack) {
+              state.activeTrack = tid;
+              saveState();
+            }
+            render();
+            return;
+          }
+
+          const actionBtn = e.target.closest("[data-action]");
         if (actionBtn) {
           const act = actionBtn.dataset.action;
           const turn = activeSession && !activeSession.done ? activeSession.turns[activeSession.index] : null;
-          if (act === "go-path") setView("path");
-          else if (act === "go-notebook") setView("notebook");
-          else if (act === "start-weak") startWeakSession(actionBtn.dataset.weakTrack || null);
-          else if (act === "start-word-mix") startWordMixSession();
+          if (act === "go-path") { stopCommuteMode(true); setView("path"); }
+          else if (act === "go-notebook") { stopCommuteMode(true); setView("notebook"); }
+          else if (act === "start-weak") { stopCommuteMode(true); startWeakSession(actionBtn.dataset.weakTrack || null); }
+          else if (act === "review-oldest") {
+            stopCommuteMode(true);
+            const ot = actionBtn.dataset.oldestTrack;
+            const ol = actionBtn.dataset.oldestLesson;
+            if (ot && ol) {
+              state.activeTrack = normalizeTrackId(ot);
+              saveState();
+              startLessonSession(ol, ot);
+            }
+          }
+          else if (act === "start-word-mix") { stopCommuteMode(true); startWordMixSession(); }
           else if (act === "open-word-mix") {
+            stopCommuteMode(true);
             activeSession = null;
             setView("session");
           } else if (act === "wm-all-cats") {
@@ -6235,6 +6590,16 @@
           else if (act === "open-fr-sheet") openFrSheet();
           else if (act === "play-normal" && turn) AudioEngine.speak(turn.item.es, { rate: 1.0 });
           else if (act === "play-slow" && turn) AudioEngine.speak(turn.item.es, { rate: 0.75 });
+          else if (act === "play-fast" && turn) AudioEngine.speak(turn.item.es, { rate: 1.25 });
+          else if (act === "toggle-commute") {
+            if (commuteModeActive) {
+              stopCommuteMode(false);
+            } else {
+              commuteModeActive = true;
+              renderSessionView();
+              runCommuteStep();
+            }
+          }
           else if (act === "toggle-reveal" && turn) {
             turn.revealed = !turn.revealed;
             renderSessionView();
@@ -6257,7 +6622,7 @@
             turn.checked = true;
             turn.passed = true;
             AudioEngine.playCue("ok");
-            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id, true);
             renderSessionView();
           } else if (act === "clear-tiles" && turn) {
             turn.placedTileIds = [];
@@ -6285,7 +6650,7 @@
           turn.correct = pick === turn.item.es;
           if (turn.correct) {
             AudioEngine.playCue("ok");
-            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+            if (activeSession.mode === "weak") resolveWeakItem(turn.item.id, true);
           } else {
             AudioEngine.playCue("warn");
             activeSession.stats.listenMisses += 1;
@@ -6419,6 +6784,16 @@
       });
 
       // Modal static controls
+      const headerSyncDotBtn = document.getElementById("headerSyncDotBtn");
+      if (headerSyncDotBtn) {
+        headerSyncDotBtn.addEventListener("click", () => {
+          if (!getSyncToken()) {
+            openModal();
+            return;
+          }
+          flushAndSyncProgress({ pushLocal: true, manual: true });
+        });
+      }
       document.getElementById("themeToggleBtn").addEventListener("click", toggleDayNight);
       document.getElementById("openSettingsBtn").addEventListener("click", openModal);
       document.getElementById("closeSettingsBtn").addEventListener("click", closeModal);
@@ -6554,6 +6929,8 @@
           }
         } else if (e.key === "s" || e.key === "S") {
           if (turn.type !== "dialogue") AudioEngine.speak(turn.item.es, { rate: 0.75 });
+        } else if (e.key === "f" || e.key === "F") {
+          if (turn.type !== "dialogue") AudioEngine.speak(turn.item.es, { rate: 1.25 });
         } else if (e.key === "r" || e.key === "R") {
           if (turn.type !== "ear") {
             turn.revealed = !turn.revealed;
