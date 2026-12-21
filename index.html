@@ -2614,13 +2614,15 @@
       margin-bottom: 0;
     }
 
-    select.input-select {
+    select.input-select,
+    input.input-select {
       background: var(--surface-2);
       border: 1px solid var(--border-strong);
       border-radius: 9px;
       padding: 6px 10px;
       font-size: 0.82rem;
       max-width: 220px;
+      color: var(--ink);
     }
 
     .data-actions {
@@ -2975,6 +2977,19 @@
       </div>
 
       <div class="modal-section">
+        <span class="modal-label">Cloud Sync</span>
+        <div class="field-row">
+          <label for="syncTokenInput">Sync token (optional)</label>
+          <input type="password" id="syncTokenInput" class="input-select" placeholder="Session cookie (default)" autocomplete="off" spellcheck="false" />
+        </div>
+        <div class="data-actions" style="align-items:center;">
+          <button type="button" class="btn btn-sm" id="syncNowBtn">Sync Now</button>
+          <span class="backup-note" id="syncStatusLabel" style="margin:0;">Local cache ready</span>
+        </div>
+        <p class="backup-note">Auto-syncs progress and Weak Queue with <code>/api/progress</code> when online. Leave token blank to use your signed-in session cookie.</p>
+      </div>
+
+      <div class="modal-section">
         <span class="modal-label">Local Backup (localStorage)</span>
         <div class="data-actions">
           <button class="btn btn-sm" id="exportBtn" title="Download backup JSON with today's date">Export JSON</button>
@@ -3120,7 +3135,7 @@
             - No fetch() required (file:// and WebView friendly)
             - Non-crashing fallback & warning if any track fails to load
          ============================================================ */
-      const APP_VERSION = "1.3.8";
+      const APP_VERSION = "1.3.9";
       const ACTIVE_LANG = "es-ES";
       const OPENLINGUA_DATA = (typeof window !== "undefined" && window.OPENLINGUA_DATA) || {};
       const MISSING_TRACKS = [];
@@ -3287,6 +3302,8 @@
         return {
           version: 2,
           lang: ACTIVE_LANG,
+          locale: ACTIVE_LANG,
+          updatedAt: null,
           activeTrack: DEFAULT_TRACK_ID,
           settings: {
             theme: PRIMARY_DARK_THEME,
@@ -3303,6 +3320,20 @@
           lessons: {}, // { ["trackId:lessonId"]: { completions, lastPracticed, microDialogueDone } }
           ledger: {}   // Shared across tracks: { [itemId]: { ..., sourceTrack } }
         };
+      }
+
+      function pickNewerIso(a, b) {
+        const sa = typeof a === "string" && a ? a : "";
+        const sb = typeof b === "string" && b ? b : "";
+        if (!sa) return sb || null;
+        if (!sb) return sa || null;
+        const ta = Date.parse(sa);
+        const tb = Date.parse(sb);
+        if (Number.isFinite(ta) && Number.isFinite(tb)) {
+          if (ta > tb) return sa;
+          if (tb > ta) return sb;
+        }
+        return sa.localeCompare(sb) >= 0 ? sa : sb;
       }
 
       function hydrateState(parsed) {
@@ -3324,9 +3355,12 @@
             collapsedUnits[normalizeTrackId(tid)] = Array.from(new Set(list.filter((x) => typeof x === "string")));
           }
         }
+        const updatedAt = (parsed && typeof parsed.updatedAt === "string" && parsed.updatedAt) ? parsed.updatedAt : null;
         return {
           version: 2,
           lang: ACTIVE_LANG,
+          locale: ACTIVE_LANG,
+          updatedAt,
           activeTrack,
           settings: mergedSettings,
           ui: { collapsedUnits },
@@ -3493,8 +3527,10 @@
         existing.lastErrorAt = new Date().toISOString();
         existing.resolved = false;
         state.ledger[id] = existing;
+        touchStateUpdatedAt();
         saveState();
         updateWeakNavBadge();
+        scheduleProgressSync();
       }
 
       function unlogShaky(itemId) {
@@ -3502,16 +3538,20 @@
         if (!entry) return;
         entry.shakyTags = Math.max(0, (entry.shakyTags || 0) - 1);
         if (getItemErrorScore(entry) <= 0) entry.resolved = true;
+        touchStateUpdatedAt();
         saveState();
         updateWeakNavBadge();
+        scheduleProgressSync();
       }
 
       function resolveWeakItem(itemId) {
         const entry = state.ledger[itemId];
         if (!entry) return;
         entry.resolved = true;
+        touchStateUpdatedAt();
         saveState();
         updateWeakNavBadge();
+        scheduleProgressSync();
       }
 
       function recordLessonComplete(lessonId, didDialogue, trackId) {
@@ -3526,7 +3566,302 @@
         cur.lastPracticed = new Date().toISOString();
         if (didDialogue) cur.microDialogueDone = true;
         state.lessons[nsKey] = cur;
+        touchStateUpdatedAt();
         saveState();
+        scheduleProgressSync();
+      }
+
+      /* ============================================================
+         2B. CROSS-PLATFORM AUTO-SYNC (/api/progress, offline-first)
+         ============================================================ */
+      const SYNC_ENDPOINT = "/api/progress";
+      const PENDING_SYNC_KEY = "openlingua:pendingSync";
+      const SYNC_TOKEN_KEY = "openlingua:syncToken";
+      const SYNC_DEBOUNCE_MS = 2000;
+
+      let syncTimerId = null;
+      let syncInFlight = false;
+      let syncRerunRequested = false;
+      let syncStatusText = "Local cache ready";
+
+      function touchStateUpdatedAt() {
+        state.locale = ACTIVE_LANG;
+        state.updatedAt = new Date().toISOString();
+      }
+
+      function isSyncOriginSupported() {
+        return typeof window !== "undefined" &&
+          window.location &&
+          (window.location.protocol === "http:" || window.location.protocol === "https:");
+      }
+
+      function getSyncToken() {
+        try {
+          return (localStorage.getItem(SYNC_TOKEN_KEY) || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function setSyncToken(rawToken) {
+        const token = String(rawToken || "").trim();
+        try {
+          if (token) {
+            localStorage.setItem(SYNC_TOKEN_KEY, token);
+          } else {
+            localStorage.removeItem(SYNC_TOKEN_KEY);
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
+
+      function buildSyncHeaders(includeJsonContentType) {
+        const headers = {};
+        if (includeJsonContentType) {
+          headers["Content-Type"] = "application/json";
+        }
+        const token = getSyncToken();
+        if (token) {
+          headers["X-Lingua-Sync-Token"] = token;
+        }
+        return headers;
+      }
+
+      function buildSyncPayload(sourceState) {
+        const src = sourceState || state;
+        return {
+          version: 2,
+          lang: ACTIVE_LANG,
+          locale: ACTIVE_LANG,
+          updatedAt: src.updatedAt || new Date().toISOString(),
+          activeTrack: normalizeTrackId(src.activeTrack),
+          settings: { ...(src.settings || {}) },
+          ui: src.ui ? { collapsedUnits: { ...(src.ui.collapsedUnits || {}) } } : { collapsedUnits: {} },
+          lessons: { ...(src.lessons || {}) },
+          ledger: { ...(src.ledger || {}) }
+        };
+      }
+
+      function getPendingSyncQueue() {
+        try {
+          const raw = localStorage.getItem(PENDING_SYNC_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function savePendingSyncQueue(queue) {
+        try {
+          if (!queue || !queue.length) {
+            localStorage.removeItem(PENDING_SYNC_KEY);
+          } else {
+            localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify(queue));
+          }
+        } catch {
+          // ignore quota errors
+        }
+      }
+
+      function enqueuePendingSync(payload) {
+        const queue = getPendingSyncQueue();
+        if (!queue.length) {
+          savePendingSyncQueue([{ queuedAt: new Date().toISOString(), payload }]);
+          return;
+        }
+        let combined = hydrateState(queue[0].payload);
+        for (let i = 1; i < queue.length; i += 1) {
+          combined = mergeStates(combined, queue[i].payload).mergedState;
+        }
+        combined = mergeStates(combined, payload).mergedState;
+        savePendingSyncQueue([{ queuedAt: new Date().toISOString(), payload: buildSyncPayload(combined) }]);
+      }
+
+      function clearPendingSyncQueue() {
+        savePendingSyncQueue([]);
+      }
+
+      function getSyncFingerprint(s) {
+        const lessons = (s && s.lessons && typeof s.lessons === "object") ? s.lessons : {};
+        const ledger = (s && s.ledger && typeof s.ledger === "object") ? s.ledger : {};
+        const sortedLessons = {};
+        Object.keys(lessons).sort().forEach((k) => {
+          const v = lessons[k] || {};
+          sortedLessons[k] = {
+            completions: Number(v.completions) || 0,
+            lastPracticed: v.lastPracticed || null,
+            microDialogueDone: Boolean(v.microDialogueDone)
+          };
+        });
+        const sortedLedger = {};
+        Object.keys(ledger).sort().forEach((k) => {
+          const v = ledger[k] || {};
+          sortedLedger[k] = {
+            listenMisses: Number(v.listenMisses) || 0,
+            speechMismatches: Number(v.speechMismatches) || 0,
+            buildMisses: Number(v.buildMisses) || 0,
+            shakyTags: Number(v.shakyTags) || 0,
+            lastErrorAt: v.lastErrorAt || null,
+            resolved: Boolean(v.resolved)
+          };
+        });
+        return JSON.stringify({ lessons: sortedLessons, ledger: sortedLedger });
+      }
+
+      function setSyncStatus(text) {
+        syncStatusText = text;
+        const label = document.getElementById("syncStatusLabel");
+        if (label) label.textContent = text;
+      }
+
+      function scheduleProgressSync() {
+        if (!isSyncOriginSupported()) return;
+        if (syncTimerId) clearTimeout(syncTimerId);
+        syncTimerId = setTimeout(() => {
+          syncTimerId = null;
+          flushAndSyncProgress({ pushLocal: true });
+        }, SYNC_DEBOUNCE_MS);
+      }
+
+      async function flushAndSyncProgress(options = {}) {
+        if (!isSyncOriginSupported()) {
+          setSyncStatus("Local only (offline origin)");
+          return false;
+        }
+        if (syncInFlight) {
+          if (options.pushLocal) syncRerunRequested = true;
+          return false;
+        }
+        syncInFlight = true;
+        setSyncStatus("Syncing...");
+
+        const pendingQueue = getPendingSyncQueue();
+        const pushLocal = Boolean(options.pushLocal);
+        let remotePayload = null;
+        let remoteFingerprint = null;
+
+        try {
+          const getRes = await fetch(SYNC_ENDPOINT, {
+            method: "GET",
+            credentials: "include",
+            cache: "no-store",
+            headers: buildSyncHeaders(false)
+          });
+
+          if (getRes.status === 401 || getRes.status === 403) {
+            if (pushLocal) enqueuePendingSync(buildSyncPayload(state));
+            setSyncStatus("Auth required — queued locally");
+            return false;
+          }
+
+          if (getRes.ok) {
+            const text = await getRes.text();
+            if (text && text.trim()) {
+              const parsed = JSON.parse(text);
+              if (parsed && typeof parsed === "object" && (parsed.lessons || parsed.ledger || parsed.updatedAt)) {
+                remotePayload = parsed;
+                remoteFingerprint = getSyncFingerprint(hydrateState(parsed));
+              }
+            }
+          } else if (getRes.status !== 404 && getRes.status !== 204) {
+            if (pushLocal) enqueuePendingSync(buildSyncPayload(state));
+            setSyncStatus("Server unavailable — queued locally");
+            return false;
+          }
+        } catch {
+          if (pushLocal) enqueuePendingSync(buildSyncPayload(state));
+          setSyncStatus("Offline — queued locally");
+          return false;
+        } finally {
+          // Leave syncInFlight true until POST completes below.
+        }
+
+        try {
+          const beforeFingerprint = getSyncFingerprint(state);
+          let merged = state;
+
+          if (remotePayload) {
+            merged = mergeStates(merged, remotePayload).mergedState;
+          }
+          for (const item of pendingQueue) {
+            if (item && item.payload && typeof item.payload === "object") {
+              merged = mergeStates(merged, item.payload).mergedState;
+            }
+          }
+
+          const mergedFingerprint = getSyncFingerprint(merged);
+          if (mergedFingerprint !== beforeFingerprint || (merged.updatedAt && merged.updatedAt !== state.updatedAt)) {
+            state = merged;
+            saveState();
+            updateWeakNavBadge();
+            if (currentView !== "session") {
+              render();
+            }
+          }
+
+          const hasDataToSeed = mergedFingerprint !== '{"lessons":{},"ledger":{}}';
+          const shouldPost = pushLocal || pendingQueue.length > 0 || (remoteFingerprint !== null ? remoteFingerprint !== mergedFingerprint : hasDataToSeed);
+
+          if (shouldPost) {
+            const outgoing = buildSyncPayload(merged);
+            const postRes = await fetch(SYNC_ENDPOINT, {
+              method: "POST",
+              credentials: "include",
+              cache: "no-store",
+              headers: buildSyncHeaders(true),
+              body: JSON.stringify(outgoing)
+            });
+
+            if (postRes.status === 401 || postRes.status === 403) {
+              enqueuePendingSync(outgoing);
+              setSyncStatus("Auth required — queued locally");
+              return false;
+            }
+            if (!postRes.ok) {
+              enqueuePendingSync(outgoing);
+              setSyncStatus("Sync failed — queued locally");
+              return false;
+            }
+
+            try {
+              const postText = await postRes.text();
+              if (postText && postText.trim()) {
+                const postJson = JSON.parse(postText);
+                if (postJson && typeof postJson === "object" && (postJson.lessons || postJson.ledger)) {
+                  const after = mergeStates(state, postJson).mergedState;
+                  if (getSyncFingerprint(after) !== getSyncFingerprint(state)) {
+                    state = after;
+                    saveState();
+                    updateWeakNavBadge();
+                    if (currentView !== "session") render();
+                  }
+                }
+              }
+            } catch {
+              // Ignore non-JSON ack bodies on successful POST.
+            }
+            clearPendingSyncQueue();
+          }
+
+          const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          setSyncStatus(`Synced ${stamp}`);
+          return true;
+        } catch {
+          if (pushLocal || pendingQueue.length > 0) {
+            enqueuePendingSync(buildSyncPayload(state));
+          }
+          setSyncStatus("Offline — queued locally");
+          return false;
+        } finally {
+          syncInFlight = false;
+          if (syncRerunRequested) {
+            syncRerunRequested = false;
+            flushAndSyncProgress({ pushLocal: true });
+          }
+        }
       }
 
       /* ============================================================
@@ -5428,6 +5763,9 @@
       const defaultModeSelect = document.getElementById("defaultModeSelect");
       const autoPlayToggle = document.getElementById("autoPlayToggle");
       const frTipsToggle = document.getElementById("frTipsToggle");
+      const syncTokenInput = document.getElementById("syncTokenInput");
+      const syncNowBtn = document.getElementById("syncNowBtn");
+      const syncStatusLabel = document.getElementById("syncStatusLabel");
       const resetConfirmArea = document.getElementById("resetConfirmArea");
       const appVersionLabel = document.getElementById("appVersionLabel");
       if (appVersionLabel) appVersionLabel.textContent = `OpenLingua v${APP_VERSION}`;
@@ -5462,6 +5800,13 @@
         defaultModeSelect.value = state.settings.productionMode || "speak";
         autoPlayToggle.checked = Boolean(state.settings.autoPlay);
         if (frTipsToggle) frTipsToggle.checked = Boolean(state.settings.frTips);
+        if (syncTokenInput) syncTokenInput.value = getSyncToken();
+        if (syncStatusLabel) {
+          const queuedCount = getPendingSyncQueue().length;
+          syncStatusLabel.textContent = queuedCount && !syncStatusText.includes("queued")
+            ? `${syncStatusText} (${queuedCount} queued)`
+            : syncStatusText;
+        }
         if (appVersionLabel) appVersionLabel.textContent = `OpenLingua v${APP_VERSION}`;
 
         resetConfirmArea.hidden = !resetConfirmOpen;
@@ -5507,8 +5852,9 @@
         showToast("Backup exported");
       }
 
-      function mergeStates(current, parsedIncoming) {
-        const incoming = hydrateState(parsedIncoming);
+      function mergeStates(localState, remoteState) {
+        const current = localState || createDefaultState();
+        const incoming = hydrateState(remoteState);
         const lessons = {};
         let addedLessons = 0;
 
@@ -5523,9 +5869,7 @@
             const cur = lessons[key];
             lessons[key] = {
               completions: Math.max(Number(cur.completions) || 0, Number(inc.completions) || 0),
-              lastPracticed: (cur.lastPracticed || "").localeCompare(inc.lastPracticed || "") >= 0
-                ? cur.lastPracticed
-                : inc.lastPracticed,
+              lastPracticed: pickNewerIso(cur.lastPracticed, inc.lastPracticed),
               microDialogueDone: Boolean(cur.microDialogueDone || inc.microDialogueDone)
             };
           }
@@ -5559,9 +5903,7 @@
               speechMismatches: Math.max(Number(cur.speechMismatches) || 0, Number(inc.speechMismatches) || 0),
               buildMisses: Math.max(Number(cur.buildMisses) || 0, Number(inc.buildMisses) || 0),
               shakyTags: Math.max(Number(cur.shakyTags) || 0, Number(inc.shakyTags) || 0),
-              lastErrorAt: (cur.lastErrorAt || "").localeCompare(inc.lastErrorAt || "") >= 0
-                ? cur.lastErrorAt
-                : inc.lastErrorAt,
+              lastErrorAt: pickNewerIso(cur.lastErrorAt, inc.lastErrorAt),
               // Union of active Weak Queue items: keep active if unresolved in either state
               resolved: Boolean(cur.resolved && inc.resolved)
             };
@@ -5570,10 +5912,14 @@
           }
         }
 
+        const updatedAt = pickNewerIso(current.updatedAt, incoming.updatedAt) || new Date().toISOString();
+
         return {
           mergedState: {
             version: 2,
             lang: ACTIVE_LANG,
+            locale: ACTIVE_LANG,
+            updatedAt,
             activeTrack: current.activeTrack,
             settings: { ...current.settings },
             ui: current.ui ? { collapsedUnits: { ...(current.ui.collapsedUnits || {}) } } : { collapsedUnits: {} },
@@ -5596,13 +5942,17 @@
             if (mode === "merge") {
               const { mergedState, addedLessons, addedWeak } = mergeStates(state, parsed);
               state = mergedState;
+              touchStateUpdatedAt();
               saveState();
+              scheduleProgressSync();
               renderModal();
               render();
               showToast(`Backup merged (+${addedLessons} lessons, +${addedWeak} weak items)`);
             } else {
               state = hydrateState(parsed);
+              touchStateUpdatedAt();
               saveState();
+              scheduleProgressSync();
               applyTheme(state.settings.theme);
               renderModal();
               render();
@@ -6018,6 +6368,8 @@
           const keepTheme = state.settings.theme;
           state = createDefaultState();
           state.settings.theme = keepTheme;
+          touchStateUpdatedAt();
+          clearPendingSyncQueue();
           saveState();
           activeSession = null;
           resetConfirmOpen = false;
@@ -6064,6 +6416,24 @@
       frSheetModal.addEventListener("click", (e) => {
         if (e.target === frSheetModal) closeFrSheet();
       });
+      if (syncTokenInput) {
+        syncTokenInput.addEventListener("change", () => {
+          setSyncToken(syncTokenInput.value);
+          showToast(getSyncToken() ? "Sync token saved" : "Sync token cleared");
+        });
+      }
+      if (syncNowBtn) {
+        syncNowBtn.addEventListener("click", () => {
+          flushAndSyncProgress({ pushLocal: true });
+        });
+      }
+      window.addEventListener("online", () => {
+        flushAndSyncProgress({ pushLocal: true });
+      });
+      window.addEventListener("focus", () => {
+        flushAndSyncProgress();
+      });
+
       document.getElementById("exportBtn").addEventListener("click", exportJSON);
       document.getElementById("importBtn").addEventListener("click", () => {
         pendingImportMode = "replace";
@@ -6148,6 +6518,7 @@
       // Boot
       applyTheme(state.settings.theme);
       render();
+      flushAndSyncProgress();
     })();
   </script>
 </body>
