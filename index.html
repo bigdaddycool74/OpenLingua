@@ -3058,8 +3058,10 @@
 
         stop() {
           if (this.rec) {
-            try { this.rec.abort(); } catch {}
+            const active = this.rec;
             this.rec = null;
+            active._manualStop = true;
+            try { active.abort(); } catch {}
           }
         },
 
@@ -3071,6 +3073,7 @@
           }
           this.stop();
           const rec = new Ctor();
+          rec._manualStop = false;
           this.rec = rec;
           rec.lang = "es-ES";
           rec.interimResults = true;
@@ -3079,17 +3082,19 @@
 
           let gotFinal = false;
           rec.onresult = (ev) => {
-            let interim = "";
+            if (this.rec !== rec || rec._manualStop) return;
+            let combined = "";
             let finalText = "";
-            for (let i = ev.resultIndex; i < ev.results.length; i += 1) {
-              const txt = ev.results[i][0].transcript;
+            for (let i = 0; i < ev.results.length; i += 1) {
+              const txt = (ev.results[i][0] && ev.results[i][0].transcript) || "";
+              if (!txt) continue;
+              combined += txt + " ";
               if (ev.results[i].isFinal) {
                 finalText += txt + " ";
-              } else {
-                interim += txt;
               }
             }
-            if (interim && onInterim) onInterim(interim.trim());
+            const trimmedCombined = combined.trim();
+            if (trimmedCombined && onInterim) onInterim(trimmedCombined);
             if (finalText.trim()) {
               gotFinal = true;
               onResult && onResult(finalText.trim());
@@ -3097,17 +3102,21 @@
           };
           rec.onerror = (ev) => {
             const code = ev.error || "unknown";
+            if (rec._manualStop && code === "aborted") return;
+            if (this.rec !== rec) return;
+            this.rec = null;
             onError && onError(code);
           };
           rec.onend = () => {
-            this.rec = null;
+            if (rec._manualStop) return;
+            if (this.rec === rec) this.rec = null;
             onEnd && onEnd(gotFinal);
           };
           try {
             rec.start();
             return true;
           } catch {
-            this.rec = null;
+            if (this.rec === rec) this.rec = null;
             onError && onError("start-failed");
             return false;
           }
@@ -3133,12 +3142,25 @@
       }
 
       function scoreTranscript(spoken, target) {
-        const sTokens = normalizeEs(spoken).split(" ").filter(Boolean);
-        const tTokens = normalizeEs(target).split(" ").filter(Boolean);
+        const normSpoken = normalizeEs(spoken);
+        const normTarget = normalizeEs(target);
+        const tTokens = normTarget.split(" ").filter(Boolean);
         if (!tTokens.length) return { pass: false, score: 0, words: [] };
+
+        // Match target word/phrase anywhere in live transcript (e.g. "hola" inside "hola hola")
+        const displayWords = tokenizeDisplay(target);
+        if (normSpoken && (` ${normSpoken} `).includes(` ${normTarget} `)) {
+          return {
+            pass: true,
+            score: 100,
+            words: displayWords.map((orig) => ({ word: orig, ok: true }))
+          };
+        }
+
+        const sTokens = normSpoken ? normSpoken.split(" ").filter(Boolean) : [];
         const sPool = [...sTokens];
         let hits = 0;
-        const words = tokenizeDisplay(target).map((orig) => {
+        const words = displayWords.map((orig) => {
           const norm = normalizeEs(orig);
           const idx = sPool.indexOf(norm);
           if (idx >= 0) {
@@ -4248,6 +4270,15 @@
                 </div>
               </div>
             `;
+          } else if (turn.checked && !turn.passed && turn.spokenText) {
+            fallback = `
+              <div class="stt-fallback">
+                <span>Heard “${escapeHtml(turn.spokenText)}”. Tap Continue or confirm if you said it right.</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-sm" data-action="self-pass">I said it aloud</button>
+                </div>
+              </div>
+            `;
           }
 
           area = `
@@ -4772,10 +4803,40 @@
         }
       }
 
+      function finalizeSpeakTranscript(turn, rawText) {
+        const txt = String(rawText || "").trim();
+        if (!txt || turn.checked) return false;
+        SpeechEngine.stop();
+        turn.spokenText = txt;
+        turn.interimText = "";
+        turn.listening = false;
+        turn.sttError = "";
+        const res = scoreTranscript(txt, turn.item.es);
+        turn.scoreResult = res;
+        turn.checked = true;
+        turn.passed = res.pass;
+        if (res.pass) {
+          AudioEngine.playCue("ok");
+          if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
+        } else {
+          AudioEngine.playCue("warn");
+          activeSession.stats.prodMisses += 1;
+          logError(turn.item, "speech", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+        }
+        renderSessionView();
+        return true;
+      }
+
       function handleMicToggle(turn) {
         if (turn.listening) {
+          const captured = (turn.interimText || turn.spokenText || "").trim();
           SpeechEngine.stop();
           turn.listening = false;
+          turn.sttError = "";
+          if (captured && !turn.checked) {
+            finalizeSpeakTranscript(turn, captured);
+            return;
+          }
           renderSessionView();
           return;
         }
@@ -4789,32 +4850,36 @@
 
         const started = SpeechEngine.start({
           onInterim: (txt) => {
+            if (turn.checked) return;
             turn.interimText = txt;
-            renderSessionView();
-          },
-          onResult: (txt) => {
             turn.spokenText = txt;
-            turn.listening = false;
-            const res = scoreTranscript(txt, turn.item.es);
-            turn.scoreResult = res;
-            turn.checked = true;
-            turn.passed = res.pass;
-            if (res.pass) {
-              AudioEngine.playCue("ok");
-              if (activeSession.mode === "weak") resolveWeakItem(turn.item.id);
-            } else {
-              AudioEngine.playCue("warn");
-              activeSession.stats.prodMisses += 1;
-              logError(turn.item, "speech", turn.item.lessonId || activeSession.lessonId, turn.item.sourceTrack || activeSession.trackId);
+            if (scoreTranscript(txt, turn.item.es).pass) {
+              finalizeSpeakTranscript(turn, txt);
+              return;
             }
             renderSessionView();
           },
+          onResult: (txt) => {
+            if (turn.checked) return;
+            finalizeSpeakTranscript(turn, txt);
+          },
           onError: (code) => {
+            const captured = (turn.interimText || turn.spokenText || "").trim();
             turn.listening = false;
+            if (captured && !turn.checked) {
+              finalizeSpeakTranscript(turn, captured);
+              return;
+            }
             turn.sttError = code;
             renderSessionView();
           },
           onEnd: () => {
+            if (turn.checked) return;
+            const captured = (turn.interimText || turn.spokenText || "").trim();
+            if (captured) {
+              finalizeSpeakTranscript(turn, captured);
+              return;
+            }
             if (turn.listening) {
               turn.listening = false;
               renderSessionView();
