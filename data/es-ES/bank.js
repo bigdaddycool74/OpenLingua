@@ -181,5 +181,170 @@ window.OPENLINGUA_DATA['es-ES'].bank = [
           ]
         }
       ]
+    },
+    {
+      id: "bk-u6",
+      title: "Tecnología y móvil",
+      subtitle: "Everyday phone, Wi-Fi, and charger terms in es-ES",
+      lessons: [
+        {
+          id: "bk-u6l1",
+          title: "Móvil y conexión",
+          desc: "Quick tech nouns where Spain differs from Latin America.",
+          level: "Starter",
+          items: [
+            { id: "bk-u6l1-1", es: "el móvil / el ordenador", en: "mobile phone / computer", note: "es-ES terms (vs. LatAm 'celular / computadora').", distractors: ["el coche / la bici", "la mesa / la silla"], extraTiles: ["pantalla", "cable"], frTip: "FR: portable / ordinateur" },
+            { id: "bk-u6l1-2", es: "la contraseña / la clave", en: "the password / passcode", note: "Used for Wi-Fi, apps, and bank logins.", distractors: ["la factura / el ticket", "la calle / la plaza"], extraTiles: ["wifi", "correo"], frTip: "FR: mot de passe" },
+            { id: "bk-u6l1-3", es: "sin cobertura / sin batería", en: "no signal / dead battery", note: "'Cobertura' = cell reception in Spain.", distractors: ["sin azúcar / sin hielo", "solo ida / ida y vuelta"], extraTiles: ["cargador", "enchufe"], frTip: "FR: pas de réseau / batterie" },
+            { id: "bk-u6l1-4", es: "el enchufe / el cargador", en: "the wall outlet / the charger", note: "Spain uses Type C/F two-pin round plugs.", distractors: ["la puerta / la ventana", "el vaso / el plato"], extraTiles: ["batería", "cable"], frTip: "FR: prise / chargeur" },
+            { id: "bk-u6l1-5", es: "los auriculares / el altavoz", en: "headphones / speaker", note: "Also heard as 'cascos' for over-ear headphones in Spain.", distractors: ["las gafas / el reloj", "las llaves / la cartera"], extraTiles: ["música", "audio"], frTip: "FR: écouteurs / haut-parleur" }
+          ]
+        },
+        {
+          id: "bk-u6l2",
+          title: "Mensajes y correo",
+          desc: "Core action words for texts, emails, and links.",
+          level: "Beginner",
+          items: [
+            { id: "bk-u6l2-1", es: "el correo electrónico", en: "email", note: "Usually shortened to 'el correo' or 'el mail' in speech.", distractors: ["el boleto de tren", "la parada de metro"], extraTiles: ["mensaje", "archivo"], frTip: "FR: courriel (correo)" },
+            { id: "bk-u6l2-2", es: "el enlace / la carpeta", en: "the link / the folder", note: "'Enlace' = hyperlink; 'carpeta' = folder (false friend: NOT carpet!).", distractors: ["la mesa / la silla", "la carta / la cuenta"], extraTiles: ["documento", "foto"], frTip: "FR: lien / dossier (carpeta ≠ moquette !)" },
+            { id: "bk-u6l2-3", es: "guardar / borrar", en: "save / delete", note: "Fast pair for phone and computer prompts.", distractors: ["abrir / cerrar", "entrar / salir"], extraTiles: ["enviar", "copiar"], frTip: "FR: sauvegarder / effacer" },
+            { id: "bk-u6l2-4", es: "enviar / reenviar", en: "send / forward", note: "Everyday WhatsApp and email verbs.", distractors: ["subir / bajar", "comprar / vender"], extraTiles: ["archivo", "correo"], frTip: "FR: envoyer / transférer" },
+            { id: "bk-u6l2-5", es: "la captura de pantalla", en: "screenshot", note: "'Pantalla' = screen (phone, TV, or station board).", distractors: ["el billete de vuelta", "la carta de vinos"], extraTiles: ["foto", "móvil"], frTip: "FR: capture d'écran" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bk-u7",
+      title: "Casa y vida diaria",
+      subtitle: "Rooms, keys, appliances, and quick errand vocabulary",
+      lessons: [
+        {
+          id: "bk-u7l1",
+          title: "En casa",
+          desc: "Essential apartment words with common es-ES forms.",
+          level: "Starter",
+          items: [
+            { id: "bk-u7l1-1", es: "el piso / el ascensor", en: "apartment / elevator", note: "es-ES says 'piso' (vs. LatAm 'departamento') and 'ascensor'.", distractors: ["el barrio / la plaza", "el ticket / la bolsa"], extraTiles: ["planta", "puerta"], frTip: "FR: appartement / ascenseur" },
+            { id: "bk-u7l1-2", es: "la lavadora / el lavavajillas", en: "washing machine / dishwasher", note: "Handy for rentals and appliance notes.", distractors: ["la panadería / la farmacia", "la tarjeta / el efectivo"], extraTiles: ["cocina", "nevera"], frTip: "FR: lave-linge / lave-vaisselle" },
+            { id: "bk-u7l1-3", es: "la persiana / la ventana", en: "roller shutter / window", note: "Nearly every Spanish home has built-in 'persianas' for sun and sleep.", distractors: ["la silla / la mesa", "la entrada / la salida"], extraTiles: ["luz", "aire"], frTip: "FR: volet / fenêtre" },
+            { id: "bk-u7l1-4", es: "el aire acondicionado / la calefacción", en: "air conditioning / heating", note: "Seasonal rental essentials across Spain.", distractors: ["el agua fría / caliente", "la cuenta / la propina"], extraTiles: ["calor", "frío"], frTip: "FR: clim / chauffage" },
+            { id: "bk-u7l1-5", es: "las llaves / el buzón", en: "the keys / the mailbox", note: "Daily building vocabulary.", distractors: ["las gafas / el reloj", "los zapatos / el abrigo"], extraTiles: ["puerta", "piso"], frTip: "FR: clés / boîte aux lettres" }
+          ]
+        },
+        {
+          id: "bk-u7l2",
+          title: "Averías y ayuda",
+          desc: "Quick words when something leaks, breaks, or needs replacing.",
+          level: "Intermediate",
+          items: [
+            { id: "bk-u7l2-1", es: "no funciona / está estropeado", en: "it doesn't work / it's broken", note: "es-ES favors 'estropeado' for broken appliances.", distractors: ["está abierto / cerrado", "es barato / caro"], extraTiles: ["roto", "luz"], frTip: "FR: ne marche pas / en panne" },
+            { id: "bk-u7l2-2", es: "el grifo / la ducha", en: "the tap/faucet / the shower", note: "'Agua del grifo' = tap water.", distractors: ["el plato / el vaso", "el suelo / el techo"], extraTiles: ["agua", "baño"], frTip: "FR: robinet / douche" },
+            { id: "bk-u7l2-3", es: "la bombilla / el interruptor", en: "the light bulb / the switch", note: "Everyday hardware-store words.", distractors: ["la maleta / la bolsa", "la cuchara / el cuchillo"], extraTiles: ["luz", "enchufe"], frTip: "FR: ampoule / interrupteur" },
+            { id: "bk-u7l2-4", es: "la toalla / la manta", en: "the towel / the blanket", note: "Fast ask at hotels or Airbnbs.", distractors: ["la camisa / el abrigo", "la sopa / la ensalada"], extraTiles: ["cama", "almohada"], frTip: "FR: serviette / couverture" },
+            { id: "bk-u7l2-5", es: "la basura / reciclar", en: "the trash / to recycle", note: "Spain separates glass (verde), paper (azul), and packaging (amarillo).", distractors: ["la compra / pagar", "la cocina / cenar"], extraTiles: ["bolsa", "plástico"], frTip: "FR: poubelle / recycler" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bk-u8",
+      title: "Ropa y falsos amigos",
+      subtitle: "Shopping sizes, clothes, and FR/EN false friends to catch fast",
+      lessons: [
+        {
+          id: "bk-u8l1",
+          title: "En la tienda de ropa",
+          desc: "Sizes, fitting rooms, and return vocabulary.",
+          level: "Beginner",
+          items: [
+            { id: "bk-u8l1-1", es: "el probador / la talla", en: "the fitting room / clothing size", note: "'Talla' is for clothes; 'número' is for shoes.", distractors: ["el mostrador / el precio", "el ascensor / la planta"], extraTiles: ["pequeña", "grande"], frTip: "FR: cabine / taille" },
+            { id: "bk-u8l1-2", es: "la camiseta / la camisa", en: "T-shirt / button-up shirt", note: "Two-letter difference, very common mix-up.", distractors: ["la chaqueta / el abrigo", "la falda / el pantalón"], extraTiles: ["azul", "blanca"], frTip: "FR: t-shirt / chemise" },
+            { id: "bk-u8l1-3", es: "los vaqueros / las zapatillas", en: "jeans / sneakers", note: "es-ES says 'vaqueros' (jeans) and 'zapatillas' (sneakers/slippers).", distractors: ["los calcetines / los guantes", "las gafas / las llaves"], extraTiles: ["zapatos", "ropa"], frTip: "FR: jean / baskets" },
+            { id: "bk-u8l1-4", es: "cambiar / devolver", en: "exchange / return (refund)", note: "Ask for 'el ticket' to keep return options open.", distractors: ["probar / llevar", "abrir / cerrar"], extraTiles: ["ticket", "compra"], frTip: "FR: échanger / rendre" },
+            { id: "bk-u8l1-5", es: "me queda grande / estrecho", en: "it's too big / too tight on me", note: "'Me queda + adj' covers how clothes fit.", distractors: ["me duele la cabeza", "me gusta este barrio"], extraTiles: ["pequeño", "bien"], frTip: "FR: trop grand / étroit" }
+          ]
+        },
+        {
+          id: "bk-u8l2",
+          title: "Falsos amigos clave",
+          desc: "Spot sneaky ES/FR/EN look-alikes before they trip your ear.",
+          level: "Intermediate",
+          items: [
+            { id: "bk-u8l2-1", es: "constipado (≠ constipated)", en: "having a head cold", note: "False friend! 'Tengo un constipado' = I have a cold.", distractors: ["cansado / con sueño", "contento / feliz"], extraTiles: ["garganta", "farmacia"], frTip: "FR: enrhumé (faux ami !)" },
+            { id: "bk-u8l2-2", es: "actualmente (≠ actually)", en: "currently / nowadays", note: "For 'actually / in fact', say 'en realidad'.", distractors: ["rápidamente", "normalmente"], extraTiles: ["ahora", "realidad"], frTip: "FR: actuellement (vrai ami FR !)" },
+            { id: "bk-u8l2-3", es: "carpeta (≠ carpet)", en: "folder / binder", note: "Carpet/rug is 'alfombra' in Spanish.", distractors: ["chaqueta", "maleta"], extraTiles: ["papel", "archivo"], frTip: "FR: dossier (faux ami EN)" },
+            { id: "bk-u8l2-4", es: "embarazada (≠ embarrassed)", en: "pregnant", note: "Embarrassed is 'avergonzado/a' or 'me da corte' in Spain.", distractors: ["preocupada", "ocupada"], extraTiles: ["vergüenza", "corte"], frTip: "FR: enceinte (faux ami EN)" },
+            { id: "bk-u8l2-5", es: "largo (≠ large)", en: "long", note: "Big/large is 'grande'; 'largo' always means length or duration.", distractors: ["ancho", "alto"], extraTiles: ["corto", "grande"], frTip: "FR: long (faux ami EN)" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bk-u9",
+      title: "Tiempo, números y horas",
+      subtitle: "Fast-ear clock times, weather words, and everyday totals",
+      lessons: [
+        {
+          id: "bk-u9l1",
+          title: "La hora rápida",
+          desc: "Decode quarter-past, half-past, and quarter-to effortlessly.",
+          level: "Starter",
+          items: [
+            { id: "bk-u9l1-1", es: "en punto / y media", en: "o'clock / half past", note: "'Las ocho en punto' = 8:00 sharp; 'y media' = :30.", distractors: ["por la mañana / tarde", "antes / después"], extraTiles: ["ocho", "nueve"], frTip: "FR: pile / et demie" },
+            { id: "bk-u9l1-2", es: "y cuarto / menos cuarto", en: "quarter past / quarter to", note: "'Las seis menos cuarto' = 5:45 (6 minus a quarter).", distractors: ["y diez / menos diez", "tarde / pronto"], extraTiles: ["hora", "cinco"], frTip: "FR: et quart / moins le quart" },
+            { id: "bk-u9l1-3", es: "hace un rato / dentro de poco", en: "a little while ago / shortly", note: "Super common vague time markers in conversation.", distractors: ["el mes pasado / el año", "todos los días"], extraTiles: ["ahora", "luego"], frTip: "FR: tout à l'heure / bientôt" },
+            { id: "bk-u9l1-4", es: "de lunes a viernes", en: "Monday through Friday", note: "Seen on nearly every weekday menu and office door.", distractors: ["sábado y domingo", "todos los festivos"], extraTiles: ["sábado", "horario"], frTip: "FR: du lundi au vendredi" },
+            { id: "bk-u9l1-5", es: "el fin de semana", en: "the weekend", note: "Often shortened casually to 'el finde' in Spain.", distractors: ["la semana pasada", "el próximo mes"], extraTiles: ["viernes", "domingo"], frTip: "FR: le week-end" }
+          ]
+        },
+        {
+          id: "bk-u9l2",
+          title: "El tiempo en la calle",
+          desc: "Quick small-talk weather chunks heard in elevators and bakeries.",
+          level: "Beginner",
+          items: [
+            { id: "bk-u9l2-1", es: "hace sol / hace buen tiempo", en: "it's sunny / the weather is nice", note: "Spanish uses 'hacer' (not 'estar') for most weather.", distractors: ["hay niebla / nieve", "llueve fuerte"], extraTiles: ["calor", "día"], frTip: "FR: il fait beau" },
+            { id: "bk-u9l2-2", es: "hace frío / hace viento", en: "it's cold / it's windy", note: "Add 'mucho' before the noun: 'hace mucho frío'.", distractors: ["hace sol / calor", "está abierto"], extraTiles: ["abrigo", "mucho"], frTip: "FR: il fait froid / du vent" },
+            { id: "bk-u9l2-3", es: "está nublado / llueve", en: "it's cloudy / it's raining", note: "'Nublado' uses 'estar' because it's a state.", distractors: ["hace fresco", "sale el sol"], extraTiles: ["paraguas", "lluvia"], frTip: "FR: nuageux / il pleut" },
+            { id: "bk-u9l2-4", es: "hace fresco por la noche", en: "it's cool/chilly at night", note: "'Fresco' = pleasant cool breeze (not freezing).", distractors: ["hace un calor terrible", "no hay nada de aire"], extraTiles: ["tarde", "chaqueta"], frTip: "FR: il fait frais le soir" },
+            { id: "bk-u9l2-5", es: "qué buena temperatura hoy", en: "what a nice temperature today", note: "Instant friendly opener with neighbors or waiters.", distractors: ["qué tráfico tan malo", "qué prisa tenemos"], extraTiles: ["día", "sol"], frTip: "FR: quelle bonne température" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bk-u10",
+      title: "Salud, farmacia y urgencias",
+      subtitle: "High-value symptoms, remedies, and calm emergency terms",
+      lessons: [
+        {
+          id: "bk-u10l1",
+          title: "En la farmacia",
+          desc: "Ask clearly for everyday remedies at a Spanish pharmacy.",
+          level: "Intermediate",
+          items: [
+            { id: "bk-u10l1-1", es: "dolor de cabeza / de garganta", en: "headache / sore throat", note: "Clean 'dolor de + body part' pattern.", distractors: ["ganas de comer", "cita previa"], extraTiles: ["espalda", "estómago"], frTip: "FR: mal de tête / gorge" },
+            { id: "bk-u10l1-2", es: "las pastillas / el jarabe", en: "tablets/pills / cough syrup", note: "Common pharmacy formats in Spain.", distractors: ["las gafas / el reloj", "la bolsa / el ticket"], extraTiles: ["receta", "agua"], frTip: "FR: comprimés / sirop" },
+            { id: "bk-u10l1-3", es: "tiritas / crema solar", en: "band-aids / sunscreen", note: "es-ES says 'tiritas' for adhesive bandages.", distractors: ["toallas / mantas", "jabón / champú"], extraTiles: ["herida", "sol"], frTip: "FR: pansements / crème solaire" },
+            { id: "bk-u10l1-4", es: "la alergia / la fiebre", en: "allergy / fever", note: "Instant cognates worth anchoring by ear.", distractors: ["la prisa / la calma", "la fila / el turno"], extraTiles: ["médico", "calor"], frTip: "FR: allergie / fièvre" },
+            { id: "bk-u10l1-5", es: "una vez al día / cada ocho horas", en: "once a day / every eight hours", note: "Standard dosing phrasing on Spanish boxes.", distractors: ["de lunes a viernes", "solo efectivo"], extraTiles: ["dos", "comer"], frTip: "FR: une fois par jour" }
+          ]
+        },
+        {
+          id: "bk-u10l2",
+          title: "Avisos y emergencias",
+          desc: "Stay calm and decode critical public signs across Spain.",
+          level: "Advanced",
+          items: [
+            { id: "bk-u10l2-1", es: "emergencias: 112", en: "emergencies: 112", note: "Free EU-wide emergency number across all of Spain.", distractors: ["cita previa", "solo efectivo"], extraTiles: ["ayuda", "policía"], frTip: "FR: urgences : 112" },
+            { id: "bk-u10l2-2", es: "urgencias / centro de salud", en: "ER / local health clinic", note: "'Centro de salud' handles neighborhood non-emergency visits.", distractors: ["ayuntamiento / correos", "estación / aeropuerto"], extraTiles: ["hospital", "médico"], frTip: "FR: urgences / centre de santé" },
+            { id: "bk-u10l2-3", es: "he perdido la cartera / el pasaporte", en: "I've lost my wallet / my passport", note: "Use present perfect 'he perdido' in Spain.", distractors: ["he pagado el billete", "he llegado a tiempo"], extraTiles: ["móvil", "llaves"], frTip: "FR: perdu le portefeuille / passeport" },
+            { id: "bk-u10l2-4", es: "necesito un médico, por favor", en: "I need a doctor, please", note: "Direct, unmistakable request.", distractors: ["necesito una bolsa", "quiero cambiar moneda"], extraTiles: ["ayuda", "urgente"], frTip: "FR: j'ai besoin d'un médecin" },
+            { id: "bk-u10l2-5", es: "comisaría / policía local", en: "police station / local police", note: "Used for theft reports ('una denuncia') and lost documents.", distractors: ["panadería / frutería", "terraza / comedor"], extraTiles: ["denuncia", "ayuda"], frTip: "FR: commissariat / police locale" }
+          ]
+        }
+      ]
     }
 ];

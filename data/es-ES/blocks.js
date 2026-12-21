@@ -166,5 +166,170 @@ window.OPENLINGUA_DATA['es-ES'].blocks = [
           ]
         }
       ]
+    },
+    {
+      id: "bl-u6",
+      title: "Te apetece… / Me viene…",
+      subtitle: "Make casual plans and handle schedules like a local",
+      lessons: [
+        {
+          id: "bl-u6l1",
+          title: "¿Te apetece…?",
+          desc: "The #1 Spain Spanish frame for suggesting plans naturally.",
+          level: "Beginner",
+          items: [
+            { id: "bl-u6l1-1", es: "¿te apetece tomar un café?", en: "feel like grabbing a coffee?", note: "In Spain, '¿te apetece…?' sounds far warmer than '¿quieres…?'", distractors: ["¿tienes que trabajar hoy?", "¿dónde está tu oficina?"], extraTiles: ["caña", "paseo"], frTip: "FR: ça te dit un café ?" },
+            { id: "bl-u6l1-2", es: "¿te apetece cenar fuera esta noche?", en: "feel like eating out tonight?", note: "Swap 'cenar fuera' with 'dar una vuelta' or 'ver una peli'.", distractors: ["¿puedes traer la factura?", "¿cuándo sale el tren?"], extraTiles: ["comer", "mañana"], frTip: "FR: dîner dehors ce soir" },
+            { id: "bl-u6l1-3", es: "¿te apetece sentarte en la terraza?", en: "feel like sitting on the terrace?", note: "'Sentarse' conjugates as 'sentarte' for tú.", distractors: ["¿te duele mucho la espalda?", "¿hay sitio en el metro?"], extraTiles: ["dentro", "barra"], frTip: "FR: terrasse (terraza)" },
+            { id: "bl-u6l1-4", es: "¿te apetece algo dulce de postre?", en: "feel like something sweet for dessert?", note: "Works with any noun phrase after '¿te apetece…?'.", distractors: ["¿necesitas una bolsa grande?", "¿llevas cambio suelto?"], extraTiles: ["frío", "café"], frTip: "FR: dessert (postre)" },
+            { id: "bl-u6l1-5", es: "me apetece mucho, ¡vamos!", en: "I really feel like it, let's go!", note: "Easy enthusiastic reply reusing the exact verb.", distractors: ["no tengo tiempo ahora", "lo dejo para el lunes"], extraTiles: ["luego", "genial"], frTip: "FR: ça me dit vraiment" }
+          ]
+        },
+        {
+          id: "bl-u6l2",
+          title: "Me viene bien / mal…",
+          desc: "Say when times work or clash effortlessly.",
+          level: "Intermediate",
+          items: [
+            { id: "bl-u6l2-1", es: "el lunes por la tarde me viene bien", en: "Monday afternoon works well for me", note: "Swap day + time before 'me viene bien'.", distractors: ["el martes estoy de viaje", "no encuentro la dirección"], extraTiles: ["jueves", "mañana"], frTip: "FR: lundi après-midi me va" },
+            { id: "bl-u6l2-2", es: "a las cinco me viene genial", en: "five o'clock works great for me", note: "'Genial' boosts 'bien' naturally in Spain.", distractors: ["a las ocho cierra el bar", "llevo diez minutos esperando"], extraTiles: ["seis", "mejor"], frTip: "FR: cinq heures parfait" },
+            { id: "bl-u6l2-3", es: "hoy por la noche me viene mal", en: "tonight doesn't work for me", note: "Polite decline without over-explaining.", distractors: ["hoy hace bastante sol", "aquí tienes el recibo"], extraTiles: ["mañana", "lunes"], frTip: "FR: ce soir ne m'arrange pas" },
+            { id: "bl-u6l2-4", es: "¿te viene mejor un poco antes?", en: "does a bit earlier suit you better?", note: "Swap 'antes' with 'después' or 'más tarde'.", distractors: ["¿te gusta más el queso?", "¿te importa cerrar la puerta?"], extraTiles: ["tarde", "luego"], frTip: "FR: un peu avant" },
+            { id: "bl-u6l2-5", es: "el viernes a las dos me viene perfecto", en: "Friday at two suits me perfectly", note: "Locks in lunch or meeting plans in one chunk.", distractors: ["el domingo está todo cerrado", "tengo cita en el médico"], extraTiles: ["sábado", "una"], frTip: "FR: vendredi à deux heures" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bl-u7",
+      title: "Estoy… / Llevo… (tiempo y estado)",
+      subtitle: "High-frequency frames for progress, waiting, and how you feel",
+      lessons: [
+        {
+          id: "bl-u7l1",
+          title: "Llevo… (duration)",
+          desc: "Express 'I've been doing X for Y time' without awkward tense shifts.",
+          level: "Intermediate",
+          items: [
+            { id: "bl-u7l1-1", es: "llevo diez minutos esperando", en: "I've been waiting ten minutes", note: "'Llevar + time + gerund' is pure Spanish fluency.", distractors: ["tengo diez euros sueltos", "vuelvo en diez días"], extraTiles: ["cinco", "hora"], frTip: "FR: j'attends depuis dix minutes" },
+            { id: "bl-u7l1-2", es: "llevo dos meses viviendo aquí", en: "I've been living here for two months", note: "Swap the time unit freely: semanas, meses, años.", distractors: ["voy a viajar dos meses", "tengo dos maletas grandes"], extraTiles: ["años", "semanas"], frTip: "FR: deux mois (dos meses)" },
+            { id: "bl-u7l1-3", es: "llevo un rato buscando la salida", en: "I've been looking for the exit for a while", note: "'Un rato' = a little while.", distractors: ["busco una mesa al sol", "salgo ahora hacia el centro"], extraTiles: ["entrada", "farmacia"], frTip: "FR: chercher la sortie" },
+            { id: "bl-u7l1-4", es: "llevo todo el día con mucho lío", en: "I've been swamped all day", note: "'Con lío' = busy / hectic in Spain.", distractors: ["todo el día hace calor", "he dormido muy bien hoy"], extraTiles: ["tarde", "trabajo"], frTip: "FR: toute la journée" },
+            { id: "bl-u7l1-5", es: "¿cuánto llevas en España?", en: "how long have you been in Spain?", note: "You'll hear this exact question from new friends.", distractors: ["¿dónde compras el pan?", "¿cuánto cuesta el billete?"], extraTiles: ["Madrid", "aquí"], frTip: "FR: depuis combien de temps ?" }
+          ]
+        },
+        {
+          id: "bl-u7l2",
+          title: "Acabo de… (just happened)",
+          desc: "One compact frame to say you just did something.",
+          level: "Intermediate",
+          items: [
+            { id: "bl-u7l2-1", es: "acabo de llegar a la estación", en: "I just arrived at the station", note: "'Acabar de + infinitive' = just did X.", distractors: ["voy a salir de la oficina", "tengo que comprar agua"], extraTiles: ["casa", "plaza"], frTip: "FR: je viens d'arriver" },
+            { id: "bl-u7l2-2", es: "acabo de pagar la cuenta", en: "I just paid the bill", note: "Useful wrap-up line when meeting someone at a café.", distractors: ["¿me traes la carta?", "quiero reservar mesa"], extraTiles: ["ticket", "ya"], frTip: "FR: je viens de payer" },
+            { id: "bl-u7l2-3", es: "acabo de mandarte un mensaje", en: "I just sent you a message", note: "Attach pronouns directly to the infinitive: 'mandarte'.", distractors: ["he perdido el cargador", "no tengo cobertura aquí"], extraTiles: ["correo", "ahora"], frTip: "FR: envoyer un message" },
+            { id: "bl-u7l2-4", es: "acabo de terminar de comer", en: "I just finished eating", note: "Double infinitive flow sounds effortless when chunked.", distractors: ["empiezo a tener hambre", "vamos a pedir postre"], extraTiles: ["cenar", "trabajar"], frTip: "FR: je viens de finir" },
+            { id: "bl-u7l2-5", es: "acabamos de bajar del tren", en: "we just got off the train", note: "Swap 'acabo' -> 'acabamos' for 'we just'.", distractors: ["subimos al segundo piso", "esperamos en el andén"], extraTiles: ["metro", "autobús"], frTip: "FR: nous venons de descendre" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bl-u8",
+      title: "Me hace falta… / No hace falta…",
+      subtitle: "Ask for what you need and waive extras politely",
+      lessons: [
+        {
+          id: "bl-u8l1",
+          title: "Necesidades cotidianas",
+          desc: "Soften blunt 'necesito' requests with 'me hace falta'.",
+          level: "Beginner",
+          items: [
+            { id: "bl-u8l1-1", es: "me hace falta un poco de descanso", en: "I need a bit of rest", note: "Very natural spoken alternative to 'necesito'.", distractors: ["me encanta esta canción", "no tengo hambre ahora"], extraTiles: ["tiempo", "café"], frTip: "FR: il me faut du repos" },
+            { id: "bl-u8l1-2", es: "me hace falta una bolsa pequeña", en: "I need a small bag", note: "Handy at checkout counters.", distractors: ["quiero pagar con tarjeta", "no encuentro el recibo"], extraTiles: ["grande", "caja"], frTip: "FR: petit sac" },
+            { id: "bl-u8l1-3", es: "nos hace falta comprar leche y pan", en: "we need to buy milk and bread", note: "Swap 'me' -> 'nos' for household errands.", distractors: ["hemos dejado todo listo", "la tienda ya está abierta"], extraTiles: ["agua", "fruta"], frTip: "FR: acheter du lait et du pain" },
+            { id: "bl-u8l1-4", es: "no hace falta, gracias", en: "no need, thanks", note: "Crisp polite decline for bags, receipts, or extra napkins.", distractors: ["por favor, otro más", "sin falta mañana"], extraTiles: ["vale", "nada"], frTip: "FR: pas la peine, merci" },
+            { id: "bl-u8l1-5", es: "no hace falta que te levantes", en: "no need for you to get up", note: "Everyday hospitality chunk in Spanish homes.", distractors: ["siéntate aquí delante", "entra que hace frío"], extraTiles: ["salgas", "llames"], frTip: "FR: inutile de te lever" }
+          ]
+        },
+        {
+          id: "bl-u8l2",
+          title: "Contraste: ¿Me dejas…? / ¿Me prestas…?",
+          desc: "Everyday borrowing and 'excuse me, let me through' frames.",
+          level: "Intermediate",
+          items: [
+            { id: "bl-u8l2-1", es: "¿me dejas pasar un momento?", en: "can you let me get past for a moment?", note: "Polite metro/bus/café crowd-mover in Spain.", distractors: ["¿me cobras por favor?", "¿me repites tu nombre?"], extraTiles: ["perdona", "gracias"], frTip: "FR: tu me laisses passer ?" },
+            { id: "bl-u8l2-2", es: "¿me dejas un boli un segundo?", en: "can I borrow a pen for a second?", note: "In Spain, 'dejar' commonly means 'lend' ('boli' = pen).", distractors: ["¿tienes hora ahora?", "¿cierras a las ocho?"], extraTiles: ["papel", "móvil"], frTip: "FR: prêter un stylo" },
+            { id: "bl-u8l2-3", es: "¿me dejas echar un vistazo al menú?", en: "can I take a quick look at the menu?", note: "Combines '¿me dejas…?' + 'echar un vistazo'.", distractors: ["¿puedes traer la cuenta?", "¿aceptas efectivo?"], extraTiles: ["carta", "mapa"], frTip: "FR: jeter un œil au menu" },
+            { id: "bl-u8l2-4", es: "¿me prestas el cargador un rato?", en: "can I borrow your charger for a while?", note: "'Prestar' works cleanly everywhere.", distractors: ["¿me cambias este billete?", "¿me buscas el recibo?"], extraTiles: ["cable", "minutos"], frTip: "FR: prêter le chargeur" },
+            { id: "bl-u8l2-5", es: "claro, cógelo sin problema", en: "sure, grab it no problem", note: "es-ES uses 'coger' casually for 'take/grab'.", distractors: ["mejor déjalo aquí", "no sé dónde está"], extraTiles: ["toma", "vale"], frTip: "FR: bien sûr, prends-le" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bl-u9",
+      title: "Opinar y matizar",
+      subtitle: "Sound natural agreeing, disagreeing softly, and hedging",
+      lessons: [
+        {
+          id: "bl-u9l1",
+          title: "Creo que… / Me parece que…",
+          desc: "Share opinions smoothly without sounding textbook-stiff.",
+          level: "Intermediate",
+          items: [
+            { id: "bl-u9l1-1", es: "me parece una idea genial", en: "that sounds like a great idea", note: "Works for plans, restaurants, or work suggestions.", distractors: ["me duele un poco el pie", "no conozco ese barrio"], extraTiles: ["buena", "sitio"], frTip: "FR: une idée géniale" },
+            { id: "bl-u9l1-2", es: "creo que ya es un poco tarde", en: "I think it's already a bit late", note: "Add 'un poco' to soften the statement.", distractors: ["creo que hace buen tiempo", "vamos a llegar temprano"], extraTiles: ["pronto", "lejos"], frTip: "FR: je crois qu'il est tard" },
+            { id: "bl-u9l1-3", es: "me parece que está cerrado los lunes", en: "I think it's closed on Mondays", note: "Pairs nicely with shop schedules.", distractors: ["está abierto hasta tarde", "queda cerca de la plaza"], extraTiles: ["abierto", "domingos"], frTip: "FR: fermé le lundi" },
+            { id: "bl-u9l1-4", es: "por mí perfecto, vamos allí", en: "works for me, let's go there", note: "'Por mí perfecto' = I'm totally good with that.", distractors: ["para mí es demasiado caro", "mejor esperamos aquí"], extraTiles: ["allá", "genial"], frTip: "FR: parfait pour moi" },
+            { id: "bl-u9l1-5", es: "la verdad es que prefiero quedarme cerca", en: "honestly I prefer staying close by", note: "'La verdad es que…' is a staple conversational opener in Spain.", distractors: ["en realidad salgo mañana", "sin duda es más rápido"], extraTiles: ["casa", "centro"], frTip: "FR: à vrai dire (la verdad es que)" }
+          ]
+        },
+        {
+          id: "bl-u9l2",
+          title: "Reparar y aclarar al vuelo",
+          desc: "On-the-spot repair blocks when your ear misses a phrase.",
+          level: "Advanced",
+          items: [
+            { id: "bl-u9l2-1", es: "¿cómo se dice esto en español?", en: "how do you say this in Spanish?", note: "Point or describe and plug right in.", distractors: ["¿dónde puedo comprar esto?", "¿cuánto pesa esta caja?"], extraTiles: ["aquí", "palabra"], frTip: "FR: comment dit-on ?" },
+            { id: "bl-u9l2-2", es: "¿qué quiere decir esa palabra?", en: "what does that word mean?", note: "Slightly softer than '¿qué significa?' in speech.", distractors: ["¿dónde está la parada?", "¿a qué hora llegas?"], extraTiles: ["frase", "significa"], frTip: "FR: que veut dire ce mot ?" },
+            { id: "bl-u9l2-3", es: "perdona, no te he entendido bien", en: "sorry, I didn't quite catch you", note: "Spain uses present perfect 'no te he entendido' for just-now moments.", distractors: ["perdona, no tengo prisa hoy", "perdona, ya lo he pagado"], extraTiles: ["oído", "repetir"], frTip: "FR: je ne t'ai pas bien compris" },
+            { id: "bl-u9l2-4", es: "es que aún estoy aprendiendo español", en: "it's just that I'm still learning Spanish", note: "'Es que…' softens explanations naturally.", distractors: ["es que vivo muy lejos", "es que hace mucho viento"], extraTiles: ["poco", "hablando"], frTip: "FR: j'apprends encore" },
+            { id: "bl-u9l2-5", es: "vamos, si te digo la verdad, me encanta", en: "come on, honestly I love it", note: "Expressive Spain Spanish cadence.", distractors: ["bueno, mejor no salimos", "mira, cierra la puerta"], extraTiles: ["genial", "mucho"], frTip: "FR: franchement j'adore" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "bl-u10",
+      title: "Planes de futuro y despedidas",
+      subtitle: "Wrap up trips, confirm next steps, and close conversations warmly",
+      lessons: [
+        {
+          id: "bl-u10l1",
+          title: "Voy a… / Vamos a…",
+          desc: "Handle near-future plans quickly with zero extra conjugation.",
+          level: "Beginner",
+          items: [
+            { id: "bl-u10l1-1", es: "voy a bajar un momento a por pan", en: "I'm popping down for a moment to get bread", note: "'Ir a por + noun' is classic Spain Spanish for 'go fetch'.", distractors: ["voy a cerrar el ordenador", "tengo que limpiar la cocina"], extraTiles: ["agua", "leche"], frTip: "FR: descendre chercher du pain" },
+            { id: "bl-u10l1-2", es: "vamos a quedar el sábado por la mañana", en: "let's meet up Saturday morning", note: "'Quedar' = make plans to meet someone.", distractors: ["vamos a coger el primer tren", "tenemos mesa a las nueve"], extraTiles: ["domingo", "tarde"], frTip: "FR: se retrouver samedi" },
+            { id: "bl-u10l1-3", es: "esta semana voy a descansar más", en: "this week I'm going to rest more", note: "Swap 'descansar' with any infinitive.", distractors: ["la semana pasada viajé mucho", "hoy hace menos calor"], extraTiles: ["dormir", "estudiar"], frTip: "FR: cette semaine je vais me reposer" },
+            { id: "bl-u10l1-4", es: "te aviso cuando esté llegando", en: "I'll let you know when I'm arriving", note: "'Avisar' = give a heads-up.", distractors: ["te llamo la semana próxima", "te dejo el recibo aquí"], extraTiles: ["salga", "llegue"], frTip: "FR: je te préviens en arrivant" },
+            { id: "bl-u10l1-5", es: "nos vemos pronto, ¡cuídate mucho!", en: "see you soon, take good care!", note: "Warm natural goodbye with friends.", distractors: ["que tengas buena reunión", "pasa buena tarde en casa"], extraTiles: ["luego", "beso"], frTip: "FR: à bientôt, prends soin de toi" }
+          ]
+        },
+        {
+          id: "bl-u10l2",
+          title: "Cierres naturales en España",
+          desc: "Sound polished ending calls, meals, and errands.",
+          level: "Advanced",
+          items: [
+            { id: "bl-u10l2-1", es: "muchas gracias por todo, de verdad", en: "thank you so much for everything, really", note: "'De verdad' adds warmth without sounding dramatic.", distractors: ["sin problema, aquí lo tienes", "nos vemos en la entrada"], extraTiles: ["amable", "genial"], frTip: "FR: merci pour tout, vraiment" },
+            { id: "bl-u10l2-2", es: "que aproveche y disfrutad de la cena", en: "enjoy your meal and have a great dinner", note: "'¡Que aproveche!' = bon appétit in Spain.", distractors: ["que descanses esta noche", "buen viaje de vuelta"], extraTiles: ["comida", "tarde"], frTip: "FR: bon appétit !" },
+            { id: "bl-u10l2-3", es: "buen fin de semana y a descansar", en: "have a great weekend and get some rest", note: "Friday afternoon staple across offices and shops.", distractors: ["buenos días, ¿qué te pongo?", "hasta el martes sin falta"], extraTiles: ["viernes", "lunes"], frTip: "FR: bon week-end" },
+            { id: "bl-u10l2-4", es: "si necesitas cualquier cosa, me escribes", en: "if you need anything at all, just text me", note: "'Cualquier cosa' = anything at all.", distractors: ["si llegas antes, me esperas", "si llueve, cogemos taxi"], extraTiles: ["llamas", "duda"], frTip: "FR: écris-moi si besoin" },
+            { id: "bl-u10l2-5", es: "venga, un abrazo y hablamos la semana que viene", en: "alright, big hug and we'll talk next week", note: "'Venga' is Spain's signature warm closing pivot.", distractors: ["mira, gira en la esquina", "vale, te paso la cuenta"], extraTiles: ["pronto", "luego"], frTip: "FR: allez, on se parle la semaine prochaine" }
+          ]
+        }
+      ]
     }
 ];

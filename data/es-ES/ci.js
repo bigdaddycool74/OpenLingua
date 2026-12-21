@@ -219,5 +219,170 @@ window.OPENLINGUA_DATA['es-ES'].ci = [
           ]
         }
       ]
+    },
+    {
+      id: "ci-u6",
+      title: "En el mercado del barrio",
+      subtitle: "Follow natural produce orders, weights, and friendly banter",
+      lessons: [
+        {
+          id: "ci-u6l1",
+          title: "La frutería de Elena",
+          desc: "Decode quick market quantities and ripeness checks in es-ES.",
+          level: "Beginner",
+          items: [
+            { id: "ci-u6l1-1", es: "A las diez Elena baja con su bolsa de tela al mercado.", en: "At ten Elena heads down to the market with her cloth bag.", note: "'Bajar' is the natural Spain verb for going downstairs or out locally.", distractors: ["A las ocho Elena sube al tren de cercanías.", "Por la noche cierra la persiana de la tienda."], extraTiles: ["bolsa", "tela"], frTip: "FR: sac en tissu (bolsa de tela)" },
+            { id: "ci-u6l1-2", es: "Le pide medio kilo de tomates maduros y unos melocotones.", en: "She asks for half a kilo of ripe tomatoes and some peaches.", note: "es-ES says 'melocotón' (not 'durazno').", distractors: ["Compra dos botellas de aceite y pan integral.", "Pide una docena de huevos y queso fresco."], extraTiles: ["maduros", "kilo"], frTip: "FR: mûrs (maduros) / pêches" },
+            { id: "ci-u6l1-3", es: "¿Los quieres para hoy o para el fin de semana?", en: "Do you want them for today or for the weekend?", note: "Classic Spanish greengrocer question to pick ripeness.", distractors: ["¿Lo pagas en efectivo o con tarjeta?", "¿Te lo envuelvo para regalo?"], extraTiles: ["hoy", "semana"], frTip: "FR: fin de semaine" },
+            { id: "ci-u6l1-4", es: "Mejor que estén un poco verdes para aguantar hasta el viernes.", en: "Better if they're a bit green to last until Friday.", note: "'Aguantar' = hold up / last cleanly.", distractors: ["Mejor que sean muy grandes para la cena.", "Prefiero llevar solo la mitad hoy."], extraTiles: ["viernes", "verdes"], frTip: "FR: verts / vendredi" },
+            { id: "ci-u6l1-5", es: "De regalo le mete un limón en la bolsa y se despide.", en: "As a freebie she tucks a lemon in the bag and says goodbye.", note: "Small neighborhood shops still add a friendly extra sometimes.", distractors: ["Le cambia el ticket por un vale nuevo.", "Le apunta el número de pedido en un papel."], extraTiles: ["limón", "bolsa"], frTip: "FR: citron (limón)" }
+          ]
+        },
+        {
+          id: "ci-u6l2",
+          title: "La cola en la pescadería",
+          desc: "Catch rapid '¿quién da la vez?' queue exchanges at the counter.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u6l2-1", es: "Perdona, ¿quién da la vez aquí?", en: "Excuse me, who's the last person in line here?", note: "Essential Spain market phrase: 'la vez' = your turn in the queue.", distractors: ["Perdona, ¿dónde está el ascensor?", "Oye, ¿cuánto cuesta esta caja?"], extraTiles: ["vez", "aquí"], frTip: "FR: qui est le dernier ?" },
+            { id: "ci-u6l2-2", es: "Yo voy detrás de la señora del abrigo azul.", en: "I'm right behind the woman in the blue coat.", note: "People answer by pointing out who they follow, not always a straight line.", distractors: ["Yo acabo de pagar en la caja dos.", "Yo ya tengo la bolsa en el coche."], extraTiles: ["detrás", "azul"], frTip: "FR: manteau bleu" },
+            { id: "ci-u6l2-3", es: "Cuando la llaman, pide cuatro filetes limpios sin espinas.", en: "When they call her, she asks for four clean boneless fillets.", note: "'Sin espinas' = boneless (for fish).", distractors: ["Pide dos kilos de patatas para freír.", "Pide una caña fría y unas aceitunas."], extraTiles: ["filetes", "espinas"], frTip: "FR: filets / arêtes" },
+            { id: "ci-u6l2-4", es: "¿Te lo preparo para la plancha o para el horno?", en: "Shall I prep it for the grill or the oven?", note: "'A la plancha' = griddled / seared.", distractors: ["¿Te lo corto muy fino o grueso?", "¿Te pongo hielo o sin hielo?"], extraTiles: ["plancha", "horno"], frTip: "FR: plancha / four" },
+            { id: "ci-u6l2-5", es: "Paga con el móvil y sigue hacia la panadería.", en: "She pays with her phone and heads toward the bakery.", note: "es-ES says 'el móvil' (not 'el celular').", distractors: ["Busca monedas sueltas en el bolsillo.", "Vuelve a casa porque empieza a llover."], extraTiles: ["móvil", "panadería"], frTip: "FR: portable / boulangerie" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ci-u7",
+      title: "Llamadas y recados rápidos",
+      subtitle: "Track natural phone cadence, callbacks, and parcel pickup",
+      lessons: [
+        {
+          id: "ci-u7l1",
+          title: "Pedir cita por teléfono",
+          desc: "Hear polite Spanish phone openings and time confirmations.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u7l1-1", es: "Dígame, clínica del parque, ¿en qué le puedo ayudar?", en: "Hello, Park Clinic, how can I help you?", note: "'Dígame' is the standard formal phone greeting in Spain.", distractors: ["Hola, estoy en la parada del metro.", "Gracias por esperar en la terraza."], extraTiles: ["ayudar", "clínica"], frTip: "FR: comment puis-je vous aider ?" },
+            { id: "ci-u7l1-2", es: "Llamaba para cambiar la cita del martes por la tarde.", en: "I was calling to move my Tuesday afternoon appointment.", note: "Imperfect 'llamaba' softens polite requests in Spain.", distractors: ["Pasaba para recoger una carta urgente.", "Venía a comprar un bono mensual."], extraTiles: ["martes", "cita"], frTip: "FR: mardi / changer" },
+            { id: "ci-u7l1-3", es: "Me queda un hueco el jueves a las seis menos cuarto.", en: "I have a slot left on Thursday at 5:45.", note: "'Un hueco' = an open slot; 'seis menos cuarto' = 5:45.", distractors: ["El viernes abrimos a las nueve en punto.", "No tenemos sitio hasta el próximo mes."], extraTiles: ["hueco", "jueves"], frTip: "FR: créneau / jeudi" },
+            { id: "ci-u7l1-4", es: "Perfecto, me viene genial a esa hora.", en: "Perfect, that time works great for me.", note: "'Me viene genial' = works great for my schedule.", distractors: ["Qué pena, me pilla demasiado lejos.", "Lo siento, hoy no llevo efectivo."], extraTiles: ["genial", "hora"], frTip: "FR: parfait (perfecto)" },
+            { id: "ci-u7l1-5", es: "Vale, pues te esperamos el jueves. Hasta luego.", en: "Okay, we'll expect you Thursday then. See you later.", note: "'Pues' bridges the wrap-up naturally.", distractors: ["De acuerdo, te llamo mañana por la mañana.", "Entonces lo dejamos para otro día."], extraTiles: ["jueves", "luego"], frTip: "FR: à plus tard" }
+          ]
+        },
+        {
+          id: "ci-u7l2",
+          title: "Recoger un paquete",
+          desc: "Short counter exchange at a pickup point or post office.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u7l2-1", es: "Me ha llegado un mensaje diciendo que ya está mi paquete.", en: "I got a message saying my package is already here.", note: "'Paquete' = parcel / package.", distractors: ["He visto un cartel en la entrada del cine.", "Me han dicho que el autobús sale pronto."], extraTiles: ["mensaje", "paquete"], frTip: "FR: message / paquet" },
+            { id: "ci-u7l2-2", es: "¿Me enseñas el código o el carné de identidad?", en: "Can you show me the code or your ID card?", note: "In Spain, the ID card is commonly called 'el DNI' or 'el carné'.", distractors: ["¿Prefieres bolsa pequeña o grande?", "¿Vas a pagar ahora o luego?"], extraTiles: ["código", "carné"], frTip: "FR: code / carte d'identité" },
+            { id: "ci-u7l2-3", es: "Un segundo, que abro el correo en el móvil.", en: "One second, let me open the email on my phone.", note: "Filler 'que' links the quick action smoothly in speech.", distractors: ["Un momento, voy a buscar la factura.", "Espera, cierro la ventana un poco."], extraTiles: ["correo", "móvil"], frTip: "FR: courriel (correo)" },
+            { id: "ci-u7l2-4", es: "Aquí lo tienes. Firma aquí abajo, por favor.", en: "Here you go. Sign down here, please.", note: "Everyday pickup rhythm.", distractors: ["Todo recto y a la izquierda.", "Devoluciones en la caja tres."], extraTiles: ["firma", "abajo"], frTip: "FR: signer (firmar)" },
+            { id: "ci-u7l2-5", es: "Gracias, buen día. — Igualmente, adiós.", en: "Thanks, have a good day. — Same to you, bye.", note: "'Igualmente' is the crisp go-to reply.", distractors: ["No hay de qué, hasta mañana.", "Sin prisa, pasa cuando quieras."], extraTiles: ["igualmente", "día"], frTip: "FR: pareillement (igualmente)" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ci-u8",
+      title: "Cambio de planes y lluvia",
+      subtitle: "Follow fast-ear weather shifts, delays, and spontaneous pivots",
+      lessons: [
+        {
+          id: "ci-u8l1",
+          title: "Fast-Ear: Imprevistos",
+          desc: "Catch rapid spoken repairs when plans shift at the last minute.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u8l1-1", es: "Al final se ha puesto a llover y nos hemos quedado dentro.", en: "In the end it started raining and we stayed inside.", note: "'Ponerse a + infinitive' = start doing (especially weather).", distractors: ["Al final ha salido el sol en la playa.", "Al final hemos llegado media hora antes."], extraTiles: ["llover", "dentro"], frTip: "FR: il s'est mis à pleuvoir" },
+            { id: "ci-u8l1-2", es: "Oye, que llego diez minutos tarde por el tráfico.", en: "Hey, just so you know I'm ten minutes late because of traffic.", note: "Leading 'oye, que…' flags a quick spoken update.", distractors: ["Oye, que ya tengo la mesa libre.", "Oye, que he dejado el abrigo aquí."], extraTiles: ["tarde", "tráfico"], frTip: "FR: trafic (tráfico)" },
+            { id: "ci-u8l1-3", es: "No te preocupes, vamos pidiendo algo de beber.", en: "Don't worry, we'll go ahead and order something to drink.", note: "'Ir + gerund' = get started doing something meanwhile.", distractors: ["No te preocupes, ya nos hemos ido.", "No te preocupes, la calle está cortada."], extraTiles: ["beber", "algo"], frTip: "FR: ne t'inquiète pas" },
+            { id: "ci-u8l1-4", es: "Perdona, se ha cortado la llamada un segundo.", en: "Sorry, the call dropped for a second.", note: "'Cortarse' handles dropped calls cleanly.", distractors: ["Perdona, me he equivocado de piso.", "Perdona, no funciona la impresora."], extraTiles: ["llamada", "segundo"], frTip: "FR: appel coupé" },
+            { id: "ci-u8l1-5", es: "Da igual, lo retomamos mañana con más calma.", en: "No big deal, we'll pick it back up tomorrow more calmly.", note: "'Da igual' = doesn't matter / no worries.", distractors: ["Da igual, ya he pagado la multa.", "Da igual, cierro la puerta con llave."], extraTiles: ["calma", "mañana"], frTip: "FR: peu importe (da igual)" }
+          ]
+        },
+        {
+          id: "ci-u8l2",
+          title: "Contraste rápido: España vs. LatAm",
+          desc: "Hear everyday Spain Spanish terms alongside familiar LatAm equivalents.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u8l2-1", es: "En España cogemos el coche y aparcamos cerca del centro.", en: "In Spain we take the car and park near downtown.", note: "es-ES: 'coger / coche / aparcar' (vs. LatAm 'tomar / carro / estacionar').", distractors: ["En la playa tomamos el desayuno temprano.", "En el aeropuerto buscamos una maleta gris."], extraTiles: ["coche", "centro"], frTip: "FR: garer la voiture (aparcar)" },
+            { id: "ci-u8l2-2", es: "Deja las gafas y el móvil encima de la mesa.", en: "Leave the glasses and the phone on top of the table.", note: "es-ES: 'gafas / móvil' (vs. LatAm 'lentes / celular').", distractors: ["Guarda el billete dentro del bolsillo.", "Pon la botella en la parte de abajo."], extraTiles: ["gafas", "móvil"], frTip: "FR: lunettes (gafas)" },
+            { id: "ci-u8l2-3", es: "El ordenador va muy lento hoy y necesito reiniciarlo.", en: "The computer is really slow today and I need to restart it.", note: "es-ES: 'ordenador' (vs. LatAm 'computadora').", distractors: ["El teléfono está cargando junto al sofá.", "El metro pasa cada cuatro minutos."], extraTiles: ["ordenador", "lento"], frTip: "FR: ordinateur (ordenador)" },
+            { id: "ci-u8l2-4", es: "Nos pedimos una tortilla de patatas y dos zumos.", en: "We'll order a potato omelette and two juices.", note: "es-ES: 'patata / zumo' (vs. LatAm 'papa / jugo').", distractors: ["Nos pedimos un bocadillo de queso curado.", "Nos sentamos al fondo junto a la barra."], extraTiles: ["patatas", "zumos"], frTip: "FR: omelette / jus" },
+            { id: "ci-u8l2-5", es: "Si necesitas ayuda, dime sin problema.", en: "If you need help, just tell me, no problem.", note: "Clean, direct 'dime' (Spain prefers 'tú' in casual settings).", distractors: ["Si tienes prisa, baja por la escalera.", "Si llueve mucho, abre el paraguas."], extraTiles: ["ayuda", "problema"], frTip: "FR: sans problème" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ci-u9",
+      title: "Trabajo y reuniones tranquilas",
+      subtitle: "Follow everyday office check-ins, remote calls, and lunch breaks",
+      lessons: [
+        {
+          id: "ci-u9l1",
+          title: "Un lunes en la oficina",
+          desc: "Catch relaxed workplace Spanish without textbook stiffness.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u9l1-1", es: "Antes de empezar la reunión, echamos un vistazo al correo.", en: "Before starting the meeting, we glance at our email.", note: "'Echar un vistazo' = take a quick look.", distractors: ["Antes de salir de casa, preparamos la cena.", "Después de comer, bajamos al gimnasio."], extraTiles: ["reunión", "vistazo"], frTip: "FR: réunion (reunión)" },
+            { id: "ci-u9l1-2", es: "¿Se me oye bien o tengo el micro apagado?", en: "Can you hear me okay or is my mic muted?", note: "Universal remote-call check in es-ES.", distractors: ["¿Te importa abrir un poco la ventana?", "¿Sabes si hay leche sin lactosa?"], extraTiles: ["micro", "bien"], frTip: "FR: micro éteint" },
+            { id: "ci-u9l1-3", es: "Te comparto la pantalla un momento para revisarlo juntos.", en: "I'll share my screen for a moment so we can review it together.", note: "'Revisarlo juntos' = look it over together.", distractors: ["Te mando el paquete por correo mañana.", "Te dejo el abrigo en la silla libre."], extraTiles: ["pantalla", "juntos"], frTip: "FR: partager l'écran" },
+            { id: "ci-u9l1-4", es: "A la una y media salimos a tomar un menú del día.", en: "At 1:30 we head out for a set weekday lunch.", note: "Spanish lunch breaks start later than North America/UK.", distractors: ["A las diez cerramos el local por obras.", "A las cinco volvemos en taxi."], extraTiles: ["menú", "día"], frTip: "FR: menu du jour" },
+            { id: "ci-u9l1-5", es: "Si no hay más dudas, lo dejamos aquí por hoy.", en: "If there are no more questions, we'll leave it there for today.", note: "Natural wrap-up for meetings and calls.", distractors: ["Si quieres café, pide en la barra.", "Si llueve, nos vemos en el metro."], extraTiles: ["dudas", "hoy"], frTip: "FR: doutes (dudas)" }
+          ]
+        },
+        {
+          id: "ci-u9l2",
+          title: "Reparar malentendidos",
+          desc: "Fast-ear clarification when someone speaks quickly or uses slang.",
+          level: "Advanced",
+          items: [
+            { id: "ci-u9l2-1", es: "Perdona, ¿me lo puedes repetir un poco más despacio?", en: "Sorry, could you repeat that a little slower for me?", note: "'Más despacio' = slower.", distractors: ["Perdona, ¿me dejas pasar un momento?", "Perdona, ¿tienes cambio de diez?"], extraTiles: ["repetir", "despacio"], frTip: "FR: répéter plus lentement" },
+            { id: "ci-u9l2-2", es: "No te he pillado el final, ¿qué dijiste después?", en: "I didn't catch the end — what did you say after?", note: "'Pillar' in Spain = catch / grasp a spoken phrase.", distractors: ["No he encontrado la calle en el mapa.", "No me queda batería en el móvil."], extraTiles: ["final", "después"], frTip: "FR: je n'ai pas capté la fin" },
+            { id: "ci-u9l2-3", es: "Ah, ahora sí, me refería a la otra carpeta.", en: "Oh right, I was referring to the other folder.", note: "'Referirse a' = mean / refer to.", distractors: ["Ah, vale, bajamos en la siguiente parada.", "Ah, genial, nos vemos el sábado."], extraTiles: ["carpeta", "otra"], frTip: "FR: se référer à" },
+            { id: "ci-u9l2-4", es: "Para asegurarnos, te lo resumo en dos líneas.", en: "Just to be sure, I'll sum it up in two lines.", note: "Crisp recap move for real conversations.", distractors: ["Para desayunar, prefiero tostada con tomate.", "Para volver, cogemos la línea tres."], extraTiles: ["resumo", "líneas"], frTip: "FR: résumer en deux lignes" },
+            { id: "ci-u9l2-5", es: "Así queda todo clarísimo y no hay líos.", en: "That way everything is crystal clear and there's no mix-up.", note: "'Un lío' = a mess / confusion (very common in Spain).", distractors: ["Así llegamos antes de que cierren.", "Así ahorramos un poco cada mes."], extraTiles: ["clarísimo", "líos"], frTip: "FR: très clair (clarísimo)" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ci-u10",
+      title: "De viaje por España",
+      subtitle: "Longer real-world listening flows: hotel check-in and weekend train",
+      lessons: [
+        {
+          id: "ci-u10l1",
+          title: "Llegada al hotel",
+          desc: "Check-in details, breakfast times, and neighborhood tips.",
+          level: "Intermediate",
+          items: [
+            { id: "ci-u10l1-1", es: "Buenas tardes, tenemos una reserva a nombre de Martín.", en: "Good afternoon, we have a reservation under Martín.", note: "'A nombre de…' = under the name of.", distractors: ["Buenas noches, buscamos una farmacia abierta.", "Buenos días, queremos comprar dos billetes."], extraTiles: ["reserva", "nombre"], frTip: "FR: réservation au nom de" },
+            { id: "ci-u10l1-2", es: "Os he dado una habitación interior que es muy silenciosa.", en: "I've given you an interior room that's very quiet.", note: "'Os' = informal plural 'you' used across Spain.", distractors: ["Os dejamos un mapa de la estación central.", "Os aviso cuando esté lista la cena."], extraTiles: ["habitación", "silenciosa"], frTip: "FR: chambre silencieuse" },
+            { id: "ci-u10l1-3", es: "El desayuno se sirve de siete y media a diez en la planta baja.", en: "Breakfast is served from 7:30 to 10 on the ground floor.", note: "'Planta baja' = ground floor in Spain.", distractors: ["La piscina abre hasta las ocho de la tarde.", "El ascensor está al final del pasillo."], extraTiles: ["desayuno", "planta"], frTip: "FR: petit-déjeuner / rez-de-chaussée" },
+            { id: "ci-u10l1-4", es: "Si queréis cenar por aquí, os recomiendo la plaza de al lado.", en: "If you want dinner around here, I recommend the square next door.", note: "'De al lado' = right next door.", distractors: ["Si necesitáis taxi, pedidlo en recepción.", "Si hace frío, pedid otra manta."], extraTiles: ["cenar", "plaza"], frTip: "FR: place d'à côté" },
+            { id: "ci-u10l1-5", es: "La clave del wifi está escrita en la funda de la tarjeta.", en: "The Wi-Fi password is written on the keycard sleeve.", note: "'La clave' = password / passcode.", distractors: ["La salida del parking está por la calle atrás.", "La factura os llega por correo mañana."], extraTiles: ["clave", "tarjeta"], frTip: "FR: mot de passe / carte" }
+          ]
+        },
+        {
+          id: "ci-u10l2",
+          title: "La vuelta en AVE",
+          desc: "Advanced listening: boarding gates, quiet cars, and weekend reflections.",
+          level: "Advanced",
+          items: [
+            { id: "ci-u10l2-1", es: "Pasamos el control rápido y ya nos sentamos cerca de la puerta.", en: "We get through security quickly and sit near the gate.", note: "AVE high-speed trains have a quick bag scan before boarding.", distractors: ["Perdemos la maleta en la esquina del barrio.", "Buscamos un bar abierto antes del amanecer."], extraTiles: ["control", "puerta"], frTip: "FR: contrôle / porte" },
+            { id: "ci-u10l2-2", es: "Nos ha tocado el coche del silencio, así que bajamos la voz.", en: "We got the quiet car, so we lower our voices.", note: "'Coche' = train car on Renfe AVE; 'nos ha tocado' = we happened to get.", distractors: ["Nos hemos bajado una parada demasiado pronto.", "Nos ha faltado tiempo para comprar agua."], extraTiles: ["silencio", "voz"], frTip: "FR: voiture silence" },
+            { id: "ci-u10l2-3", es: "El paisaje cambia en menos de una hora y llega la tarde.", en: "The scenery changes in under an hour and evening arrives.", note: "Smooth descriptive flow for ear stamina.", distractors: ["La cuenta sube bastante cuando hay postre.", "El teléfono suena justo al entrar en casa."], extraTiles: ["paisaje", "hora"], frTip: "FR: paysage (paisaje)" },
+            { id: "ci-u10l2-4", es: "Ha sido un fin de semana corto pero muy aprovechado.", en: "It's been a short weekend, but really well spent.", note: "'Aprovechado' = made the most of.", distractors: ["Ha sido un lunes largo con mucho tráfico.", "Ha sido una compra cara en el centro."], extraTiles: ["corto", "aprovechado"], frTip: "FR: bien profité" },
+            { id: "ci-u10l2-5", es: "Antes de llegar, ya estamos pensando en cuándo volver.", en: "Before arriving, we're already thinking about when to come back.", note: "'Pensar en + infinitive/question' = think about.", distractors: ["Antes de dormir, preparamos la mochila.", "Después de cenar, recogemos la cocina."], extraTiles: ["volver", "llegar"], frTip: "FR: penser à revenir" }
+          ]
+        }
+      ]
     }
 ];
